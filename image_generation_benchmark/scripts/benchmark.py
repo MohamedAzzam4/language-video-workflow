@@ -75,6 +75,14 @@ def stats(values):
                 gpu_util_peak_pct=max(util), gpu_util_mean_pct=round(sum(util) / len(util), 1))
 
 
+def local_processes(pid):
+    try:
+        root = psutil.Process(pid)
+        return [root, *root.children(recursive=True)]
+    except psutil.NoSuchProcess:
+        return []
+
+
 def job_id(job):
     return "r{round}-{model}-{style}-{scene}-{width}x{height}-{seed}".format(**job)
 
@@ -165,7 +173,8 @@ def run_one(base, job, model, out, handle, process, log_path):
     row["model_loading_seconds"] = round(sum(elapsed for ident, elapsed in timings.items()
                                                if "Loader" in api[ident]["class_type"]), 3)
     row["cpu_offload_log"] = " | ".join(line.strip() for line in content.splitlines()
-                                         if "offload" in line.lower() or "loaded partially" in line.lower())[:3000]
+                                         if any(phrase in line.lower() for phrase in
+                                                ("offload", "loaded partially", "dynamic vram loading")))[:3000]
     return row
 
 
@@ -231,11 +240,11 @@ def main():
         boot = monotonic()
         cold = True
         try:
-            for attempt in range(300):
+            while monotonic() - boot < 480:
                 if process.poll() is not None:
                     raise RuntimeError(f"ComfyUI exited on startup. Read {log}")
                 try:
-                    server = records(base, "/system_stats")
+                    records(base, "/system_stats")
                     break
                 except (URLError, TimeoutError):
                     sleep(.5)
@@ -251,7 +260,9 @@ def main():
             write_json(ROOT / "workflows" / f"{model_id}_api.json", api)
             write_json(ROOT / "workflows" / f"{model_id}.json", canvas(api, graph_pos, info))
             for job in queued[:args.limit]:
-                row = run_one(base, job, model, out, handle, psutil.Process(process.pid), log)
+                # The Windows virtual-environment redirector launches the real Python process.
+                worker = local_processes(process.pid)[-1]
+                row = run_one(base, job, model, out, handle, worker, log)
                 row.update(state="cold" if cold else "warm", comfy_boot_seconds=boot_seconds,
                            logs=log.relative_to(ROOT).as_posix(), runtime=runtime)
                 if row["status"] == "ok":
@@ -263,8 +274,11 @@ def main():
                 print(row["id"], row["status"], f"{row['generation_seconds']:.1f}s",
                       f"{row['peak_total_gpu_mib']:.0f} MiB GPU peak", row["error"], flush=True)
         finally:
-            if process.poll() is None:
-                process.terminate()
+            for child in reversed(local_processes(process.pid)):
+                try:
+                    child.terminate()
+                except psutil.NoSuchProcess:
+                    pass
             process.wait(timeout=20)
     pynvml.nvmlShutdown()
 
