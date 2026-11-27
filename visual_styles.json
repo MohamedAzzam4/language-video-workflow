@@ -1,0 +1,67 @@
+{
+  "stock_photography": {
+    "palette": [
+      "#B7A899",
+      "#374149",
+      "#F3E7D9"
+    ],
+    "medium": "Natural documentary photography",
+    "composition": "Prefer a wide frame and a clearly visible action, with the subject clear of the bottom caption area.",
+    "source_preference": [
+      "local",
+      "pexels",
+      "pixabay"
+    ],
+    "search_preference": "Use concrete objects and actions, editorial stock photo.",
+    "prompt_suffix": "Natural documentary photography, believable hands and objects, coherent light, no logos, no overlaid text.",
+    "consistency": "Keep lighting and color temperature coherent."
+  },
+  "warm_storybook": {
+    "palette": [
+      "#607252",
+      "#B36A48",
+      "#F4DFAC"
+    ],
+    "medium": "Hand-painted gouache storybook illustration",
+    "composition": "Wide scene with one clearly readable action and room below it for captions.",
+    "source_preference": [
+      "local",
+      "import"
+    ],
+    "search_preference": "Search the local library for matching gouache illustrations.",
+    "prompt_suffix": "Warm gouache storybook, sage green, ochre and cream, lightly textured paper, no text.",
+    "consistency": "Keep character wardrobe, proportions, brushes and palette consistent."
+  },
+  "warm_editorial": {
+    "palette": [
+      "#A14A34",
+      "#D59A56",
+      "#232B4A"
+    ],
+    "medium": "Textured editorial print illustration",
+    "composition": "Place the central action or metaphor high enough to leave a caption margin.",
+    "source_preference": [
+      "local",
+      "import"
+    ],
+    "search_preference": "Search the local library for matching editorial illustrations.",
+    "prompt_suffix": "Textured warm editorial print illustration, terracotta, ochre and indigo, simple readable silhouettes, no text.",
+    "consistency": "Repeat the same visual motifs when their meaning repeats."
+  },
+  "watercolor": {
+    "palette": [
+      "#899B78",
+      "#C58A78",
+      "#F2EBDD"
+    ],
+    "medium": "Traditional transparent watercolor",
+    "composition": "Favor a single readable subject and calm negative space.",
+    "source_preference": [
+      "local",
+      "import"
+    ],
+    "search_preference": "Search the local library for matching hand-painted watercolor.",
+    "prompt_suffix": "Transparent watercolor washes on cold-pressed cream paper, natural pigments, soft edges, no text.",
+    "consistency": "Keep paper, pigment and wash density coherent."
+  }
+}
