@@ -41,14 +41,21 @@ def sheet(name, rows, pool, output):
     regular = ImageFont.truetype(lesson.FONT, 15)
     small = ImageFont.truetype(lesson.FONT, 13)
     ink = "#302720"
-    draw.text((16, 12), f"{name.title()} · image ranking", font=heading, fill=ink)
-    draw.text((16, 50), "Green outline = visually adjudicated target · M = metadata · C = MobileCLIP cosine",
+    style_sheet = name == "style comparison"
+    title = "Visual styles" if style_sheet else f"{name.title()} · image ranking"
+    legend = ("Styles rendered and reviewed" if style_sheet else
+              "Green outline = visually adjudicated target · M = metadata · C = MobileCLIP cosine")
+    draw.text((16, 12), title, font=heading, fill=ink)
+    draw.text((16, 50), legend,
               font=regular, fill=ink)
     for index, row in enumerate(rows):
         y = 78 + 246 * index
         draw.text((16, y), f"{row['id']}  {row['description']}", font=regular, fill=ink)
         reason = row["reason"] or "no candidate met the metadata threshold"
-        draw.text((16, y + 24), f"Metadata chose {row['baseline'] or 'none'} · {reason}", font=small, fill=ink)
+        if not style_sheet:
+            choice = f" · MobileCLIP chose {row['clip_choice']}" if row["clip_choice"] else ""
+            draw.text((16, y + 24), f"Metadata chose {row['baseline'] or 'none'} · {reason}{choice}",
+                      font=small, fill=ink)
         for col, item in enumerate(pool):
             x, top = 16 + col * cell_w, y + 50
             ident = item["asset_id"]
@@ -60,8 +67,9 @@ def sheet(name, rows, pool, output):
             baseline, clip = row["metadata"].get(ident), row["clip"].get(ident)
             m = f"{baseline:.3f}" if baseline is not None else "—"
             c = f"{clip:.3f}" if clip is not None else "—"
-            draw.text((x, top + 115), f"{ident} · M {m}", font=small, fill=ink)
-            draw.text((x, top + 133), f"C {c} · {item['source']}", font=small, fill=ink)
+            label = item["style"].replace("_", " ").title() if style_sheet else f"{ident} · M {m}"
+            draw.text((x, top + 115), label, font=small, fill=ink)
+            draw.text((x, top + 133), item["source"] if style_sheet else f"C {c} · {item['source']}", font=small, fill=ink)
             draw.text((x, top + 151), textwrap.shorten(item["attribution"], width=23, placeholder="…"),
                       font=small, fill=ink)
     image.save(output, quality=89)
@@ -102,8 +110,8 @@ def main():
                              clip=clip, metadata={item["asset_id"]: item["score"] for item in metadata}))
         results[name] = rows
         sheet(name, rows, pool, args.output / f"{name}-ranking.jpg")
-    style_sample = [next(asset for asset in library if asset["style"] == style)
-                    for style in assets.load(Path(__file__).resolve().parents[1] / "visual_styles.json")]
+    style_sample = [next(asset for asset in library if asset["asset_id"] == ident) for ident in
+                    (f"pexels-{GOLD_STOCK[1]}", "nature-v01", "overthinking-v01", "watercolor-garden")]
     style_rows = [dict(id="Styles", description="Photography, storybook gouache, editorial print, watercolor",
                        gold=None, baseline=None, reason="", metadata={}, clip={})]
     sheet("style comparison", style_rows, style_sample, args.output / "styles.jpg")

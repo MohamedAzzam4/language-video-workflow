@@ -1,6 +1,6 @@
 # Image relevance and style evaluation
 
-Compared 18 planned scenes using local candidate pools. The nature and overthinking tests each use the same six images for both algorithms, with independent captions for metadata scoring. The smallest MobileCLIP2 model was tested as hybrid ONNX on CPU using Apple's S0 normalization. The three model assets total about 112 MB. The complete run took about one second to load the model and about one second to score the 12 illustration descriptions. These small, curated candidate sets favor this model and do not establish accuracy on new topics.
+Compared 18 planned scenes using local candidate pools. The nature and overthinking tests each use the same six images for both algorithms, with independent captions for metadata scoring. The smallest MobileCLIP2 model was tested as hybrid ONNX on CPU using Apple's S0 normalization. The three model assets total about 112 MB. The run took about one second to load the model and under three seconds to score the 12 illustration descriptions. These small, curated candidate sets favor this model and do not establish accuracy on new topics.
 
 | Pool | Metadata top 1 | Metadata with only three tail words | MobileCLIP2 top 1 |
 |---|---:|---:|---:|

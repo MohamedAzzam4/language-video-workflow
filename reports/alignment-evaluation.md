@@ -11,3 +11,5 @@ The stress fixture uses free local Piper Thorsten speech. A separately synthesiz
 | s05 | 14,440 / 15,140 ms | 14,436 / 15,137 ms | +4 / +3 ms |
 
 The short “Ja” was flagged for low mean word probability and had no word highlight. The longest sentence ends 167 ms before the approximate reference. The original text stays visible in a sentence-level cue even when highlighting is disabled. Two of 18 editorial pilot segments and 12 of 72 forest segments were flagged for unreliable words. Shopping and nature had no warnings. This is evidence from synthetic human-like speech and a small boundary probe. Live Gemini deliveries, human recordings with background noise, and universal word-level accuracy were outside this evaluation.
+
+A second pass substituted a sentence absent from the recording at s03. The aligner flagged s03 for missing timing and low probability and flagged the neighboring s04 for a missing word. This makes the affected area visible for review.

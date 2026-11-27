@@ -167,6 +167,9 @@
               {% if not review.candidates %}<p class="msg">{{ review.notes|join(' ') }}</p>{% endif %}
               <label>Replace with your own or licensed image <input type="file" name="replace-{{ scene.id }}"
                 accept=".png,.jpg,.jpeg,.webp"></label>
+              <details><summary>Image generation prompt</summary>
+                <p class="msg">{{ scene.generation_prompt }} {{ styles[visual_ticket.visual_style].prompt_suffix }}</p>
+              </details>
             {% elif scene.reuse %}<p class="msg">Reuses {{ scene.reuse }}.</p>{% endif %}
             <label>Motion <select name="motion-{{ scene.id }}">
               {% for motion in motions %}<option value="{{ motion }}" {{ 'selected' if motion == scene.motion }}>
