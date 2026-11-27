@@ -306,7 +306,7 @@ def demo_track(turns):
     return bytes(pcm), intervals
 
 
-def align_speech(whisper, path, story, samples):
+def whisper_segments(whisper, path, story):
     transcript = "\n".join(turn["text"].strip() for turn in story["turns"])
     print("Aligning captions locally (first run may download Whisper base).", flush=True)
     result = whisper.load_model("base", device="cpu").align(
@@ -316,8 +316,14 @@ def align_speech(whisper, path, story, samples):
     hint = f"Could not align all script turns to {path.name}. The WAV is cached; inspect it before regenerating."
     if result is None or len(result.segments) != len(story["turns"]):
         raise ValueError(hint)
+    return result.segments
+
+
+def align_speech(whisper, path, story, samples):
+    segments = whisper_segments(whisper, path, story)
+    hint = f"Could not align all script turns to {path.name}. The WAV is cached; inspect it before regenerating."
     intervals, previous_end = [], 0
-    for segment in result.segments:
+    for segment in segments:
         if not all(math.isfinite(t) for t in (segment.start, segment.end)):
             raise ValueError(hint)
         start, end = round(segment.start * RATE), min(samples, round(segment.end * RATE))

@@ -1,0 +1,3 @@
+# Phase 5 — Speech and alignment
+
+**PARTIAL.** Slideshow uses the existing single request, model, voice aliases, budget routing and WAV cache. Imported WAV stays byte-identical. Other imports retain their source file and produce a PCM WAV export. Resampling to 24 kHz mono is for analysis only. The shared stable-ts Whisper result supplies per-segment and word timings. The ticket owns caption text. Missing timings, overlaps and low probabilities are surfaced in segment-level diagnostics. An identical WAV and ticket resume the alignment cache. Synthetic test tones verify scheduling and cache behavior. Real-speech evidence is recorded with the pilots.
