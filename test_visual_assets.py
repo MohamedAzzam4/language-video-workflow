@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 from PIL import Image
 
@@ -11,6 +12,19 @@ import visual_assets as assets
 
 
 class Sources(unittest.TestCase):
+    def test_missing_credentials_and_network_errors(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "PEXELS_API_KEY"):
+                assets.search("pexels", "apples", 10, Path(folder), {})
+        url = "https://pixabay.com/api/?key=secret-fixture"
+        for error, text in [(HTTPError(url, 429, "rate limit", {"Retry-After": "60"}, None), "HTTP 429"),
+                            (URLError("private detail"), "network request failed")]:
+            with patch("visual_assets.build_opener") as opener:
+                opener.return_value.open.side_effect = error
+                with self.assertRaisesRegex(ValueError, text) as outcome:
+                    assets.fetch(url, "pixabay")
+                self.assertNotIn("secret-fixture", str(outcome.exception))
+
     def test_image_integrity_and_library_duplicates(self):
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)

@@ -1,5 +1,6 @@
 """Local image validation, stock search and provenance."""
 
+import argparse
 import hashlib
 import io
 import json
@@ -151,15 +152,50 @@ def local_assets(index):
 
 def import_image(index, path, asset):
     """Import an owned or reusable illustration or photograph with its provenance."""
-    info = inspect_image(path.read_bytes())
+    if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", asset["asset_id"]):
+        raise ValueError("Use a lowercase asset ID beginning with a letter.")
+    data = path.read_bytes()
+    info = inspect_image(data)
     assets = load(index) if index.is_file() else []
     for previous in assets:
         if previous.get("sha256") == info["sha256"] and previous["style"] == asset["style"]:
             return previous
+        if previous["asset_id"] == asset["asset_id"]:
+            raise ValueError(f"Asset ID {asset['asset_id']} already has a different image.")
     stored = index.parent / "images" / f"{info['sha256']}{path.suffix.lower()}"
     stored.parent.mkdir(parents=True, exist_ok=True)
     if not stored.is_file():
-        stored.write_bytes(path.read_bytes())
+        stored.write_bytes(data)
     entry = {**asset, **info, "file": stored.relative_to(index.parent).as_posix()}
     dump(index, [*assets, entry])
     return entry
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Import an owned or licensed local image.")
+    parser.add_argument("index", type=Path)
+    parser.add_argument("image", type=Path)
+    parser.add_argument("--id", required=True)
+    parser.add_argument("--description", required=True)
+    parser.add_argument("--style", choices=load(Path(__file__).with_name("visual_styles.json")), required=True)
+    parser.add_argument("--tag", action="append", default=[])
+    parser.add_argument("--source", choices=("local", "generated", *PROVIDERS), default="local")
+    parser.add_argument("--source-url", default="")
+    parser.add_argument("--license", required=True)
+    parser.add_argument("--attribution", required=True)
+    args = parser.parse_args()
+    if not all(value.strip() for value in (args.license, args.attribution, args.description)):
+        parser.error("Provide a description, attribution and applicable license.")
+    if args.source in PROVIDERS and not args.source_url.startswith("https://"):
+        parser.error("Stock images require the original HTTPS source page.")
+    try:
+        entry = import_image(args.index, args.image, dict(asset_id=args.id, description=args.description,
+                             style=args.style, tags=args.tag, source=args.source, source_url=args.source_url,
+                             license=args.license, attribution=args.attribution))
+    except (ValueError, OSError, Image.DecompressionBombError) as exc:
+        parser.exit(1, f"Image import: {exc}\n")
+    print(entry["asset_id"], entry["sha256"])
+
+
+if __name__ == "__main__":
+    main()

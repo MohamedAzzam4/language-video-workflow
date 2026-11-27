@@ -1,7 +1,7 @@
 """Rank scene candidates and freeze locally validated assets before rendering."""
 
-from pathlib import Path
 import re
+import time
 
 from PIL import Image
 
@@ -48,18 +48,37 @@ def rank(visual, candidates, used, seed):
     return sorted(scored, key=lambda item: (-item["score"], assets.digest(f"{seed}:{item['asset_id']}".encode())))
 
 
-def materialize(candidate, folder, statistics):
+def rerank(visual, pool, baseline, scorer, count):
+    candidates = [candidate for candidate in pool if candidate["source"] == "generated"
+                  or candidate["source"] == "local" and candidate.get("semantic_allowed") is True]
+    if len(candidates) < 2 or len(candidates) != len(pool):
+        return baseline
+    scores_by_id = {candidate["asset_id"]: candidate["score"] for candidate in baseline}
+    candidates.sort(key=lambda item: (-scores_by_id.get(item["asset_id"], 0), item["asset_id"]))
+    candidates = candidates[:count]
+    similarities = scorer(visual["description"], candidates)
+    reliable = [{**item, "score": similarities[item["asset_id"]],
+                 "reason": f"MobileCLIP cosine {similarities[item['asset_id']]:.3f}"}
+                for item in candidates if similarities[item["asset_id"]] >= 0.21]
+    return sorted(reliable, key=lambda item: (-item["score"], item["asset_id"])) or baseline
+
+
+def materialize(candidate, folder, statistics, cache):
     if "path" in candidate:
         data = candidate["path"].read_bytes()
     else:
-        index = folder / "stock" / f"{assets.digest(candidate['asset_id'].encode())}.json"
+        downloaded = False
+        index = cache / "stock" / f"{assets.digest(candidate['asset_id'].encode())}.json"
         previous = assets.load(index) if index.is_file() else None
-        if previous and (folder / "images" / previous["sha256"]).is_file():
+        cached = cache / "images" / previous["sha256"] if previous else None
+        if (cached and cached.is_file() and time.time() - index.stat().st_mtime < 86400
+                and assets.digest(cached.read_bytes()) == previous["sha256"]):
             statistics["asset_cache_hits"] += 1
-            data = (folder / "images" / previous["sha256"]).read_bytes()
+            data = cached.read_bytes()
         else:
             statistics["image_downloads"] += 1
             data = assets.fetch(candidate["url"], candidate["source"])
+            downloaded = True
     info = assets.inspect_image(data)
     if candidate.get("sha256", info["sha256"]) != info["sha256"]:
         raise ValueError(f"Library checksum mismatch for {candidate['asset_id']}.")
@@ -69,13 +88,17 @@ def materialize(candidate, folder, statistics):
         temporary = path.with_suffix(".partial")
         temporary.write_bytes(data)
         temporary.replace(path)
-    if "path" not in candidate:
+    if "path" not in candidate and downloaded:
+        stock_image = cache / "images" / info["sha256"]
+        stock_image.parent.mkdir(parents=True, exist_ok=True)
+        if not stock_image.is_file() or assets.digest(stock_image.read_bytes()) != info["sha256"]:
+            stock_image.write_bytes(data)
         assets.dump(index, info)
     return {**{k: v for k, v in candidate.items() if k not in ("path", "url")}, **info,
             "file": f"images/{path.name}"}
 
 
-def prepare(ticket, folder, library, providers, cache, *, count=10, review=False, progress=print):
+def prepare(ticket, folder, library, providers, cache, *, count=10, review=False, progress=print, scorer=None):
     if not 1 <= count <= 30 or set(providers) - assets.PROVIDERS.keys():
         raise ValueError("Use 1–30 candidates and supported stock providers.")
     style = ticket["visual_style"]
@@ -106,13 +129,17 @@ def prepare(ticket, folder, library, providers, cache, *, count=10, review=False
             else:
                 continue
             progress(f"Image ranking · {ident}")
-            ranked = rank(visual, pool, used, ticket["seed"])[:count]
+            ranked = rank(visual, pool, used, ticket["seed"])
+            if provider is None and scorer:
+                ranked = rerank(visual, [item for item in pool if item["asset_id"] not in used],
+                                ranked, scorer, count)
+            ranked = ranked[:count]
             seen = set()
             for candidate in ranked:
                 if candidate["asset_id"] in used:
                     continue
                 try:
-                    item = materialize(candidate, folder, statistics)
+                    item = materialize(candidate, folder, statistics, cache)
                 except (ValueError, OSError, Image.DecompressionBombError) as exc:
                     notes.append(f"{candidate['asset_id']}: {exc}")
                     continue
@@ -130,6 +157,10 @@ def prepare(ticket, folder, library, providers, cache, *, count=10, review=False
                 break
         if selected is None:
             detail = " ".join(notes) or f"No suitable {style} candidate. Import an image with matching metadata."
+            if review:
+                result[ident] = dict(description=visual["description"], selected=None, candidates=[],
+                                     ranking=[], notes=[detail])
+                continue
             raise ValueError(f"Visual {ident}: {detail}")
         hashes.add(selected["sha256"])
         used.add(selected["asset_id"])

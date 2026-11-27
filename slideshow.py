@@ -15,6 +15,7 @@ from tts_routes import TTSRoutes, is_key_env
 import visual_assets as assets
 import visual_audio
 import visual_rank
+from visual_semantic import load_scorer
 import visual_story
 from visual_timeline import compile_timeline
 
@@ -170,12 +171,16 @@ def write_subtitles(timeline, folder):
 
 def encode(timeline, output):
     fps, width, height = (timeline[key] for key in ("fps", "width", "height"))
-    previous, previous_png, entries = None, None, []
+    previous, previous_png, entries, compositions = None, None, [], {}
     with tempfile.TemporaryDirectory(dir=output, prefix=".slideshow-") as directory:
         temp = Path(directory)
         for index, scene in enumerate(timeline["visual_track"]):
-            art, clip = f"art-{index}.png", f"clip-{index}.mp4"
-            compose(output / scene["image"], timeline, scene["focal_point"]).save(temp / art)
+            identity = (scene["sha256"], tuple(scene["focal_point"]))
+            if identity not in compositions:
+                art = f"art-{index}.png"
+                compose(output / scene["image"], timeline, scene["focal_point"]).save(temp / art)
+                compositions[identity] = art
+            art, clip = compositions[identity], f"clip-{index}.mp4"
             frames = scene["end_frame"] - scene["start_frame"]
             filter_graph = movement(scene, fps, width, height)
             commands = ["-filter_threads", "2", "-filter_complex_threads", "2", "-i", art]
@@ -221,24 +226,34 @@ def visual_requirements(ticket):
             for item in ticket["visuals"]]
 
 
-def prepare_images(ticket, output, *, library=None, providers=(), count=10, review=False, progress=print):
+def prepare_images(ticket, output, *, library=None, providers=(), count=10, review=False, progress=print,
+                   semantic_model=None):
     visual_story.validate(ticket)
     identity = dict(style=ticket["visual_style"], visuals=visual_requirements(ticket), seed=ticket["seed"],
                     library=str(library.resolve()) if library else None, providers=list(providers), count=count)
     if library:
         identity["library_sha256"] = assets.digest(library.read_bytes())
+    if semantic_model:
+        identity["model_sha256"] = [
+            assets.digest((semantic_model / name).read_bytes())
+            for name in ("vision_model.onnx", "text_model_quantized.onnx", "tokenizer.json")
+        ]
     path = output / "candidates.json"
     if path.is_file():
         saved = assets.load(path)
         if saved.get("identity") == identity and (not review or saved.get("review")):
+            if review and any(not entry.get("selected") and "reuse" not in entry
+                              for entry in saved["visuals"].values()):
+                return saved
             try:
                 visual_rank.resolve(ticket, saved, output)
                 return saved
             except ValueError:
                 pass
     progress("Image retrieval")
+    scorer = load_scorer(semantic_model) if semantic_model else None
     manifest = visual_rank.prepare(ticket, output, library, providers, output.parent / ".stock-search",
-                                   count=count, review=review, progress=progress)
+                                   count=count, review=review, progress=progress, scorer=scorer)
     manifest.update(identity=identity, review=review)
     assets.dump(path, manifest)
     return manifest
@@ -246,7 +261,7 @@ def prepare_images(ticket, output, *, library=None, providers=(), count=10, revi
 
 def render(ticket, output, *, audio=None, library=None, providers=(), count=10, overrides=None,
            review=False, key=None, model=lesson.TTS_MODEL, routes=None, demo=False, resolved=False,
-           fade_out=False, progress=print, **settings):
+           fade_out=False, progress=print, semantic_model=None, **settings):
     progress("Ticket validation")
     visual_story.validate(ticket)
     output.mkdir(parents=True, exist_ok=True)
@@ -263,7 +278,7 @@ def render(ticket, output, *, audio=None, library=None, providers=(), count=10, 
     else:
         try:
             manifest = prepare_images(ticket, output, library=library, providers=providers, count=count,
-                                      review=review, progress=progress)
+                                      review=review, progress=progress, semantic_model=semantic_model)
         except (ValueError, OSError, KeyError) as exc:
             raise ValueError(f"Image retrieval or ranking: {exc}") from exc
         if review:
@@ -295,6 +310,7 @@ def main():
     parser.add_argument("--library", type=Path)
     parser.add_argument("--provider", choices=assets.PROVIDERS, action="append", default=[])
     parser.add_argument("--candidates", type=int, default=10)
+    parser.add_argument("--semantic-model", type=Path, help="Optional MobileCLIP2 ONNX directory for eligible local art.")
     parser.add_argument("--overrides", type=Path)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--review", action="store_true")
@@ -318,6 +334,7 @@ def main():
         routes = TTSRoutes(args.tts_routes) if args.tts_routes and not args.audio and not args.demo else None
         result = render(assets.load(args.script), args.output, audio=args.audio, library=args.library,
                         providers=args.provider, count=args.candidates, demo=args.demo, model=args.tts_model,
+                        semantic_model=args.semantic_model,
                         key=os.environ.get(args.gemini_key_env), routes=routes, review=args.review,
                         resolved=args.resolved, overrides=assets.load(args.overrides) if args.overrides else None,
                         width=args.width, height=args.height, fps=args.fps, composition=args.composition,
