@@ -1,0 +1,17 @@
+[
+  {
+    "asset_id": "forest-trail",
+    "description": "A woman with a backpack walking on a forest trail",
+    "tags": [
+      "forest",
+      "trail",
+      "backpack"
+    ],
+    "style": "warm_storybook",
+    "source": "local",
+    "source_url": "",
+    "license": "Owned or licensed for this project",
+    "attribution": "Your name",
+    "file": "images/forest.webp"
+  }
+]
