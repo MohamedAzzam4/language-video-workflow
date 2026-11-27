@@ -18,17 +18,19 @@ def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome", headless=True)
         page = browser.new_page(viewport={"width": 1600, "height": 900})
+        page.route("**/*", lambda route: route.continue_()
+                   if route.request.url.startswith(args.url.rstrip("/") + "/") else route.abort())
         page.goto(args.url)
         page.wait_for_load_state("networkidle")
         for model in args.model:
-            workflow = read_json(ROOT / "workflows" / f"{model}.json")
+            workflow = read_json(ROOT / ("BEST_WORKFLOW.json" if model == "BEST" else f"workflows/{model}.json"))
             actual = page.evaluate("""async workflow => {
                 const {app} = await import('/scripts/app.js');
                 await app.loadGraphData(workflow);
                 const prompt = await app.graphToPrompt();
                 return prompt.output;
             }""", workflow)
-            expected = read_json(ROOT / "workflows" / f"{model}_api.json")
+            expected = read_json(ROOT / ("BEST_API_WORKFLOW.json" if model == "BEST" else f"workflows/{model}_api.json"))
             for node, definition in expected.items():
                 assert actual[node]["class_type"] == definition["class_type"], (model, node)
                 for key, value in definition["inputs"].items():

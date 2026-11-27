@@ -1,0 +1,182 @@
+[
+  {
+    "index": 1,
+    "file": "01-phone.png",
+    "attempt": "r4-klein-storybook-phone-1024x576-43311",
+    "original": "outputs/production_attempts/r4-klein-storybook-phone-1024x576-43311.png",
+    "seed": 43311,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. First-person macro view. One pair of hands from the lower edge holds a single dark teal smartphone above a bare cream desk. Tiny blank message bubble on its screen. Crop tight to hands and phone. No face or body. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "Single pair of hands frames one phone and an empty message icon."
+  },
+  {
+    "index": 2,
+    "file": "02-desk.png",
+    "attempt": "r4-klein-storybook-desk-1024x576-43312",
+    "original": "outputs/production_attempts/r4-klein-storybook-desk-1024x576-43312.png",
+    "seed": 43312,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Side-on interior at dusk. One woman alone at the desk, looking down at a single phone beneath one small warm lamp. No other person. She has a short dark wavy bob, warm tan skin, a rust sweater and teal trousers. Muted cream, rust and teal. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "One woman rereads her phone beneath the desk lamp."
+  },
+  {
+    "index": 3,
+    "file": "03-loop.png",
+    "attempt": "r4-klein-storybook-loop-1024x576-43313",
+    "original": "outputs/production_attempts/r4-klein-storybook-loop-1024x576-43313.png",
+    "seed": 43313,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. One very large profile head on the left, woman with short dark wavy bob and a rust collar. To the right of this single face, two arrows form one loop around a small tangled line. Diagram with generous cream negative space. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "A single profile and isolated looping arrows convey repeated thought."
+  },
+  {
+    "index": 4,
+    "file": "04-bed.png",
+    "attempt": "r4-klein-storybook-bed-1024x576-43214",
+    "original": "outputs/production_attempts/r4-klein-storybook-bed-1024x576-43214.png",
+    "seed": 43214,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Wide room view; the person sits perched on the edge of the bed under a blue moonlit window with feet on the floor. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "The protagonist sits upright alone in a moonlit bedroom."
+  },
+  {
+    "index": 5,
+    "file": "05-clock.png",
+    "attempt": "r4-klein-storybook-clock-1024x576-43315",
+    "original": "outputs/production_attempts/r4-klein-storybook-clock-1024x576-43315.png",
+    "seed": 43315,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. One bedside alarm clock alone on the wooden nightstand, both hands pointing straight up, unlabeled tick marks instead of numerals. Moonlight through a window. Muted teal with a small rusty blanket corner at far right. Macro object shot. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "Around 1 a.m. on the clock supports the late-night wakefulness beat."
+  },
+  {
+    "index": 6,
+    "file": "06-fork.png",
+    "attempt": "r4-klein-storybook-fork-1024x576-43316",
+    "original": "outputs/production_attempts/r4-klein-storybook-fork-1024x576-43316.png",
+    "seed": 43316,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Overhead map-like view of one dusty path that branches into a distinct Y. One small woman with dark bob and a rust sweater stands at the base of the Y, paused and looking between the two branches. Open cream land, muted teal and rust. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "A small figure pauses at the stem of a clean Y-shaped branching path."
+  },
+  {
+    "index": 7,
+    "file": "07-tangle.png",
+    "attempt": "r4-klein-storybook-tangle-1024x576-43217",
+    "original": "outputs/production_attempts/r4-klein-storybook-tangle-1024x576-43217.png",
+    "seed": 43217,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Close-up top-down view of a hand holding a small tangled ball of string, with one loose end distinct. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "Tangled string and a loose end are distinct in the woman's raised hand."
+  },
+  {
+    "index": 8,
+    "file": "08-mirror.png",
+    "attempt": "r4-klein-storybook-mirror-1024x576-43318",
+    "original": "outputs/production_attempts/r4-klein-storybook-mirror-1024x576-43318.png",
+    "seed": 43318,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Three-quarter view from behind, one woman with short dark wavy bob wearing a rust sweater stands in front of a simple wall mirror. Her reflection has the same visible rust sweater and bob. Worried eyes on the reflection, minimalist cream bathroom. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "A worried reflection repeats the hair and rust sweater clearly."
+  },
+  {
+    "index": 9,
+    "file": "09-comparison.png",
+    "attempt": "r4-klein-storybook-comparison-1024x576-43219",
+    "original": "outputs/production_attempts/r4-klein-storybook-comparison-1024x576-43219.png",
+    "seed": 43219,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Two simple blank speech bubbles side by side, one plain and one showing a small tangle; the person looks between them. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "The empty and tangled thought bubbles around one character form a clear contrast."
+  },
+  {
+    "index": 10,
+    "file": "10-write.png",
+    "attempt": "r4-klein-storybook-write-1024x576-43420",
+    "original": "outputs/production_attempts/r4-klein-storybook-write-1024x576-43420.png",
+    "seed": 43420,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Top-down close-up centered on one open spiral-bound paper notebook. Clearly visible curved center seam and little metal spiral rings. Exactly one right hand in a russet cuff writes a single abstract pencil curve across the paper. No second hand, no other objects, no letters. Soft cream and faded teal. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "One hand writes an abstract line in a clearly bound notebook without letters."
+  },
+  {
+    "index": 11,
+    "file": "11-facts.png",
+    "attempt": "r4-klein-storybook-facts-1024x576-43421",
+    "original": "outputs/production_attempts/r4-klein-storybook-facts-1024x576-43421.png",
+    "seed": 43421,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Close-up looking straight down at a cream table. Two small separated piles of blank rectangular paper cards, one off-white and one muted teal. Only one hand, entering from the bottom of the picture in a rust-colored cuff, moves a single cream card toward its matching pile. No other arms or figures. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "One hand sorts a plain card into two clear color groups without an extra figure."
+  },
+  {
+    "index": 12,
+    "file": "12-reframe.png",
+    "attempt": "r4-klein-storybook-reframe-1024x576-43322",
+    "original": "outputs/production_attempts/r4-klein-storybook-reframe-1024x576-43322.png",
+    "seed": 43322,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Tight side view of a single hand in a rust sleeve turning over one small muted teal card on a cream table. The reverse of that same card shows a centered warm golden circle. Focus on the card between fingertips; hands only. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "One card with a golden circle is held at turning angle by one pair of hands."
+  },
+  {
+    "index": 13,
+    "file": "13-breathe.png",
+    "attempt": "r4-klein-storybook-breathe-1024x576-43323",
+    "original": "outputs/production_attempts/r4-klein-storybook-breathe-1024x576-43323.png",
+    "seed": 43323,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Chest-up portrait of one dark-bobbed woman wearing a rust sweater. Eyes closed and relaxed shoulders. One hand resting flat over her heart; her other arm hangs low out of frame. Plain cream background, quiet expression. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "Closed eyes and one hand at the chest communicate calm breathing."
+  },
+  {
+    "index": 14,
+    "file": "14-water.png",
+    "attempt": "r4-klein-storybook-water-1024x576-43324",
+    "original": "outputs/production_attempts/r4-klein-storybook-water-1024x576-43324.png",
+    "seed": 43324,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Close-up of a clear glass on a bare wooden table. A hand with a rust cuff tilts a small pitcher over the glass and a clear continuous stream of water visibly connects the pitcher spout to the glass. Crop to the objects and one hand only. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "A visible stream from the cup into the glass clearly communicates pouring."
+  },
+  {
+    "index": 15,
+    "file": "15-walk.png",
+    "attempt": "r4-klein-storybook-walk-1024x576-43225",
+    "original": "outputs/production_attempts/r4-klein-storybook-walk-1024x576-43225.png",
+    "seed": 43225,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Wide view of the person taking a slow walk on a quiet tree-lined path among a few falling leaves. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "The protagonist walks down a spare park path with autumn colors."
+  },
+  {
+    "index": 16,
+    "file": "16-ground.png",
+    "attempt": "r4-klein-storybook-ground-1024x576-43326",
+    "original": "outputs/production_attempts/r4-klein-storybook-ground-1024x576-43326.png",
+    "seed": 43326,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Ground-level close-up. A pair of black shoes and the bottom cuffs of muted teal trousers are the only part of one walker visible. One foot presses against a few orange leaves on a quiet park path. Tight crop below the knees. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "One walker's shoes and autumn leaves fill the frame with no second figure."
+  },
+  {
+    "index": 17,
+    "file": "17-window.png",
+    "attempt": "r4-klein-storybook-window-1024x576-43327",
+    "original": "outputs/production_attempts/r4-klein-storybook-window-1024x576-43327.png",
+    "seed": 43327,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. One woman with a dark wavy bob and a rust sweater reaches to push a visibly open window outward. Her hand touches the open window frame. One airy pale curtain lifts slightly into the room. Clear side view at dawn. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "One protagonist pushes open a window and the pale curtain billows."
+  },
+  {
+    "index": 18,
+    "file": "18-support.png",
+    "attempt": "r4-klein-storybook-support-1024x576-43228",
+    "original": "outputs/production_attempts/r4-klein-storybook-support-1024x576-43228.png",
+    "seed": 43228,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. A wide two-person scene from behind at a park bench. The main person gestures naturally while a friend listens. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "Two deliberately distinct people on a bench read as a supportive conversation."
+  },
+  {
+    "index": 19,
+    "file": "19-notebook.png",
+    "attempt": "r4-klein-storybook-notebook-1024x576-43229",
+    "original": "outputs/production_attempts/r4-klein-storybook-notebook-1024x576-43229.png",
+    "seed": 43229,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Close-up of the main person's hand closing the simple notebook on a desk beside an unmarked warm tea mug. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "A hand resting on the closed notebook beside a mug conveys closure."
+  },
+  {
+    "index": 20,
+    "file": "20-tea.png",
+    "attempt": "r4-klein-storybook-tea-1024x576-43330",
+    "original": "outputs/production_attempts/r4-klein-storybook-tea-1024x576-43330.png",
+    "seed": 43330,
+    "prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Medium side profile of just one woman recovering her calm by a dawn window. Dark wavy bob, warm tan skin, rust sweater. Her eyes are closed and she sips from a single muted teal tea mug. Soft cream dawn light, uncluttered. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+    "review": "Single side-profile protagonist sips from a teal mug beside the dawn window."
+  }
+]

@@ -44,8 +44,14 @@ def jobs(round_id, models, width, style):
 def prompt_for(job):
     style = PROMPTS["styles"][job["style"]]
     if job["round"] == 4:
-        description = dict(PROMPTS["production"])[job["scene"]]
-        description += " " + PROMPTS["production_identity"]
+        offset = job.get("seed_offset")
+        retake = PROMPTS.get("production_refinements", {}).get(job["scene"]) if offset and offset >= 200 else None
+        if offset and retake is None:
+            retake = PROMPTS.get("production_retakes", {}).get(job["scene"])
+        if retake:
+            description = retake
+        else:
+            description = dict(PROMPTS["production"])[job["scene"]] + " " + PROMPTS["production_identity"]
     else:
         description = PROMPTS["scenarios"][job["scene"]]
     return f"{style} {description} {PROMPTS['guard']}"

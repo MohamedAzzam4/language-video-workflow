@@ -97,5 +97,26 @@
       "tea",
       "Quiet side-on medium shot of the same person calmly drinking tea beside a bright dawn window, with relaxed shoulders."
     ]
-  ]
+  ],
+  "production_retakes": {
+    "phone": "First-person macro view. One pair of hands from the lower edge holds a single dark teal smartphone above a bare cream desk. Tiny blank message bubble on its screen. Crop tight to hands and phone. No face or body.",
+    "desk": "Side-on interior at dusk. One woman alone at the desk, looking down at a single phone beneath one small warm lamp. No other person. She has a short dark wavy bob, warm tan skin, a rust sweater and teal trousers. Muted cream, rust and teal.",
+    "loop": "One very large profile head on the left, woman with short dark wavy bob and a rust collar. To the right of this single face, two arrows form one loop around a small tangled line. Diagram with generous cream negative space.",
+    "clock": "One bedside alarm clock alone on the wooden nightstand, both hands pointing straight up, unlabeled tick marks instead of numerals. Moonlight through a window. Muted teal with a small rusty blanket corner at far right. Macro object shot.",
+    "fork": "Overhead map-like view of one dusty path that branches into a distinct Y. One small woman with dark bob and a rust sweater stands at the base of the Y, paused and looking between the two branches. Open cream land, muted teal and rust.",
+    "mirror": "Three-quarter view from behind, one woman with short dark wavy bob wearing a rust sweater stands in front of a simple wall mirror. Her reflection has the same visible rust sweater and bob. Worried eyes on the reflection, minimalist cream bathroom.",
+    "write": "Bird’s-eye view directly above a desk. One hand with a rust sleeve writes a single loose abstract pencil curve in a blank notebook, the other hand rests flat on the desk. Warm cream paper, muted teal edge. No face, no body, no lettering.",
+    "facts": "Top-down view directly above a cream table. A single pair of hands with rust sweater sleeves sorts plain paper cards into two clearly separated piles, one light cream and one pale teal. The objects and hands fill the frame. Nobody’s face is visible.",
+    "reframe": "Tight side view of a single hand in a rust sleeve turning over one small muted teal card on a cream table. The reverse of that same card shows a centered warm golden circle. Focus on the card between fingertips; hands only.",
+    "water": "Close-up of a clear glass on a bare wooden table. A hand with a rust cuff tilts a small pitcher over the glass and a clear continuous stream of water visibly connects the pitcher spout to the glass. Crop to the objects and one hand only.",
+    "ground": "Ground-level close-up. A pair of black shoes and the bottom cuffs of muted teal trousers are the only part of one walker visible. One foot presses against a few orange leaves on a quiet park path. Tight crop below the knees.",
+    "window": "One woman with a dark wavy bob and a rust sweater reaches to push a visibly open window outward. Her hand touches the open window frame. One airy pale curtain lifts slightly into the room. Clear side view at dawn.",
+    "tea": "Medium side profile of just one woman recovering her calm by a dawn window. Dark wavy bob, warm tan skin, rust sweater. Her eyes are closed and she sips from a single muted teal tea mug. Soft cream dawn light, uncluttered.",
+    "breathe": "Chest-up portrait of one dark-bobbed woman wearing a rust sweater. Eyes closed and relaxed shoulders. One hand resting flat over her heart; her other arm hangs low out of frame. Plain cream background, quiet expression."
+  },
+  "production_refinements": {
+    "clock": "Quiet late-night still life. One round muted-teal bedside alarm clock on a wooden table and a rust blanket corner. Clock face has only short tick marks and exactly one visible black needle pointing vertically up to indicate both hands together at twelve. Small moonlit window behind. No people, no letters or numerals.",
+    "write": "Top-down close-up centered on one open spiral-bound paper notebook. Clearly visible curved center seam and little metal spiral rings. Exactly one right hand in a russet cuff writes a single abstract pencil curve across the paper. No second hand, no other objects, no letters. Soft cream and faded teal.",
+    "facts": "Close-up looking straight down at a cream table. Two small separated piles of blank rectangular paper cards, one off-white and one muted teal. Only one hand, entering from the bottom of the picture in a rust-colored cuff, moves a single cream card toward its matching pile. No other arms or figures."
+  }
 }

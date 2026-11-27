@@ -94,5 +94,185 @@
       "60": 302.8,
       "100": 504.7
     }
+  },
+  "r2-klein-flat-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 6.947,
+    "max_warm_seconds": 10.89,
+    "max_total_vram_mib": 7661.3,
+    "estimates_seconds": {
+      "30": 208.4,
+      "60": 416.8,
+      "100": 694.7
+    }
+  },
+  "r2-klein-editorial-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 6.879,
+    "max_warm_seconds": 7.137,
+    "max_total_vram_mib": 7757.2,
+    "estimates_seconds": {
+      "30": 206.4,
+      "60": 412.7,
+      "100": 687.9
+    }
+  },
+  "r2-klein-stickman-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 6.982,
+    "max_warm_seconds": 7.237,
+    "max_total_vram_mib": 7667.9,
+    "estimates_seconds": {
+      "30": 209.5,
+      "60": 418.9,
+      "100": 698.2
+    }
+  },
+  "r2-klein-storybook-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 7.114,
+    "max_warm_seconds": 7.342,
+    "max_total_vram_mib": 7781.2,
+    "estimates_seconds": {
+      "30": 213.4,
+      "60": 426.8,
+      "100": 711.4
+    }
+  },
+  "r2-schnell-flat-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 52.582,
+    "max_warm_seconds": 55.349,
+    "max_total_vram_mib": 7184.3,
+    "estimates_seconds": {
+      "30": 1577.5,
+      "60": 3154.9,
+      "100": 5258.2
+    }
+  },
+  "r2-schnell-editorial-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 50.688,
+    "max_warm_seconds": 53.492,
+    "max_total_vram_mib": 7253.0,
+    "estimates_seconds": {
+      "30": 1520.6,
+      "60": 3041.2,
+      "100": 5068.8
+    }
+  },
+  "r2-schnell-stickman-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 52.104,
+    "max_warm_seconds": 53.623,
+    "max_total_vram_mib": 7229.6,
+    "estimates_seconds": {
+      "30": 1563.1,
+      "60": 3126.2,
+      "100": 5210.4
+    }
+  },
+  "r2-schnell-storybook-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 53.766,
+    "max_warm_seconds": 55.021,
+    "max_total_vram_mib": 7545.8,
+    "estimates_seconds": {
+      "30": 1613.0,
+      "60": 3226.0,
+      "100": 5376.6
+    }
+  },
+  "r3-klein-storybook-768": {
+    "ok": 3,
+    "attempts": 3,
+    "median_warm_seconds": 5.492,
+    "max_warm_seconds": 5.594,
+    "max_total_vram_mib": 7671.9,
+    "estimates_seconds": {
+      "30": 164.8,
+      "60": 329.5,
+      "100": 549.2
+    }
+  },
+  "r3-klein-storybook-1024": {
+    "ok": 3,
+    "attempts": 3,
+    "median_warm_seconds": 7.072,
+    "max_warm_seconds": 7.84,
+    "max_total_vram_mib": 7588.6,
+    "estimates_seconds": {
+      "30": 212.2,
+      "60": 424.3,
+      "100": 707.2
+    }
+  },
+  "r3-klein-storybook-1280": {
+    "ok": 3,
+    "attempts": 3,
+    "median_warm_seconds": 9.344,
+    "max_warm_seconds": 10.904,
+    "max_total_vram_mib": 7467.0,
+    "estimates_seconds": {
+      "30": 280.3,
+      "60": 560.6,
+      "100": 934.4
+    }
+  },
+  "r3-schnell-storybook-768": {
+    "ok": 3,
+    "attempts": 3,
+    "median_warm_seconds": 50.142,
+    "max_warm_seconds": 50.264,
+    "max_total_vram_mib": 6414.1,
+    "estimates_seconds": {
+      "30": 1504.3,
+      "60": 3008.5,
+      "100": 5014.2
+    }
+  },
+  "r3-schnell-storybook-1024": {
+    "ok": 3,
+    "attempts": 3,
+    "median_warm_seconds": 53.705,
+    "max_warm_seconds": 53.958,
+    "max_total_vram_mib": 6788.4,
+    "estimates_seconds": {
+      "30": 1611.1,
+      "60": 3222.3,
+      "100": 5370.5
+    }
+  },
+  "r3-schnell-storybook-1280": {
+    "ok": 3,
+    "attempts": 3,
+    "median_warm_seconds": 58.815,
+    "max_warm_seconds": 58.875,
+    "max_total_vram_mib": 6807.5,
+    "estimates_seconds": {
+      "30": 1764.4,
+      "60": 3528.9,
+      "100": 5881.5
+    }
+  },
+  "r4-klein-storybook-1024": {
+    "ok": 37,
+    "attempts": 37,
+    "median_warm_seconds": 6.812,
+    "max_warm_seconds": 10.314,
+    "max_total_vram_mib": 7740.1,
+    "estimates_seconds": {
+      "30": 204.3,
+      "60": 408.7,
+      "100": 681.2
+    }
   }
 }

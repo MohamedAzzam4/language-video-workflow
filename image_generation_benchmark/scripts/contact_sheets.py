@@ -57,13 +57,18 @@ def main():
             max_total_vram_mib=max(row["peak_total_gpu_mib"] for row in group),
             estimates_seconds={n: round(median * n, 1) for n in (30, 60, 100)} if median else {},
         )
-    for phase, field in ((1, "scene"), (2, "style")):
+    for phase, field in ((1, "scene"), (2, "style"), (3, "scene")):
         labels = sorted({row[field] for row in rows if row["round"] == phase})
         for label in labels:
             compare = [row for row in rows if row["round"] == phase and row[field] == label]
             if phase == 1:
                 compare = [row for row in compare if row["seed"] == 58231]
             sheet(compare, f"Round {phase} comparison · {label}", out / f"compare-r{phase}-{label}.jpg")
+    production = ROOT / "production_sample" / "manifest.json"
+    if production.is_file():
+        lookup = {row["id"]: row for row in rows}
+        selected = [lookup[item["attempt"]] for item in read_json(production)]
+        sheet(selected, "Overthinking · 20 selected production frames", out / "production-selected.jpg")
     write_json(ROOT / "performance_summary.json", summary)
 
 

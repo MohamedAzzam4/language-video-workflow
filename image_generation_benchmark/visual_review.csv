@@ -47,3 +47,106 @@ r1-klein-flat-nature-1024x576-58231,5,5,5,yes,Very clear shore walk with a palet
 r1-klein-flat-nature-1024x576-91407,5,5,5,yes,Readable walking motion and water with ample negative space.
 r1-klein-flat-overthinking-1024x576-58231,5,5,5,yes,The seated character and moon are clear and the bubbles use abstract marks.
 r1-klein-flat-overthinking-1024x576-91407,3,5,4,no,Character is lying with eyes closed and looks asleep instead of sitting awake.
+r2-klein-flat-shopping-1024x576-58231,4,5,5,no,Four red apples are visible despite the clear supermarket action.
+r2-klein-flat-nature-1024x576-58231,5,5,5,yes,Clear walk beside a wooded lake using simple shapes.
+r2-klein-flat-overthinking-1024x576-58231,5,5,5,yes,Seated person and moon with abstract thought marks.
+r2-klein-flat-study-1024x576-58231,5,5,4,no,Writing and coffee are clear but the notebook contains generated lettering.
+r2-klein-flat-transport-1024x576-58231,5,5,5,yes,Rail platform and glance toward the clock are readable.
+r2-klein-flat-crossroads-1024x576-58231,5,5,5,yes,Clear junction and uncertain chin gesture.
+r2-klein-editorial-shopping-1024x576-58231,3,5,5,no,More than three apples and supermarket setting omitted.
+r2-klein-editorial-nature-1024x576-58231,4,5,5,yes,Shore and walker are legible despite the tiny figure.
+r2-klein-editorial-overthinking-1024x576-58231,3,5,5,no,The person reclines and appears asleep instead of sitting awake.
+r2-klein-editorial-study-1024x576-58231,5,5,4,no,Task and props are clear but the book includes unwanted text.
+r2-klein-editorial-transport-1024x576-58231,3,5,5,no,Clear clock and figure but the bare setting does not read as a station.
+r2-klein-editorial-crossroads-1024x576-58231,5,5,5,yes,Essential gesture and crossroad shapes are clean.
+r2-klein-stickman-shopping-1024x576-58231,3,4,3,no,Extra apples and an additional giant arm make the action visually confusing.
+r2-klein-stickman-nature-1024x576-58231,3,4,4,no,Extra walker and sparse horizontal line make the lakeshore ambiguous.
+r2-klein-stickman-overthinking-1024x576-58231,5,5,5,yes,Simple figure sitting awake with readable night window and thought icons.
+r2-klein-stickman-study-1024x576-58231,5,4,4,no,Notebook has dense lettering and the arms are drawn as solid outlines.
+r2-klein-stickman-transport-1024x576-58231,5,4,5,yes,Rail tracks and clock are easy to identify with near-stickman figure.
+r2-klein-stickman-crossroads-1024x576-58231,5,5,5,yes,Simple gesture and clearly diverging paths.
+r2-klein-storybook-shopping-1024x576-58231,5,5,4,yes,Three apples and a hand above cart give clear action with a visible store.
+r2-klein-storybook-nature-1024x576-58231,5,5,5,yes,Readable walking pose and quiet wooded shoreline in a coherent palette.
+r2-klein-storybook-overthinking-1024x576-58231,5,5,5,yes,Upright person against the headboard with night light and a few thought icons.
+r2-klein-storybook-study-1024x576-58231,5,5,4,no,Clear coffee and study gesture but visible generated lettering.
+r2-klein-storybook-transport-1024x576-58231,5,5,4,yes,Platform roof and tracks frame a person looking toward the clock.
+r2-klein-storybook-crossroads-1024x576-58231,4,5,5,yes,Curving paths diverge visibly and hesitant posture is understandable.
+r2-schnell-flat-shopping-1024x576-58231,3,5,4,no,Hand holds the handle and six apples replace the requested transfer.
+r2-schnell-flat-nature-1024x576-58231,5,5,5,yes,Readable walking pose on the bank beside strong tree silhouettes.
+r2-schnell-flat-overthinking-1024x576-58231,5,5,5,yes,Clear seated figure lit by a night window and understated thought marks.
+r2-schnell-flat-study-1024x576-58231,5,5,5,yes,Student writing in an open notebook with a visible mug and no legible fake text.
+r2-schnell-flat-transport-1024x576-58231,5,5,4,yes,Platform tracks and clock make the sense clear even with a more detailed backdrop.
+r2-schnell-flat-crossroads-1024x576-58231,4,5,5,yes,Back-facing figure pauses between the two wide branches.
+r2-schnell-editorial-shopping-1024x576-58231,4,4,4,no,The hand places an apple but many other apples are already in the cart.
+r2-schnell-editorial-nature-1024x576-58231,5,5,5,yes,Restrained colors and simple subject at a lake bordered by trees.
+r2-schnell-editorial-overthinking-1024x576-58231,5,5,4,yes,Readable seated silhouette against the moonlit window with controlled detail.
+r2-schnell-editorial-study-1024x576-58231,5,5,4,yes,Side view makes the hand-to-paper action clear and the cup complements the composition.
+r2-schnell-editorial-transport-1024x576-58231,5,4,4,yes,Strong clock and platform cues despite busier thin lines.
+r2-schnell-editorial-crossroads-1024x576-58231,3,5,4,no,Figure looks ahead at a largely blank area with only faint path edges.
+r2-schnell-stickman-shopping-1024x576-58231,4,5,4,no,Strong single-line figure and supermarket but five visible apples.
+r2-schnell-stickman-nature-1024x576-58231,5,5,5,yes,Strong single-line walker and recognizable forest and lake.
+r2-schnell-stickman-overthinking-1024x576-58231,5,5,5,yes,Single-line person seated on the bed with spare visual cues.
+r2-schnell-stickman-study-1024x576-58231,5,5,5,yes,Simplified figure in profile with open notebook and cup; marks remain abstract.
+r2-schnell-stickman-transport-1024x576-58231,3,5,4,no,Tracks and clock are clear but the figure is turned away from the clock.
+r2-schnell-stickman-crossroads-1024x576-58231,4,5,5,yes,Single restrained figure poised in front of branching road.
+r2-schnell-storybook-shopping-1024x576-58231,4,4,3,no,Hand places a clear apple but the cart includes many other apples and the aisles contain stray lettering.
+r2-schnell-storybook-nature-1024x576-58231,5,4,5,yes,Person and shoreline are clear with more saturated orange than requested.
+r2-schnell-storybook-overthinking-1024x576-58231,4,3,4,yes,A bedroom and moon make the thought scene readable despite bright orange lighting.
+r2-schnell-storybook-study-1024x576-58231,5,4,5,yes,Clear writing and mug with little distracting detail.
+r2-schnell-storybook-transport-1024x576-58231,5,4,4,yes,Strong railway and clock cues but saturated palette and building details.
+r2-schnell-storybook-crossroads-1024x576-58231,4,4,5,yes,Distinct branches and centered figure in a warm but saturated palette.
+r3-klein-storybook-shopping-768x432-30341,4,5,5,no,Four apples instead of three despite the clear aisle and hand.
+r3-klein-storybook-nature-768x432-30341,5,5,5,yes,Simple walker and lake remain immediately understandable.
+r3-klein-storybook-overthinking-768x432-30341,5,5,5,yes,A seated person and sparse thought cues in a moonlit bedroom.
+r3-klein-storybook-shopping-1024x576-30341,4,5,5,no,Cart and placement gesture are clear but the count is too high.
+r3-klein-storybook-nature-1024x576-30341,5,5,5,yes,More readable center-left walker with good negative space.
+r3-klein-storybook-overthinking-1024x576-30341,5,5,5,yes,Clean silhouette and window with restrained thought bubbles.
+r3-klein-storybook-shopping-1280x720-30341,4,5,4,no,More detail and a second shopper but the number of apples still exceeds three.
+r3-klein-storybook-nature-1280x720-30341,5,5,5,yes,Readable walker and bank; extra detail adds little to the action.
+r3-klein-storybook-overthinking-1280x720-30341,4,5,4,yes,Person is awake looking toward a moonlit window; reclined pose and busier marks make it less direct.
+r3-schnell-storybook-shopping-768x432-30341,4,4,4,no,Clear hand and aisle but the basket already contains several extra apples.
+r3-schnell-storybook-nature-768x432-30341,5,4,5,yes,Strong walker and shoreline with unusually saturated colors.
+r3-schnell-storybook-overthinking-768x432-30341,5,4,5,yes,Readable seated person and night scene; palette is brighter than the muted target.
+r3-schnell-storybook-shopping-1024x576-30341,4,4,4,no,Strong transfer hand but one in hand plus three in the basket.
+r3-schnell-storybook-nature-1024x576-30341,5,4,5,yes,Framed evergreen silhouettes lead to the clearly walking figure.
+r3-schnell-storybook-overthinking-1024x576-30341,5,4,4,no,Person and room communicate the topic but a signature-like mark appears at bottom right.
+r3-schnell-storybook-shopping-1280x720-30341,5,4,5,yes,The visible shopper lowers a hand above three clearly separated apples.
+r3-schnell-storybook-nature-1280x720-30341,5,4,4,yes,Strong setting but the more detailed composition gives the walker less emphasis.
+r3-schnell-storybook-overthinking-1280x720-30341,5,4,5,yes,Seated silhouette against moonlight with restrained background detail.
+r4-klein-storybook-phone-1024x576-43211,3,5,4,no,An apparent second person hands over a phone instead of an isolated first-person phone shot.
+r4-klein-storybook-desk-1024x576-43212,3,5,4,no,Two versions of the protagonist sit at the desk.
+r4-klein-storybook-loop-1024x576-43213,4,5,4,no,The arrows and tangle are readable but a second copy of the protagonist muddies the metaphor.
+r4-klein-storybook-bed-1024x576-43214,5,5,5,yes,The protagonist sits upright alone in a moonlit bedroom.
+r4-klein-storybook-clock-1024x576-43215,3,5,4,no,The clock shows a time other than midnight with misplaced numbers.
+r4-klein-storybook-fork-1024x576-43216,3,5,4,no,An X intersection replaces the branching Y and the person has passed the choice.
+r4-klein-storybook-tangle-1024x576-43217,5,5,5,yes,Tangled string and a loose end are distinct in the woman's raised hand.
+r4-klein-storybook-mirror-1024x576-43218,4,5,4,no,The reflection wears a different top from the figure outside the mirror.
+r4-klein-storybook-comparison-1024x576-43219,4,5,5,yes,The empty and tangled thought bubbles around one character form a clear contrast.
+r4-klein-storybook-write-1024x576-43220,4,5,4,no,The notebook is posed upright with ambiguous hand placement.
+r4-klein-storybook-facts-1024x576-43221,3,5,4,no,Two copies of the same woman sort the cards.
+r4-klein-storybook-reframe-1024x576-43222,3,5,4,no,Two copies of the protagonist hold separate cards instead of one being flipped.
+r4-klein-storybook-breathe-1024x576-43223,4,5,4,no,An ambiguous extra hand near the shoulder distracts from the breathing pose.
+r4-klein-storybook-water-1024x576-43224,2,5,5,no,The hand reaches into a glass instead of pouring from a pitcher.
+r4-klein-storybook-walk-1024x576-43225,5,5,5,yes,The protagonist walks down a spare park path with autumn colors.
+r4-klein-storybook-ground-1024x576-43226,2,5,4,no,Oversized legs and a second partial figure invalidate the grounding close-up.
+r4-klein-storybook-window-1024x576-43227,3,5,4,no,The protagonist stands near the window without visibly opening it.
+r4-klein-storybook-support-1024x576-43228,5,5,5,yes,Two deliberately distinct people on a bench read as a supportive conversation.
+r4-klein-storybook-notebook-1024x576-43229,4,5,5,yes,A hand resting on the closed notebook beside a mug conveys closure.
+r4-klein-storybook-tea-1024x576-43230,3,5,4,no,Two copies of the protagonist face each other instead of one quiet moment.
+r4-klein-storybook-phone-1024x576-43311,5,5,5,yes,Single pair of hands frames one phone and an empty message icon.
+r4-klein-storybook-desk-1024x576-43312,5,5,5,yes,One woman rereads her phone beneath the desk lamp.
+r4-klein-storybook-loop-1024x576-43313,5,5,5,yes,A single profile and isolated looping arrows convey repeated thought.
+r4-klein-storybook-clock-1024x576-43315,4,5,5,yes,Around 1 a.m. on the clock supports the late-night wakefulness beat.
+r4-klein-storybook-fork-1024x576-43316,5,5,5,yes,A small figure pauses at the stem of a clean Y-shaped branching path.
+r4-klein-storybook-mirror-1024x576-43318,5,5,5,yes,A worried reflection repeats the hair and rust sweater clearly.
+r4-klein-storybook-write-1024x576-43320,4,5,4,no,Writing gesture is clear but the object resembles a tablet without a book seam.
+r4-klein-storybook-facts-1024x576-43321,4,5,4,no,Clear color grouping but an extra pair of wrists entered the frame.
+r4-klein-storybook-reframe-1024x576-43322,5,5,5,yes,One card with a golden circle is held at turning angle by one pair of hands.
+r4-klein-storybook-breathe-1024x576-43323,5,5,5,yes,Closed eyes and one hand at the chest communicate calm breathing.
+r4-klein-storybook-water-1024x576-43324,5,5,5,yes,A visible stream from the cup into the glass clearly communicates pouring.
+r4-klein-storybook-ground-1024x576-43326,5,5,5,yes,One walker's shoes and autumn leaves fill the frame with no second figure.
+r4-klein-storybook-window-1024x576-43327,5,5,5,yes,One protagonist pushes open a window and the pale curtain billows.
+r4-klein-storybook-tea-1024x576-43330,5,5,5,yes,Single side-profile protagonist sips from a teal mug beside the dawn window.
+r4-klein-storybook-clock-1024x576-43415,3,5,5,no,Clean graphic but the hands read about seven; the first retake is a better late-night clock.
+r4-klein-storybook-write-1024x576-43420,5,5,5,yes,One hand writes an abstract line in a clearly bound notebook without letters.
+r4-klein-storybook-facts-1024x576-43421,5,5,5,yes,One hand sorts a plain card into two clear color groups without an extra figure.

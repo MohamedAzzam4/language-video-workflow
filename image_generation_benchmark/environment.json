@@ -68,5 +68,17 @@
       }
     ]
   },
-  "planned_comfy_commit": "a277b5bf213e8a44fa34817b7770b54f86ef4cea"
+  "planned_comfy_commit": "a277b5bf213e8a44fa34817b7770b54f86ef4cea",
+  "benchmark_runtime": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "comfy": "0.46.0",
+    "capability": [
+      8,
+      9
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "model_storage": "E:/LanguageVideoComfyBenchmark/models",
+  "verified_weight_bytes": 32392686414
 }

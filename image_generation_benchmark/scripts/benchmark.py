@@ -198,8 +198,12 @@ def main():
     parser.add_argument("--width", type=int, choices=(768, 1024, 1280), default=1024)
     parser.add_argument("--port", type=int, default=8189)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--scene", action="append", help="Run only the specified scene IDs.")
+    parser.add_argument("--seed-offset", type=int, default=0, help="Add to production seeds for reviewed retakes.")
     parser.add_argument("--retry-errors", action="store_true")
     args = parser.parse_args()
+    if args.seed_offset and args.round != 4:
+        parser.error("Only production retakes can change the fixed benchmark seeds.")
 
     path = ROOT / "results.json"
     rows = read_json(path) if path.is_file() else []
@@ -211,10 +215,20 @@ def main():
     pynvml.nvmlInit()
     handle = pynvml.nvmlDeviceGetHandleByIndex(0)
     (ROOT / "logs").mkdir(exist_ok=True)
-    out = ROOT / ("production_sample" if args.round == 4 else "outputs")
+    out = ROOT / "outputs"
+    if args.round == 4:
+        out /= "production_attempts"
     for model_id in args.model:
         model = MODELS[model_id]
         plan = list(jobs(args.round, [model_id], args.width, args.style))
+        if args.scene:
+            if set(args.scene) - {job["scene"] for job in plan}:
+                parser.error("Unknown scene ID for this round.")
+            plan = [job for job in plan if job["scene"] in args.scene]
+        for job in plan:
+            job["seed"] += args.seed_offset
+            if args.seed_offset:
+                job["seed_offset"] = args.seed_offset
         queued = [job for job in plan if job_id(job) not in results or
                   (args.retry_errors and results[job_id(job)]["status"] != "ok")]
         if not queued:
@@ -225,7 +239,7 @@ def main():
                 parser.error(f"Missing or incomplete checkpoint: {weight}")
         try:
             records(base, "/system_stats")
-        except (URLError, TimeoutError):
+        except (URLError, TimeoutError, ConnectionResetError):
             pass
         else:
             parser.error(f"ComfyUI port {args.port} already in use.")
@@ -246,7 +260,7 @@ def main():
                 try:
                     records(base, "/system_stats")
                     break
-                except (URLError, TimeoutError):
+                except (URLError, TimeoutError, ConnectionResetError):
                     sleep(.5)
             else:
                 raise RuntimeError(f"ComfyUI startup timed out. Read {log}")
@@ -274,12 +288,14 @@ def main():
                 print(row["id"], row["status"], f"{row['generation_seconds']:.1f}s",
                       f"{row['peak_total_gpu_mib']:.0f} MiB GPU peak", row["error"], flush=True)
         finally:
-            for child in reversed(local_processes(process.pid)):
+            children = local_processes(process.pid)
+            for child in reversed(children):
                 try:
                     child.terminate()
                 except psutil.NoSuchProcess:
                     pass
             process.wait(timeout=20)
+            psutil.wait_procs(children, timeout=10)
     pynvml.nvmlShutdown()
 
 
