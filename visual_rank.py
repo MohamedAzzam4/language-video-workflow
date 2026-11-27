@@ -75,7 +75,7 @@ def materialize(candidate, folder, statistics):
             "file": f"images/{path.name}"}
 
 
-def prepare(ticket, folder, library, providers, cache, *, count=10, review=False):
+def prepare(ticket, folder, library, providers, cache, *, count=10, review=False, progress=print):
     if not 1 <= count <= 30 or set(providers) - assets.PROVIDERS.keys():
         raise ValueError("Use 1–30 candidates and supported stock providers.")
     style = ticket["visual_style"]
@@ -93,6 +93,7 @@ def prepare(ticket, folder, library, providers, cache, *, count=10, review=False
             if provider is None:
                 pool = local
             elif style == "stock_photography":
+                progress(f"Image retrieval · {ident} · {provider}")
                 pool = []
                 for query in visual["search_queries"]:
                     try:
@@ -104,6 +105,7 @@ def prepare(ticket, folder, library, providers, cache, *, count=10, review=False
                         break
             else:
                 continue
+            progress(f"Image ranking · {ident}")
             ranked = rank(visual, pool, used, ticket["seed"])[:count]
             seen = set()
             for candidate in ranked:

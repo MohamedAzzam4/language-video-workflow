@@ -64,11 +64,12 @@ def aligned_segments(recording, ticket, samples):
     return output
 
 
-def prepare(ticket, folder, audio=None, *, demo=False, key=None, model=lesson.TTS_MODEL, routes=None):
+def prepare(ticket, folder, audio=None, *, demo=False, key=None, model=lesson.TTS_MODEL, routes=None, progress=print):
     folder.mkdir(parents=True, exist_ok=True)
     story = visual_story.speech_story(ticket)
     target = folder / "audio.wav"
     origin = None
+    progress("Audio import or generation")
     if audio is not None:
         audio = Path(audio)
         data = audio.read_bytes()
@@ -96,6 +97,7 @@ def prepare(ticket, folder, audio=None, *, demo=False, key=None, model=lesson.TT
                 and saved.get("wav_sha256") == assets.digest(target.read_bytes())):
             return saved
     with tempfile.TemporaryDirectory(dir=folder, prefix=".audio-") as directory:
+        progress("Audio alignment")
         wav = Path(directory) / "audio.wav"
         analysis = Path(directory) / "align.wav"
         if demo and audio is None:
