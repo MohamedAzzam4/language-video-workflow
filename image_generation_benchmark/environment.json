@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-27",
+  "os": {
+    "Caption": "Microsoft Windows 11 Pro",
+    "Version": "10.0.26200",
+    "TotalVisibleMemorySize": 24936312,
+    "FreePhysicalMemory": 5822736
+  },
+  "cpu": {
+    "Name": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "NumberOfCores": 14,
+    "NumberOfLogicalProcessors": 20
+  },
+  "disks": [
+    {
+      "DeviceID": "C:",
+      "FileSystem": "NTFS",
+      "FreeSpace": 9542598656,
+      "Size": 510951157760
+    },
+    {
+      "DeviceID": "D:",
+      "FileSystem": "NTFS",
+      "FreeSpace": 12940832768,
+      "Size": 580754862080
+    },
+    {
+      "DeviceID": "E:",
+      "FileSystem": "NTFS",
+      "FreeSpace": 74622693376,
+      "Size": 418620895232
+    }
+  ],
+  "nvidia_query": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 6411, 596.49",
+  "installed_comfy": {
+    "system": {
+      "os": "nt",
+      "ram_total": 25534783488,
+      "ram_free": 5956952064,
+      "comfyui_version": "v0.3.7",
+      "python_version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+      "pytorch_version": "2.5.1+cu124",
+      "embedded_python": true,
+      "argv": [
+        "C:/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/ComfyUI/main.py",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "8190",
+        "--disable-all-custom-nodes",
+        "--user-directory",
+        "E:/LanguageVideoComfyBenchmark/legacy-smoke/user",
+        "--output-directory",
+        "E:/LanguageVideoComfyBenchmark/legacy-smoke/output",
+        "--input-directory",
+        "E:/LanguageVideoComfyBenchmark/legacy-smoke/input"
+      ]
+    },
+    "devices": [
+      {
+        "name": "cuda:0 NVIDIA GeForce RTX 4060 Laptop GPU : cudaMallocAsync",
+        "type": "cuda",
+        "index": 0,
+        "vram_total": 8585216000,
+        "vram_free": 7451181056,
+        "torch_vram_total": 0,
+        "torch_vram_free": 0
+      }
+    ]
+  },
+  "planned_comfy_commit": "a277b5bf213e8a44fa34817b7770b54f86ef4cea"
+}

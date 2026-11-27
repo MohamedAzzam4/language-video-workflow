@@ -1,0 +1,86 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "Simple flat cartoon illustration, clean 2D shapes, flat matte colors, limited warm palette, clear gesture, soft outlines, almost no texture. A person putting three red apples into a metal shopping cart inside a supermarket. Show the action clearly: a hand above the open cart, and exactly three apples visible. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render."
+    }
+  },
+  "3": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 576,
+      "batch_size": 1
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "photorealistic, realistic skin texture, 3D render, complex textures, clutter, watermark, readable text, captions, logos, distorted anatomy, excess detail"
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "3",
+        0
+      ],
+      "steps": 22,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "cfg": 6,
+      "denoise": 1,
+      "seed": 58231
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "benchmark/example"
+    }
+  }
+}

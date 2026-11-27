@@ -1,0 +1,1 @@
+round,model,scene,style,seed,width,height,status,generation_seconds,cold_generation_seconds,warm_generation_seconds,peak_total_gpu_mib,peak_device_increase_mib,torch_allocated_mib,model_loading_seconds,peak_process_rss_mib,cpu_offload_log,image

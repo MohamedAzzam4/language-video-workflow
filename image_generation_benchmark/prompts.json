@@ -1,0 +1,101 @@
+{
+  "scenarios": {
+    "shopping": "A person putting three red apples into a metal shopping cart inside a supermarket. Show the action clearly: a hand above the open cart, and exactly three apples visible.",
+    "nature": "A person walking beside a lake surrounded by trees. Put the walker, shoreline and trees in the same frame.",
+    "overthinking": "A person sitting on a bed at night, unable to sleep because of excessive thoughts. Show the bed and a moonlit window. Subtle thought marks can convey an active mind.",
+    "study": "A student sitting at a desk studying German, with an open notebook and a cup of coffee. Show the student writing in the notebook. Keep written marks abstract and unlettered.",
+    "transport": "A person waiting at a train station and looking up at an analog clock. Show the rail platform, the person and the clock.",
+    "crossroads": "A person standing at a crossroads, unsure which direction to choose. Show two visibly different paths and a hesitant posture."
+  },
+  "styles": {
+    "flat": "Simple flat cartoon illustration, clean 2D shapes, flat matte colors, limited warm palette, clear gesture, soft outlines, almost no texture.",
+    "editorial": "Minimalist 2D editorial illustration, restrained shapes, ample negative space, a clear focal point, only essential props, muted warm colors.",
+    "stickman": "Stickman educational drawing. The principal character is a round circular head with a single line torso, single lines for arms and legs, tiny dot eyes. Black monoline marker on pale cream. Simplified background icons, no solid human silhouette.",
+    "storybook": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details."
+  },
+  "negative": "photorealistic, realistic skin texture, 3D render, complex textures, clutter, watermark, readable text, captions, logos, distorted anatomy, excess detail",
+  "guard": "Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+  "production_identity": "For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode.",
+  "production": [
+    [
+      "phone",
+      "Close-up of one hand holding a phone, the other hand paused above it; one anonymous message bubble represented by a plain blank rectangle."
+    ],
+    [
+      "desk",
+      "Side view of the person rereading a phone message at a desk under a small warm lamp, shoulders tense."
+    ],
+    [
+      "loop",
+      "Profile silhouette of the person's head in the left half, one large looping circular arrow and a small tangle to the right represent repeated thoughts."
+    ],
+    [
+      "bed",
+      "Wide room view; the person sits perched on the edge of the bed under a blue moonlit window with feet on the floor."
+    ],
+    [
+      "clock",
+      "Close-up of a bedside analog clock and the person's hand touching the edge of a blanket; midnight suggested by window light."
+    ],
+    [
+      "fork",
+      "Overhead diagram-like scene of two branching paths of different muted colors; the person pauses at the fork."
+    ],
+    [
+      "tangle",
+      "Close-up top-down view of a hand holding a small tangled ball of string, with one loose end distinct."
+    ],
+    [
+      "mirror",
+      "A person stands at a mirror at dawn, gazing at their own concerned reflection; simple bathroom shelf."
+    ],
+    [
+      "comparison",
+      "Two simple blank speech bubbles side by side, one plain and one showing a small tangle; the person looks between them."
+    ],
+    [
+      "write",
+      "Top-down desk view of the person's hands and pencil writing in a notebook; loose abstract marks only."
+    ],
+    [
+      "facts",
+      "A person sorts three plain small paper cards into two neat piles on a table; the view is oblique from the side."
+    ],
+    [
+      "reframe",
+      "The person flips a muted teal paper card over, a clean warm golden circle on the reverse suggests a new perspective."
+    ],
+    [
+      "breathe",
+      "Chest-up close view of the person relaxing their shoulders, eyes closed, one palm lightly resting on their chest."
+    ],
+    [
+      "water",
+      "Close view of a hand pouring water into one clear glass on an uncluttered table, with sun reflected on it."
+    ],
+    [
+      "walk",
+      "Wide view of the person taking a slow walk on a quiet tree-lined path among a few falling leaves."
+    ],
+    [
+      "ground",
+      "Low close-up of shoes on a park path, one foot pressing gently into a small patch of autumn leaves."
+    ],
+    [
+      "window",
+      "The person opens a window to soft morning air with the curtains billowing lightly; view from inside the room."
+    ],
+    [
+      "support",
+      "A wide two-person scene from behind at a park bench. The main person gestures naturally while a friend listens."
+    ],
+    [
+      "notebook",
+      "Close-up of the main person's hand closing the simple notebook on a desk beside an unmarked warm tea mug."
+    ],
+    [
+      "tea",
+      "Quiet side-on medium shot of the same person calmly drinking tea beside a bright dawn window, with relaxed shoulders."
+    ]
+  ]
+}

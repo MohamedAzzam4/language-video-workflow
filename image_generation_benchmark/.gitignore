@@ -1,0 +1,9 @@
+outputs/
+contact_sheets/
+production_sample/
+logs/
+__pycache__/
+*.part
+*.safetensors
+*.gguf
+*.ckpt
