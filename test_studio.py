@@ -1,4 +1,5 @@
 import base64
+import io
 import json
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ import re
 import tempfile
 import unittest
 from unittest.mock import patch
+from PIL import Image
 
 import lesson
 from lesson_studio import create_app
@@ -16,6 +18,28 @@ EXAMPLE = Path(lesson.__file__).with_name("example.json")
 
 
 class StudioTests(unittest.TestCase):
+    def test_visual_review_accepts_replacement_for_a_missing_scene(self):
+        import visual_assets
+
+        ticket = EXAMPLE.with_name("pilots") / "garden-es.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            client = create_app(folder, demo=True).test_client()
+            token = re.search(r'name="token" value="([^"]+)"', client.get("/").text)[1]
+            form = {"token": token, "ticket": ticket.read_text(encoding="utf-8-sig")}
+            review = client.post("/", data={**form, "action": "review"})
+            self.assertEqual(review.status_code, 200)
+            self.assertIn("No suitable watercolor candidate", review.text)
+            image = io.BytesIO()
+            Image.new("RGB", (960, 540), "navy").save(image, "PNG")
+            image.seek(0)
+            with patch("slideshow.encode"):
+                render = client.post("/", data={**form, "replace-v01": (image, "replacement.png"),
+                                                 "motion-v01": "static"})
+            self.assertEqual(render.status_code, 200)
+            provenance = visual_assets.load(next(folder.glob("*/provenance.json")))
+            self.assertEqual(provenance["v01"]["attribution"], "User-supplied image")
+
     def test_ticket_form_validates_and_renders_a_fenced_demo(self):
         example = EXAMPLE.read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as tmp:

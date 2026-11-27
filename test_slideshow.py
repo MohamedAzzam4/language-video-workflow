@@ -3,6 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -34,6 +35,9 @@ class Slideshow(unittest.TestCase):
             with Image.open(io.BytesIO(frame)) as image:
                 r, g, b = image.getpixel((320, 80))
                 self.assertGreater(g, max(r, b) + 100)
+            with patch.object(slideshow, "encode", side_effect=AssertionError("Repeated completed render")):
+                self.assertEqual(video, slideshow.render(ticket, output, demo=True, library=folder / "library.json",
+                                                         width=640, height=360, font_size=24))
             (output / timeline["visual_track"][1]["image"]).unlink()
             with self.assertRaisesRegex(ValueError, "selected image is missing"):
                 slideshow.render(ticket, output, resolved=True, width=640, height=360)

@@ -13,6 +13,8 @@ import visual_story
 
 
 ALIGNMENT_VERSION = 1
+IMPORT_FORMATS = {".wav": "wav", ".mp3": "mp3", ".m4a": "mov", ".aac": "aac",
+                  ".ogg": "ogg", ".flac": "flac", ".webm": "matroska"}
 
 
 def aligned_segments(recording, ticket, samples):
@@ -74,7 +76,8 @@ def prepare(ticket, folder, audio=None, *, demo=False, key=None, model=lesson.TT
         audio = Path(audio)
         data = audio.read_bytes()
         suffix = audio.suffix.lower()
-        suffix = suffix if suffix in (".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac", ".webm") else ".bin"
+        if suffix not in IMPORT_FORMATS or not data:
+            raise ValueError("Use a nonempty WAV, MP3, M4A, AAC, OGG, FLAC or WebM recording.")
         origin = folder / f"original-{assets.digest(data)[:24]}{suffix}"
         if not origin.is_file():
             with tempfile.NamedTemporaryFile(dir=folder, delete=False) as file:
@@ -112,9 +115,10 @@ def prepare(ticket, folder, audio=None, *, demo=False, key=None, model=lesson.TT
             if audio is None or suffix == ".wav":
                 shutil.copyfile(origin, wav)
             else:
-                subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(origin), "-vn", "-map", "0:a:0",
+                subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-protocol_whitelist", "file,pipe",
+                                "-f", IMPORT_FORMATS[suffix], "-i", str(origin), "-vn", "-map", "0:a:0",
                                 "-c:a", "pcm_s16le", str(wav)], check=True)
-            subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(wav), "-vn", "-map", "0:a:0",
+            subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-f", "wav", "-i", str(wav), "-vn", "-map", "0:a:0",
                             "-ac", "1", "-ar", str(lesson.RATE), "-c:a", "pcm_s16le", str(analysis)], check=True)
             samples = len(lesson.read_pcm(analysis.read_bytes())) // 2
             alignment = aligned_segments(analysis, ticket, samples)

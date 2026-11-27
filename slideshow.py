@@ -292,9 +292,16 @@ def render(ticket, output, *, audio=None, library=None, providers=(), count=10, 
     progress("Timeline compilation")
     timeline = compile_timeline(ticket, alignment, resolved_assets, **settings)
     timeline["fade_out"] = fade_out
-    progress("Video rendering")
-    encode(timeline, output)
-    assets.dump(output / "timeline.json", timeline)
+    timeline_path = output / "timeline.json"
+    incomplete = output / ".render-incomplete"
+    if (resolved or incomplete.exists()
+            or not all((output / name).is_file() for name in ("video.mp4", "subtitles.srt", "words.json"))
+            or not timeline_path.is_file() or assets.load(timeline_path) != timeline):
+        progress("Video rendering")
+        incomplete.touch()
+        encode(timeline, output)
+        assets.dump(timeline_path, timeline)
+        incomplete.unlink()
     assets.dump(output / "provenance.json", {v: {k: item[k] for k in
                 ("asset_id", "file", "description", "source", "source_url", "license", "attribution", "width", "height", "sha256")}
                 for v, item in resolved_assets.items()})

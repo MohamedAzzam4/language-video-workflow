@@ -174,6 +174,9 @@ def prepare(ticket, folder, library, providers, cache, *, count=10, review=False
 
 def resolve(ticket, manifest, folder, overrides=None):
     overrides = overrides or {}
+    changeable = {visual["id"] for visual in ticket["visuals"] if "reuse" not in visual}
+    if not isinstance(overrides, dict) or set(overrides) - changeable:
+        raise ValueError("Image overrides must map non-reused visual IDs to candidate IDs.")
     selected = {}
     used = set()
     for visual in ticket["visuals"]:

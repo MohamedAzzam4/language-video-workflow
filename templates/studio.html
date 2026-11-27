@@ -51,6 +51,16 @@
     #result { margin-top:16px; }
     video { display:block; width:min(100%, 790px); border-radius:9px; background:#2f2622; margin:12px 0; }
     .downloads { display:flex; gap:8px; flex-wrap:wrap; }
+    [hidden] { display:none !important; }
+    .review { margin-top:20px; }
+    .review details { margin:10px 0; padding:10px; border:1px solid #c9baaa; border-radius:8px; }
+    .review summary { cursor:pointer; font-weight:700; }
+    .review img { width:100%; max-width:340px; aspect-ratio:16/9; object-fit:contain;
+                  background:#312821; margin:8px 0; border-radius:6px; }
+    .sources { display:flex; flex-wrap:wrap; gap:12px; margin:8px 0; }
+    .sources label { display:flex; align-items:center; gap:6px; }
+    .sources input { width:auto; min-height:auto; }
+    #visual-settings { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     footer { margin-top:18px; font-size:12px; color:var(--muted); }
     @media (max-width:740px) { .workspace { grid-template-columns:1fr; } main { padding-top:22px; }
                                #ticket { height:290px; } }
@@ -67,6 +77,9 @@
   <div class="workspace">
     <section aria-labelledby="prompt-title">
       <div class="heading"><div><span class="step">01 / Write</span><h2 id="prompt-title">Prepare a prompt</h2></div></div>
+      <label>Renderer <select id="renderer"><option value="portrait">Portrait</option>
+        <option value="slideshow" {{ 'selected' if visual }}>Visual story · slideshow</option></select>
+      </label>
       <div class="choices">
         <label>Language
           <select id="language">{% for code, language in languages.items() %}
@@ -80,6 +93,18 @@
       <label>Topic <span class="msg">(optional)</span>
         <input id="topic" placeholder="e.g. Buying a train ticket" maxlength="240">
       </label>
+      <div id="visual-settings" class="choices" hidden>
+        <label>Content type <select id="content_type">
+          <option value="story">Story</option><option value="educational_narration">Explanation</option>
+          <option value="everyday_situation">Everyday situation</option><option value="dialogue">Dialogue</option>
+        </select></label>
+        <label>Target minutes <input id="duration" type="number" value="1" min="0.1" max="15" step="0.1"></label>
+        <label>Visual style <select id="style">{% for style, details in styles.items() %}
+          <option value="{{ style }}">{{ style.replace('_', ' ').title() }}</option>{% endfor %}</select></label>
+        <label>Narrator voice <select id="voice">{% for voice, name in voices.items() %}
+          <option value="{{ voice }}" {{ 'selected' if voice == 'martin' }}>{{ voice.title() }} · {{ name }}</option>
+        {% endfor %}</select></label>
+      </div>
       <label id="prompt-label" for="prompt">Copy into a new AI chat</label>
       <textarea id="prompt" readonly spellcheck="false">{{ prompt }}</textarea>
       <div class="actions">
@@ -92,16 +117,69 @@
         <div><span class="step">02 / Render</span><h2 id="ticket-title">Paste the lesson ticket</h2></div>
         <button type="button" id="example">Load example</button>
       </div>
-      <p>Use JSON with one turn per sentence. Each turn says who speaks and how they deliver the line.</p>
-      <form id="ticket-form" method="post" action="{{ url_for('index') }}">
+      <p id="ticket-help">Use JSON with one turn per sentence. Each turn says who speaks and how they deliver the line.</p>
+      <form id="ticket-form" method="post" enctype="multipart/form-data" action="{{ url_for('index') }}">
         <input type="hidden" name="token" value="{{ token }}">
         <label for="ticket">Lesson JSON</label>
         <textarea id="ticket" name="ticket" placeholder='{ "title": "...", "language": "de-DE", "level": "A1", "turns": [...] }'
                   spellcheck="false" required>{{ text }}</textarea>
+        <div id="visual-inputs" hidden>
+          <label>Import audio <span class="msg">(optional)</span>
+            <input type="file" name="audio" accept=".wav,.mp3,.flac,.m4a,.ogg,.aac,.webm"></label>
+          {% if has_audio %}<p class="msg">An audio import is saved for this ticket.</p>{% endif %}
+          <div class="sources"><span>Image sources</span>
+            <span class="msg">Local library first</span>
+            {% for provider in available_providers %}<label><input type="checkbox" name="providers" value="{{ provider }}"
+              {{ 'checked' if provider in providers }}>{{ provider.title() }}</label>{% endfor %}
+          </div>
+          <div class="sources"><label><input name="highlight" value="yes" type="checkbox"
+            {{ 'checked' if highlight }}>Highlight aligned words</label></div>
+          <div class="actions">
+            <button type="submit" name="action" value="validate">Validate ticket</button>
+            <button type="submit" name="action" value="review">Review images</button>
+          </div>
+        </div>
+        {% if notice %}<p class="msg" role="status">{{ notice }}</p>{% endif %}
+        {% if visual_ticket and not job %}
+        <div class="review">
+          <h3>Visual plan</h3>
+          {% for scene in visual_ticket.visuals %}
+          {% set review = manifest.get(scene.id) if manifest else none %}
+          <details {{ 'open' if loop.first }}>
+            <summary>{{ scene.from_segment }}–{{ scene.through_segment }} · {{ scene.description }}</summary>
+            {% if review and review.candidates and not scene.reuse %}
+            <div class="candidate">
+              <label>Selected image
+                <select name="choice-{{ scene.id }}">
+                  {% for option in review.candidates %}<option value="{{ option.asset_id }}"
+                    data-src="{{ url_for('candidate', job=asset_job, digest=option.sha256) }}"
+                    data-credit="{{ option.attribution }}" data-source="{{ option.source_url }}"
+                    {{ 'selected' if review.selected == option.asset_id }}>
+                    {{ 'Auto · ' if review.selected == option.asset_id }}{{ option.score }} · {{ option.asset_id }}
+                  </option>{% endfor %}
+                </select>
+              </label>
+              <img alt="{{ scene.description }}" loading="lazy">
+              <p class="msg"><a class="credit"></a></p>
+            </div>
+            {% endif %}
+            {% if review and not scene.reuse %}
+              {% if not review.candidates %}<p class="msg">{{ review.notes|join(' ') }}</p>{% endif %}
+              <label>Replace with your own or licensed image <input type="file" name="replace-{{ scene.id }}"
+                accept=".png,.jpg,.jpeg,.webp"></label>
+            {% elif scene.reuse %}<p class="msg">Reuses {{ scene.reuse }}.</p>{% endif %}
+            <label>Motion <select name="motion-{{ scene.id }}">
+              {% for motion in motions %}<option value="{{ motion }}" {{ 'selected' if motion == scene.motion }}>
+                {{ motion.replace('_', ' ').capitalize() }}</option>{% endfor %}
+            </select></label>
+          </details>
+          {% endfor %}
+        </div>
+        {% endif %}
         {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
         <div class="actions">
-          <button class="primary" id="render-button" type="submit">{{ "Render demo" if demo else "Generate video" }}</button>
-          <span class="msg" role="status" id="render-status">{{ "Test tones, not voices" if demo else "One TTS request per new lesson" }}</span>
+          <button class="primary" id="render-button" name="action" value="render" type="submit">{{ "Render demo" if demo and not has_audio else "Generate video" }}</button>
+          <span class="msg" role="status" id="render-status">{{ "Imported recording" if has_audio else ("Test tones, not voices" if demo else "One TTS request per new lesson") }}</span>
         </div>
       </form>
     </section>
@@ -115,14 +193,23 @@
         <a class="button" href="{{ url_for('file', job=job, name='subtitles.srt', download=1) }}">Subtitles</a>
         <a class="button" href="{{ url_for('file', job=job, name='audio.wav', download=1) }}">Audio</a>
         <a class="button" href="{{ url_for('file', job=job, name='script.json', download=1) }}">Lesson JSON</a>
+        {% if visual %}
+        <a class="button" href="{{ url_for('file', job=job, name='timeline.json', download=1) }}">Timeline</a>
+        <a class="button" href="{{ url_for('file', job=job, name='provenance.json', download=1) }}">Image credits</a>
+        <a class="button" href="{{ url_for('file', job=job, name='words.json', download=1) }}">Word timings</a>
+        {% if original_audio %}<a class="button" href="{{ url_for('file', job=job, name=original_audio, download=1) }}">Original recording</a>{% endif %}
+        {% endif %}
       </div>
     </section>
   {% endif %}
   <footer>Voice model {{ model }} · API keys stay in the terminal environment, not in this form.</footer>
 </main>
 <script>
+(() => {
   const promptTemplate = {{ prompt|tojson }};
+  const visualPrompt = {{ visual_prompt|tojson }};
   const example = {{ example|tojson }};
+  const visualExample = {{ visual_example|tojson }};
   const promptBox = document.getElementById("prompt");
   const ticket = document.getElementById("ticket");
   const topic = document.getElementById("topic");
@@ -132,14 +219,49 @@
   const renderButton = document.getElementById("render-button");
   const renderStatus = document.getElementById("render-status");
   const idleStatus = renderStatus.textContent;
+  const renderer = document.getElementById("renderer");
+  const form = document.getElementById("ticket-form");
+  const visualFields = ["content_type", "duration", "style", "voice"];
+  const useSlides = () => renderer.value === "slideshow";
+
+  function readPromptSettings(story) {
+    if (!story || story.schema_version !== "visual_story_v1") return;
+    renderer.value = "slideshow";
+    language.value = story.language;
+    level.value = story.level;
+    document.getElementById("content_type").value = story.content_type;
+    document.getElementById("duration").value = story.target_duration_minutes;
+    document.getElementById("style").value = story.visual_style;
+    document.getElementById("voice").value = story.speakers?.[0]?.voice_id;
+  }
 
   function updatePrompt() {
     const choices = {topic: topic.value.trim() || "(not supplied)", language: language.value, level: level.value};
-    promptBox.value = promptTemplate.replace(/\{\{(topic|language|level)\}\}/g, (_, key) => choices[key]);
+    for (const key of visualFields) choices[key] = document.getElementById(key).value;
+    promptBox.value = (useSlides() ? visualPrompt : promptTemplate).replace(/\{\{(\w+)\}\}/g, (match, key) => choices[key] ?? match);
+    for (const id of ["visual-settings", "visual-inputs"]) document.getElementById(id).hidden = !useSlides();
+    document.getElementById("ticket-help").textContent = useSlides()
+      ? "Use a visual_story_v1 ticket. Review images before rendering, or generate with automatic selection."
+      : "Use JSON with one turn per sentence. Each turn says who speaks and how they deliver the line.";
     copyStatus.textContent = "Ready to copy.";
   }
-  for (const field of [topic, language, level]) field.addEventListener("input", updatePrompt);
+  for (const field of [topic, language, level, renderer, ...visualFields.map(id => document.getElementById(id))])
+    field.addEventListener("input", updatePrompt);
+  readPromptSettings({{ visual_ticket|default(none)|tojson }});
   updatePrompt();
+  for (const candidate of document.querySelectorAll(".candidate")) {
+    const select = candidate.querySelector("select");
+    const updatePreview = () => {
+      const option = select.selectedOptions[0];
+      candidate.querySelector("img").src = option.dataset.src;
+      const credit = candidate.querySelector(".credit");
+      credit.textContent = option.dataset.credit;
+      credit.removeAttribute("href");
+      if (/^https:\/\//.test(option.dataset.source)) credit.href = option.dataset.source;
+    };
+    select.addEventListener("change", updatePreview);
+    updatePreview();
+  }
   document.getElementById("copy").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(promptBox.value);
@@ -150,17 +272,47 @@
     }
   });
   document.getElementById("example").addEventListener("click", () => {
-    ticket.value = example;
+    ticket.value = useSlides() ? visualExample : example;
+    if (useSlides()) {
+      readPromptSettings(JSON.parse(visualExample));
+      updatePrompt();
+    }
     ticket.focus();
   });
-  document.getElementById("ticket-form").addEventListener("submit", () => {
-    renderButton.disabled = true;
-    renderStatus.textContent = "Rendering. Keep this tab open.";
+  form.addEventListener("submit", async event => {
+    if (!useSlides() && !ticket.value.includes('visual_story_v1')) return;
+    event.preventDefault();
+    const payload = new FormData(form, event.submitter);
+    const buttons = form.querySelectorAll("button[type=submit]");
+    for (const button of buttons) button.disabled = true;
+    renderStatus.textContent = "Ticket validation";
+    const timer = setInterval(async () => {
+      try {
+        const response = await fetch("/progress", {cache:"no-store"});
+        const {stage} = await response.json();
+        if (stage !== "Ready") renderStatus.textContent = stage;
+      } catch {}
+    }, 600);
+    try {
+      const response = await fetch(form.getAttribute("action"), {method:"POST", body:payload});
+      if (response.status === 413) throw new Error("The upload is too large.");
+      const nextPage = await response.text();
+      clearInterval(timer);
+      document.open();
+      document.write(nextPage);
+      document.close();
+    } catch (error) {
+      renderStatus.textContent = error.message;
+    } finally {
+      clearInterval(timer);
+      for (const button of buttons) button.disabled = false;
+    }
   });
   window.addEventListener("pageshow", () => {
     renderButton.disabled = false;
     renderStatus.textContent = idleStatus;
   });
+})();
 </script>
 </body>
 </html>
