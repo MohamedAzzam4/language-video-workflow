@@ -1,0 +1,10 @@
+Write one valid visual_story_v1 JSON ticket. Return the JSON object only.
+Language: {{language}}. CEFR level: {{level}}. Topic: {{topic}}. If the topic is not supplied, choose a level-appropriate topic.
+Content type: {{content_type}}. Target minutes: {{duration}}. Style: {{style}}. Narrator voice: {{voice}}.
+
+Required top-level keys: schema_version (visual_story_v1), title (up to 64 characters), language (de-DE/en-US/es-ES), level (A1 to C2), content_type (story/educational_narration/everyday_situation/dialogue), target_duration_minutes, visual_style (stock_photography/warm_storybook/warm_editorial/watercolor), seed (nonnegative integer), speakers, segments, visuals.
+Use one or two speakers with stable id and voice_id. Available voice IDs are anna, ben, maya, martin. Give dialogue speakers different voices.
+Use up to 120 segments, each with stable id, speaker (speaker ID), text (one spoken sentence, up to 220 characters), and delivery (brief direction, up to 120 characters). Optionally include translation. Spell out difficult numbers and abbreviations as they should be spoken.
+Each visual requires id, from_segment, through_segment, description, motion and transition. Segment ranges must cover the spoken segments in order without gaps or overlaps. Use one image for several sentences when they share a meaning, action, or place. Prefer roughly 8–12 seconds per image when meaning permits. Include search_queries (1–4 short English queries) and generation_prompt (composition and subject in English), or reuse an earlier visual by setting reuse to its ID. A visual description should specify who is doing what to which object. For abstract lessons, show concrete behaviors or clearly readable metaphors. Use a consistent visual style and keep essential objects clear of the subtitle area at the bottom. Optionally supply focal_point as normalized [x,y].
+Motion: static, slow_zoom_in, slow_zoom_out, slow_pan_left, slow_pan_right, slow_pan_up, slow_pan_down. Transition into a visual: cut, crossfade, fade.
+Use lowercase IDs beginning with a letter. Never include timestamps or file paths. Use plain text, no markup and no extra keys.

@@ -1,0 +1,200 @@
+{
+  "schema_version": "visual_story_v1",
+  "title": "Einkaufen im Supermarkt",
+  "language": "de-DE",
+  "level": "A1",
+  "content_type": "everyday_situation",
+  "target_duration_minutes": 1,
+  "visual_style": "stock_photography",
+  "seed": 42,
+  "speakers": [
+    {
+      "id": "narrator",
+      "voice_id": "martin"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "speaker": "narrator",
+      "text": "Heute gehe ich in den Supermarkt.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s02",
+      "speaker": "narrator",
+      "text": "Am Eingang nehme ich einen Einkaufswagen.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s03",
+      "speaker": "narrator",
+      "text": "Der Wagen ist noch leer.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s04",
+      "speaker": "narrator",
+      "text": "Zuerst kaufe ich Obst.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s05",
+      "speaker": "narrator",
+      "text": "Ich sehe rote Äpfel und nehme drei Stück.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s06",
+      "speaker": "narrator",
+      "text": "Die Äpfel lege ich in den Einkaufswagen.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s07",
+      "speaker": "narrator",
+      "text": "Dann gehe ich zum Gemüse.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s08",
+      "speaker": "narrator",
+      "text": "Ich brauche Karotten und Tomaten.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s09",
+      "speaker": "narrator",
+      "text": "Die Karotten sind orange und die Tomaten sind rot.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s10",
+      "speaker": "narrator",
+      "text": "Danach suche ich die Milch.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s11",
+      "speaker": "narrator",
+      "text": "Sie steht im Kühlregal.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s12",
+      "speaker": "narrator",
+      "text": "Ich nehme eine Packung Milch und stelle sie in den Wagen.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s13",
+      "speaker": "narrator",
+      "text": "Jetzt gehe ich zur Kasse.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s14",
+      "speaker": "narrator",
+      "text": "Ich lege die Äpfel, das Gemüse und die Milch auf das Band.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s15",
+      "speaker": "narrator",
+      "text": "Die Kassiererin scannt meinen Einkauf.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s16",
+      "speaker": "narrator",
+      "text": "Ich bezahle mit Karte.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s17",
+      "speaker": "narrator",
+      "text": "Dann packe ich alles in meine Tasche.",
+      "delivery": "Clear and gently paced"
+    },
+    {
+      "id": "s18",
+      "speaker": "narrator",
+      "text": "Jetzt kann ich nach Hause gehen.",
+      "delivery": "Clear and gently paced"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v01",
+      "from_segment": "s01",
+      "through_segment": "s03",
+      "description": "A shopper pushing a metal shopping cart inside a supermarket",
+      "search_queries": [
+        "A shopper pushing a metal shopping cart inside a supermarket"
+      ],
+      "generation_prompt": "A shopper pushing a metal shopping cart inside a supermarket",
+      "motion": "slow_zoom_in",
+      "transition": "fade"
+    },
+    {
+      "id": "v02",
+      "from_segment": "s04",
+      "through_segment": "s06",
+      "description": "A hand choosing red apples from a grocery produce display",
+      "search_queries": [
+        "A hand choosing red apples from a grocery produce display"
+      ],
+      "generation_prompt": "A hand choosing red apples from a grocery produce display",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v03",
+      "from_segment": "s07",
+      "through_segment": "s09",
+      "description": "A shopper choosing carrots and tomatoes in the supermarket vegetable section",
+      "search_queries": [
+        "A shopper choosing carrots and tomatoes in the supermarket vegetable section"
+      ],
+      "generation_prompt": "A shopper choosing carrots and tomatoes in the supermarket vegetable section",
+      "motion": "slow_pan_right",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v04",
+      "from_segment": "s10",
+      "through_segment": "s12",
+      "description": "A shopper reaching for a carton of milk in a refrigerated grocery aisle",
+      "search_queries": [
+        "A shopper reaching for a carton of milk in a refrigerated grocery aisle"
+      ],
+      "generation_prompt": "A shopper reaching for a carton of milk in a refrigerated grocery aisle",
+      "motion": "slow_zoom_out",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v05",
+      "from_segment": "s13",
+      "through_segment": "s15",
+      "description": "A customer placing groceries on a supermarket checkout conveyor belt",
+      "search_queries": [
+        "A customer placing groceries on a supermarket checkout conveyor belt"
+      ],
+      "generation_prompt": "A customer placing groceries on a supermarket checkout conveyor belt",
+      "motion": "slow_pan_left",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v06",
+      "from_segment": "s16",
+      "through_segment": "s18",
+      "description": "A shopper tapping a card on a payment terminal at the supermarket checkout",
+      "search_queries": [
+        "A shopper tapping a card on a payment terminal at the supermarket checkout"
+      ],
+      "generation_prompt": "A shopper tapping a card on a payment terminal at the supermarket checkout",
+      "motion": "slow_zoom_in",
+      "transition": "crossfade"
+    }
+  ]
+}

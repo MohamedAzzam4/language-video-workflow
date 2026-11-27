@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual story ticket v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "title",
+    "language",
+    "level",
+    "content_type",
+    "target_duration_minutes",
+    "visual_style",
+    "seed",
+    "speakers",
+    "segments",
+    "visuals"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "visual_story_v1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "\\S"
+    },
+    "language": {
+      "enum": [
+        "de-DE",
+        "en-US",
+        "es-ES"
+      ]
+    },
+    "level": {
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ]
+    },
+    "content_type": {
+      "enum": [
+        "story",
+        "educational_narration",
+        "everyday_situation",
+        "dialogue"
+      ]
+    },
+    "target_duration_minutes": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 15
+    },
+    "visual_style": {
+      "enum": [
+        "stock_photography",
+        "warm_storybook",
+        "warm_editorial",
+        "watercolor"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "speakers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "voice_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "voice_id": {
+            "enum": [
+              "anna",
+              "ben",
+              "maya",
+              "martin"
+            ]
+          }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 120,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "speaker",
+          "text",
+          "delivery"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "speaker": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 220,
+            "pattern": "\\S"
+          },
+          "delivery": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "\\S"
+          },
+          "translation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 220,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "visuals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 120,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from_segment",
+          "through_segment",
+          "description",
+          "motion",
+          "transition"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "from_segment": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "through_segment": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "\\S"
+          },
+          "search_queries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            }
+          },
+          "generation_prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800,
+            "pattern": "\\S"
+          },
+          "reuse": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "motion": {
+            "enum": [
+              "static",
+              "slow_zoom_in",
+              "slow_zoom_out",
+              "slow_pan_left",
+              "slow_pan_right",
+              "slow_pan_up",
+              "slow_pan_down"
+            ]
+          },
+          "transition": {
+            "enum": [
+              "cut",
+              "crossfade",
+              "fade"
+            ]
+          },
+          "focal_point": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

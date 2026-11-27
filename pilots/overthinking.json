@@ -1,0 +1,200 @@
+{
+  "schema_version": "visual_story_v1",
+  "title": "Warum denken wir zu viel nach?",
+  "language": "de-DE",
+  "level": "B1",
+  "content_type": "educational_narration",
+  "target_duration_minutes": 1.25,
+  "visual_style": "warm_editorial",
+  "seed": 42,
+  "speakers": [
+    {
+      "id": "narrator",
+      "voice_id": "martin"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "speaker": "narrator",
+      "text": "Manchmal lesen wir eine kurze Nachricht immer wieder.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s02",
+      "speaker": "narrator",
+      "text": "Wir fragen uns, warum die andere Person so knapp geantwortet hat.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s03",
+      "speaker": "narrator",
+      "text": "Dabei kennen wir den Grund gar nicht.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s04",
+      "speaker": "narrator",
+      "text": "Besonders am Abend fällt es schwer, mit dem Nachdenken aufzuhören.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s05",
+      "speaker": "narrator",
+      "text": "Im Bett gehen wir das Gespräch noch einmal durch.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s06",
+      "speaker": "narrator",
+      "text": "Obwohl wir müde sind, können wir nicht einschlafen.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s07",
+      "speaker": "narrator",
+      "text": "Unsere Gedanken drehen sich im Kreis.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s08",
+      "speaker": "narrator",
+      "text": "Wir stellen uns dieselbe Frage, finden aber keine neue Antwort.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s09",
+      "speaker": "narrator",
+      "text": "Das ist anstrengend, weil wir ständig nach einer Sicherheit suchen, die es gerade nicht gibt.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s10",
+      "speaker": "narrator",
+      "text": "Es kann helfen, den Gedanken aufzuschreiben.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s11",
+      "speaker": "narrator",
+      "text": "Danach fragen wir uns, was wir wirklich wissen und was wir nur vermuten.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s12",
+      "speaker": "narrator",
+      "text": "Oft erkennen wir dann, dass es mehrere mögliche Erklärungen gibt.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s13",
+      "speaker": "narrator",
+      "text": "Auch eine kurze Pause kann den Kreislauf unterbrechen.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s14",
+      "speaker": "narrator",
+      "text": "Bei einem Spaziergang achten wir auf unsere Schritte und atmen langsam.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s15",
+      "speaker": "narrator",
+      "text": "So kommen wir mit der Aufmerksamkeit zurück in den Moment.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s16",
+      "speaker": "narrator",
+      "text": "Wir müssen nicht jede Frage sofort beantworten.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s17",
+      "speaker": "narrator",
+      "text": "Manche Dinge klären sich erst, wenn wir später mit jemandem sprechen.",
+      "delivery": "Reflective, natural pace"
+    },
+    {
+      "id": "s18",
+      "speaker": "narrator",
+      "text": "Bis dahin dürfen wir das Heft schließen und unseren Morgen in Ruhe beginnen.",
+      "delivery": "Reflective, natural pace"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v01",
+      "from_segment": "s01",
+      "through_segment": "s03",
+      "description": "A worried adult at a desk rereading a message on a phone",
+      "search_queries": [
+        "A worried adult at a desk rereading a message on a phone"
+      ],
+      "generation_prompt": "A worried adult at a desk rereading a message on a phone",
+      "motion": "slow_zoom_in",
+      "transition": "fade"
+    },
+    {
+      "id": "v02",
+      "from_segment": "s04",
+      "through_segment": "s06",
+      "description": "An adult sitting awake in bed next to a moonlit window",
+      "search_queries": [
+        "An adult sitting awake in bed next to a moonlit window"
+      ],
+      "generation_prompt": "An adult sitting awake in bed next to a moonlit window",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v03",
+      "from_segment": "s07",
+      "through_segment": "s09",
+      "description": "A looping ribbon around a head symbolizes a repeated thought",
+      "search_queries": [
+        "A looping ribbon around a head symbolizes a repeated thought"
+      ],
+      "generation_prompt": "A looping ribbon around a head symbolizes a repeated thought",
+      "motion": "slow_pan_right",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v04",
+      "from_segment": "s10",
+      "through_segment": "s12",
+      "description": "An adult writes their worries in a notebook",
+      "search_queries": [
+        "An adult writes their worries in a notebook"
+      ],
+      "generation_prompt": "An adult writes their worries in a notebook",
+      "motion": "slow_zoom_out",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v05",
+      "from_segment": "s13",
+      "through_segment": "s15",
+      "description": "An adult walks calmly through a quiet park and pauses to breathe",
+      "search_queries": [
+        "An adult walks calmly through a quiet park and pauses to breathe"
+      ],
+      "generation_prompt": "An adult walks calmly through a quiet park and pauses to breathe",
+      "motion": "slow_pan_left",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v06",
+      "from_segment": "s16",
+      "through_segment": "s18",
+      "description": "An adult closes a notebook beside a cup of tea in the morning light",
+      "search_queries": [
+        "An adult closes a notebook beside a cup of tea in the morning light"
+      ],
+      "generation_prompt": "An adult closes a notebook beside a cup of tea in the morning light",
+      "motion": "slow_zoom_in",
+      "transition": "crossfade"
+    }
+  ]
+}
