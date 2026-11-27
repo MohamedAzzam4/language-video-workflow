@@ -1,0 +1,686 @@
+{
+  "schema_version": "visual_story_v1",
+  "title": "Einen Waldspaziergang beschreiben",
+  "language": "de-DE",
+  "level": "B1",
+  "content_type": "educational_narration",
+  "target_duration_minutes": 5,
+  "visual_style": "warm_storybook",
+  "seed": 42,
+  "speakers": [
+    {
+      "id": "narrator",
+      "voice_id": "martin"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Am Waldrand halte ich an und sehe mir den Weg an."
+    },
+    {
+      "id": "s02",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Auf der Karte erkenne ich, wo der Pfad beginnt und wohin er führt."
+    },
+    {
+      "id": "s03",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Heute möchte ich langsam gehen und unterwegs genau beobachten."
+    },
+    {
+      "id": "s04",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Nach ein paar Minuten fällt mir ein alter Baum auf."
+    },
+    {
+      "id": "s05",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Ich lege meine Hand vorsichtig auf seinen Stamm."
+    },
+    {
+      "id": "s06",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Die Rinde ist rau und hat tiefe Rillen, in denen sich kleine Tropfen sammeln."
+    },
+    {
+      "id": "s07",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Weiter unten höre ich ein gleichmäßiges Geräusch."
+    },
+    {
+      "id": "s08",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Wenn ich kurz stehen bleibe, kann ich das Plätschern des Baches von den Vögeln unterscheiden."
+    },
+    {
+      "id": "s09",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Zwischen zwei Steinen bildet sich ein kleiner Wirbel."
+    },
+    {
+      "id": "s10",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Vor mir liegt eine Brücke aus Holz."
+    },
+    {
+      "id": "s11",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Die Bretter sind noch feucht, deshalb gehe ich langsam und bleibe in der Mitte."
+    },
+    {
+      "id": "s12",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Von oben kann ich gut sehen, wie schnell der Bach unter mir fließt."
+    },
+    {
+      "id": "s13",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Hinter der Brücke öffnet sich der Wald."
+    },
+    {
+      "id": "s14",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Auf der Wiese wachsen gelbe Blumen zwischen hohen Gräsern."
+    },
+    {
+      "id": "s15",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Ich suche mir einen Platz am Rand und lasse die Pflanzen dort stehen, wo sie wachsen."
+    },
+    {
+      "id": "s16",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "In der Ferne erkenne ich Hügel, die immer blasser werden."
+    },
+    {
+      "id": "s17",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Dort scheint die Abendsonne schon durch die letzten Lücken in den Wolken."
+    },
+    {
+      "id": "s18",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Ich nehme mir einen Moment Zeit, bevor ich mich auf den Rückweg mache."
+    },
+    {
+      "id": "s19",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Ich denke an den Anfang des Spaziergangs zurück."
+    },
+    {
+      "id": "s20",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Zuerst war der Weg breit, später wurde er schmal und steinig."
+    },
+    {
+      "id": "s21",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Mit solchen Gegensätzen kann ich einer anderen Person erklären, wie sich der Wald unterwegs verändert hat."
+    },
+    {
+      "id": "s22",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Auch den alten Baum kann ich genauer beschreiben."
+    },
+    {
+      "id": "s23",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Seine Rinde war nicht glatt, sondern rau und an manchen Stellen beinahe schwarz."
+    },
+    {
+      "id": "s24",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "In einer Vertiefung sah ich hellgrünes Moos, das sich vom dunklen Holz abhob."
+    },
+    {
+      "id": "s25",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Am Bach unterschied sich die Oberfläche von Stelle zu Stelle."
+    },
+    {
+      "id": "s26",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Wo das Wasser schnell floss, bildeten sich kleine Wellen."
+    },
+    {
+      "id": "s27",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "An einer ruhigen Stelle konnte ich sogar die hellen Steine am Boden sehen."
+    },
+    {
+      "id": "s28",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Auf der Brücke hörte ich die Schritte besonders deutlich."
+    },
+    {
+      "id": "s29",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Das Holz klang unter meinen Schuhen anders als der weiche Boden im Wald."
+    },
+    {
+      "id": "s30",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Als ich stehen blieb, war das Wasser wieder das lauteste Geräusch."
+    },
+    {
+      "id": "s31",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Auf der Wiese kam der Wind von vorne und bewegte die hohen Gräser."
+    },
+    {
+      "id": "s32",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Die gelben Blüten fielen mir schon vom Weg aus auf."
+    },
+    {
+      "id": "s33",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Einige standen allein, während andere in kleinen Gruppen zusammenwuchsen."
+    },
+    {
+      "id": "s34",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Über den Hügeln wurde der Himmel langsam orange."
+    },
+    {
+      "id": "s35",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Ein paar dunkle Wolken blieben über der Landschaft hängen."
+    },
+    {
+      "id": "s36",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Je tiefer die Sonne stand, desto länger wurden die Schatten am Rand der Wiese."
+    },
+    {
+      "id": "s37",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Wenn ich den Ausflug erzähle, beginne ich wieder mit dem Weg."
+    },
+    {
+      "id": "s38",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Ich würde sagen, dass ich zuerst zwischen hohen Bäumen unterwegs war."
+    },
+    {
+      "id": "s39",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Danach kann ich erklären, dass es im Schatten deutlich kühler war als auf der offenen Wiese."
+    },
+    {
+      "id": "s40",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Beim Baum hilft mir ein Vergleich, um die Oberfläche zu beschreiben."
+    },
+    {
+      "id": "s41",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Meine Hand konnte leicht über einen Stein gleiten, blieb aber an der groben Rinde hängen."
+    },
+    {
+      "id": "s42",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Dadurch kann ich mir das Wort rau besser merken."
+    },
+    {
+      "id": "s43",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Für den Bach ist ein Geräusch das beste Beispiel."
+    },
+    {
+      "id": "s44",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Ich habe das Wasser erst gehört und es einige Schritte später gesehen."
+    },
+    {
+      "id": "s45",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Wenn ich jetzt das Wort plätschern höre, denke ich an das Wasser zwischen den Steinen."
+    },
+    {
+      "id": "s46",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Bei der Brücke denke ich an die Richtung des Weges."
+    },
+    {
+      "id": "s47",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Ich bin nicht am Bach entlang weitergegangen, sondern auf die andere Seite hinübergegangen."
+    },
+    {
+      "id": "s48",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Der Unterschied ist leicht zu sehen, wenn man sich die Holzbrücke vorstellt."
+    },
+    {
+      "id": "s49",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Das Wort Wiese erinnert mich an einen offenen, hellen Ort."
+    },
+    {
+      "id": "s50",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Dort gibt es viel Gras und nur wenige Bäume, die Schatten werfen."
+    },
+    {
+      "id": "s51",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Die gelben Blumen helfen mir, das Bild von der dunkleren Lichtung im Wald zu unterscheiden."
+    },
+    {
+      "id": "s52",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Zum Schluss erinnere ich mich wieder an den Blick auf die Hügel."
+    },
+    {
+      "id": "s53",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "Ich kann die Bilder des Tages der Reihe nach im Kopf durchgehen."
+    },
+    {
+      "id": "s54",
+      "speaker": "narrator",
+      "delivery": "Steady and thoughtful.",
+      "text": "So bleiben mir die Wörter für den Weg, die Rinde, den Bach, die Brücke und die Wiese leichter im Gedächtnis."
+    },
+    {
+      "id": "s55",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Welche Wörter würdest du benutzen, um den Anfang des Spaziergangs zu beschreiben?"
+    },
+    {
+      "id": "s56",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Vielleicht beginnst du so: Der Weg führt durch einen kühlen Wald."
+    },
+    {
+      "id": "s57",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Dann ergänzt du, ob der Weg breit oder schmal ist."
+    },
+    {
+      "id": "s58",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Schau noch einmal auf den Stamm des Baumes."
+    },
+    {
+      "id": "s59",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Wie würdest du jemandem erklären, wie sich seine Rinde anfühlt?"
+    },
+    {
+      "id": "s60",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Du kannst die Wörter rau, dunkel und uneben miteinander verbinden."
+    },
+    {
+      "id": "s61",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Jetzt denk an das Geräusch des Baches."
+    },
+    {
+      "id": "s62",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Beschreibe zuerst, was du hörst, und danach, was du siehst."
+    },
+    {
+      "id": "s63",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Zum Beispiel: Das Wasser plätschert leise und fließt an hellen Steinen vorbei."
+    },
+    {
+      "id": "s64",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Vor der Brücke kannst du eine Richtung angeben."
+    },
+    {
+      "id": "s65",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Erkläre, wie du von einer Seite auf die andere kommst."
+    },
+    {
+      "id": "s66",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Sag zum Beispiel: Ich gehe über die schmale Holzbrücke hinüber und bleibe kurz stehen."
+    },
+    {
+      "id": "s67",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Auf der Wiese hilft es, zwei Farben zu nennen."
+    },
+    {
+      "id": "s68",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Du kannst das grüne Gras und die gelben Blumen beschreiben."
+    },
+    {
+      "id": "s69",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Versuche danach zu erklären, warum es auf der Wiese heller ist als im Wald."
+    },
+    {
+      "id": "s70",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Stell dir zum Schluss den Himmel über den Hügeln vor."
+    },
+    {
+      "id": "s71",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Wie hat sich das Licht im Laufe des Tages verändert?"
+    },
+    {
+      "id": "s72",
+      "speaker": "narrator",
+      "delivery": "Invite the learner to picture the scene.",
+      "text": "Wenn du deinen Spaziergang erzählst, verbinde die Stationen mit zuerst, danach und zum Schluss."
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v01",
+      "from_segment": "s01",
+      "through_segment": "s03",
+      "description": "A young woman with a green backpack walks beneath tall trees on a forest trail",
+      "search_queries": [
+        "A young woman with a green backpack walks beneath tall trees on a forest trail"
+      ],
+      "generation_prompt": "A young woman with a green backpack walks beneath tall trees on a forest trail",
+      "motion": "slow_zoom_in",
+      "transition": "cut"
+    },
+    {
+      "id": "v02",
+      "from_segment": "s04",
+      "through_segment": "s06",
+      "description": "The woman touches the rough bark of a large tree trunk",
+      "search_queries": [
+        "The woman touches the rough bark of a large tree trunk"
+      ],
+      "generation_prompt": "The woman touches the rough bark of a large tree trunk",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v03",
+      "from_segment": "s07",
+      "through_segment": "s09",
+      "description": "The woman stops beside a clear stream in the forest",
+      "search_queries": [
+        "The woman stops beside a clear stream in the forest"
+      ],
+      "generation_prompt": "The woman stops beside a clear stream in the forest",
+      "motion": "slow_pan_left",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v04",
+      "from_segment": "s10",
+      "through_segment": "s12",
+      "description": "The woman crosses a small wooden bridge over the stream",
+      "search_queries": [
+        "The woman crosses a small wooden bridge over the stream"
+      ],
+      "generation_prompt": "The woman crosses a small wooden bridge over the stream",
+      "motion": "slow_pan_up",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v05",
+      "from_segment": "s13",
+      "through_segment": "s15",
+      "description": "The woman stops in a sunny meadow of yellow wildflowers",
+      "search_queries": [
+        "The woman stops in a sunny meadow of yellow wildflowers"
+      ],
+      "generation_prompt": "The woman stops in a sunny meadow of yellow wildflowers",
+      "motion": "slow_pan_right",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v06",
+      "from_segment": "s16",
+      "through_segment": "s18",
+      "description": "The woman looks over low hills at sunset",
+      "search_queries": [
+        "The woman looks over low hills at sunset"
+      ],
+      "generation_prompt": "The woman looks over low hills at sunset",
+      "motion": "slow_zoom_out",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v07",
+      "from_segment": "s19",
+      "through_segment": "s21",
+      "description": "A young woman with a green backpack walks beneath tall trees on a forest trail",
+      "reuse": "v01",
+      "motion": "slow_zoom_in",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v08",
+      "from_segment": "s22",
+      "through_segment": "s24",
+      "description": "The woman touches the rough bark of a large tree trunk",
+      "reuse": "v02",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v09",
+      "from_segment": "s25",
+      "through_segment": "s27",
+      "description": "The woman stops beside a clear stream in the forest",
+      "reuse": "v03",
+      "motion": "slow_pan_left",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v10",
+      "from_segment": "s28",
+      "through_segment": "s30",
+      "description": "The woman crosses a small wooden bridge over the stream",
+      "reuse": "v04",
+      "motion": "slow_pan_up",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v11",
+      "from_segment": "s31",
+      "through_segment": "s33",
+      "description": "The woman stops in a sunny meadow of yellow wildflowers",
+      "reuse": "v05",
+      "motion": "slow_pan_right",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v12",
+      "from_segment": "s34",
+      "through_segment": "s36",
+      "description": "The woman looks over low hills at sunset",
+      "reuse": "v06",
+      "motion": "slow_zoom_out",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v13",
+      "from_segment": "s37",
+      "through_segment": "s39",
+      "description": "A young woman with a green backpack walks beneath tall trees on a forest trail",
+      "reuse": "v01",
+      "motion": "slow_zoom_in",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v14",
+      "from_segment": "s40",
+      "through_segment": "s42",
+      "description": "The woman touches the rough bark of a large tree trunk",
+      "reuse": "v02",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v15",
+      "from_segment": "s43",
+      "through_segment": "s45",
+      "description": "The woman stops beside a clear stream in the forest",
+      "reuse": "v03",
+      "motion": "slow_pan_left",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v16",
+      "from_segment": "s46",
+      "through_segment": "s48",
+      "description": "The woman crosses a small wooden bridge over the stream",
+      "reuse": "v04",
+      "motion": "slow_pan_up",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v17",
+      "from_segment": "s49",
+      "through_segment": "s51",
+      "description": "The woman stops in a sunny meadow of yellow wildflowers",
+      "reuse": "v05",
+      "motion": "slow_pan_right",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v18",
+      "from_segment": "s52",
+      "through_segment": "s54",
+      "description": "The woman looks over low hills at sunset",
+      "reuse": "v06",
+      "motion": "slow_zoom_out",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v19",
+      "from_segment": "s55",
+      "through_segment": "s57",
+      "description": "A young woman with a green backpack walks beneath tall trees on a forest trail",
+      "reuse": "v01",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v20",
+      "from_segment": "s58",
+      "through_segment": "s60",
+      "description": "The woman touches the rough bark of a large tree trunk",
+      "reuse": "v02",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v21",
+      "from_segment": "s61",
+      "through_segment": "s63",
+      "description": "The woman stops beside a clear stream in the forest",
+      "reuse": "v03",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v22",
+      "from_segment": "s64",
+      "through_segment": "s66",
+      "description": "The woman crosses a small wooden bridge over the stream",
+      "reuse": "v04",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v23",
+      "from_segment": "s67",
+      "through_segment": "s69",
+      "description": "The woman stops in a sunny meadow of yellow wildflowers",
+      "reuse": "v05",
+      "motion": "static",
+      "transition": "crossfade"
+    },
+    {
+      "id": "v24",
+      "from_segment": "s70",
+      "through_segment": "s72",
+      "description": "The woman looks over low hills at sunset",
+      "reuse": "v06",
+      "motion": "static",
+      "transition": "crossfade"
+    }
+  ]
+}

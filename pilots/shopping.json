@@ -23,13 +23,13 @@
     {
       "id": "s02",
       "speaker": "narrator",
-      "text": "Am Eingang nehme ich einen Einkaufswagen.",
+      "text": "Am Eingang stehen die Einkaufswagen in einer Reihe.",
       "delivery": "Clear and gently paced"
     },
     {
       "id": "s03",
       "speaker": "narrator",
-      "text": "Der Wagen ist noch leer.",
+      "text": "Ich nehme einen leeren Einkaufswagen.",
       "delivery": "Clear and gently paced"
     },
     {
@@ -41,13 +41,13 @@
     {
       "id": "s05",
       "speaker": "narrator",
-      "text": "Ich sehe rote Äpfel und nehme drei Stück.",
+      "text": "Ich sehe rote und grüne Äpfel in der Auslage.",
       "delivery": "Clear and gently paced"
     },
     {
       "id": "s06",
       "speaker": "narrator",
-      "text": "Die Äpfel lege ich in den Einkaufswagen.",
+      "text": "Ich suche mir ein paar Äpfel aus.",
       "delivery": "Clear and gently paced"
     },
     {
@@ -59,13 +59,13 @@
     {
       "id": "s08",
       "speaker": "narrator",
-      "text": "Ich brauche Karotten und Tomaten.",
+      "text": "Ich sehe viele rote Tomaten.",
       "delivery": "Clear and gently paced"
     },
     {
       "id": "s09",
       "speaker": "narrator",
-      "text": "Die Karotten sind orange und die Tomaten sind rot.",
+      "text": "Ich suche ein paar reife Tomaten aus.",
       "delivery": "Clear and gently paced"
     },
     {
@@ -77,13 +77,13 @@
     {
       "id": "s11",
       "speaker": "narrator",
-      "text": "Sie steht im Kühlregal.",
+      "text": "Im Regal stehen viele Packungen Milch.",
       "delivery": "Clear and gently paced"
     },
     {
       "id": "s12",
       "speaker": "narrator",
-      "text": "Ich nehme eine Packung Milch und stelle sie in den Wagen.",
+      "text": "Ich brauche nur eine Packung.",
       "delivery": "Clear and gently paced"
     },
     {
@@ -95,31 +95,31 @@
     {
       "id": "s14",
       "speaker": "narrator",
-      "text": "Ich lege die Äpfel, das Gemüse und die Milch auf das Band.",
+      "text": "Hinter der Kasse steht eine Kassiererin.",
       "delivery": "Clear and gently paced"
     },
     {
       "id": "s15",
       "speaker": "narrator",
-      "text": "Die Kassiererin scannt meinen Einkauf.",
+      "text": "Vor ihr liegen verschiedene Waren.",
       "delivery": "Clear and gently paced"
     },
     {
       "id": "s16",
       "speaker": "narrator",
-      "text": "Ich bezahle mit Karte.",
+      "text": "Ich bezahle kontaktlos.",
       "delivery": "Clear and gently paced"
     },
     {
       "id": "s17",
       "speaker": "narrator",
-      "text": "Dann packe ich alles in meine Tasche.",
+      "text": "Ich halte meine Karte an das Gerät.",
       "delivery": "Clear and gently paced"
     },
     {
       "id": "s18",
       "speaker": "narrator",
-      "text": "Jetzt kann ich nach Hause gehen.",
+      "text": "Nach dem Bezahlen bringe ich meinen Einkauf nach Hause.",
       "delivery": "Clear and gently paced"
     }
   ],
@@ -128,11 +128,11 @@
       "id": "v01",
       "from_segment": "s01",
       "through_segment": "s03",
-      "description": "A shopper pushing a metal shopping cart inside a supermarket",
+      "description": "A row of empty metal shopping carts by the supermarket entrance",
       "search_queries": [
-        "A shopper pushing a metal shopping cart inside a supermarket"
+        "A row of empty metal shopping carts by the supermarket entrance"
       ],
-      "generation_prompt": "A shopper pushing a metal shopping cart inside a supermarket",
+      "generation_prompt": "A row of empty metal shopping carts by the supermarket entrance",
       "motion": "slow_zoom_in",
       "transition": "fade"
     },
@@ -140,11 +140,11 @@
       "id": "v02",
       "from_segment": "s04",
       "through_segment": "s06",
-      "description": "A hand choosing red apples from a grocery produce display",
+      "description": "Shoppers choosing apples from a grocery produce display",
       "search_queries": [
-        "A hand choosing red apples from a grocery produce display"
+        "Shoppers choosing apples from a grocery produce display"
       ],
-      "generation_prompt": "A hand choosing red apples from a grocery produce display",
+      "generation_prompt": "Shoppers choosing apples from a grocery produce display",
       "motion": "static",
       "transition": "crossfade"
     },
@@ -152,11 +152,11 @@
       "id": "v03",
       "from_segment": "s07",
       "through_segment": "s09",
-      "description": "A shopper choosing carrots and tomatoes in the supermarket vegetable section",
+      "description": "A hand choosing ripe red tomatoes in the supermarket vegetable section",
       "search_queries": [
-        "A shopper choosing carrots and tomatoes in the supermarket vegetable section"
+        "A hand choosing ripe red tomatoes in the supermarket vegetable section"
       ],
-      "generation_prompt": "A shopper choosing carrots and tomatoes in the supermarket vegetable section",
+      "generation_prompt": "A hand choosing ripe red tomatoes in the supermarket vegetable section",
       "motion": "slow_pan_right",
       "transition": "crossfade"
     },
@@ -164,11 +164,11 @@
       "id": "v04",
       "from_segment": "s10",
       "through_segment": "s12",
-      "description": "A shopper reaching for a carton of milk in a refrigerated grocery aisle",
+      "description": "Cartons of milk lined up on grocery store shelves",
       "search_queries": [
-        "A shopper reaching for a carton of milk in a refrigerated grocery aisle"
+        "Cartons of milk lined up on grocery store shelves"
       ],
-      "generation_prompt": "A shopper reaching for a carton of milk in a refrigerated grocery aisle",
+      "generation_prompt": "Cartons of milk lined up on grocery store shelves",
       "motion": "slow_zoom_out",
       "transition": "crossfade"
     },
@@ -176,11 +176,11 @@
       "id": "v05",
       "from_segment": "s13",
       "through_segment": "s15",
-      "description": "A customer placing groceries on a supermarket checkout conveyor belt",
+      "description": "A cashier behind a supermarket checkout counter with products",
       "search_queries": [
-        "A customer placing groceries on a supermarket checkout conveyor belt"
+        "A cashier behind a supermarket checkout counter with products"
       ],
-      "generation_prompt": "A customer placing groceries on a supermarket checkout conveyor belt",
+      "generation_prompt": "A cashier behind a supermarket checkout counter with products",
       "motion": "slow_pan_left",
       "transition": "crossfade"
     },
@@ -188,11 +188,11 @@
       "id": "v06",
       "from_segment": "s16",
       "through_segment": "s18",
-      "description": "A shopper tapping a card on a payment terminal at the supermarket checkout",
+      "description": "A customer holding a card beside a contactless payment terminal at the grocery checkout",
       "search_queries": [
-        "A shopper tapping a card on a payment terminal at the supermarket checkout"
+        "A customer holding a card beside a contactless payment terminal at the grocery checkout"
       ],
-      "generation_prompt": "A shopper tapping a card on a payment terminal at the supermarket checkout",
+      "generation_prompt": "A customer holding a card beside a contactless payment terminal at the grocery checkout",
       "motion": "slow_zoom_in",
       "transition": "crossfade"
     }
