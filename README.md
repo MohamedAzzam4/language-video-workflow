@@ -86,3 +86,9 @@ python -m unittest -v
 ```
 
 The tests need FFmpeg and ffprobe. They check video timing, speaker changes, Windows JSON compatibility, provider routing, studio renders, budget handoff, and caching without live API requests.
+
+## Visual storytelling experiment
+
+The experimental branch adds the `slideshow` renderer and the Visual story option in Lesson Studio. Paste a `visual_story_v1` ticket, choose image sources, and import an existing recording or use the configured Gemini speech route. Review mode allows candidate selection, replacement images and per-scene motion. The portrait workflow remains available.
+
+Start with [the schema](visual_story.schema.json), [the reusable prompt](visual_story_prompt.txt), [the style catalog](visual_styles.json) and [the reproduction guide](reports/reproduce.md). Run `python slideshow.py --help` for CLI options.

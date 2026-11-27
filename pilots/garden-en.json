@@ -1,0 +1,50 @@
+{
+  "schema_version": "visual_story_v1",
+  "title": "Lavender on the patio",
+  "language": "en-US",
+  "level": "A1",
+  "content_type": "everyday_situation",
+  "target_duration_minutes": 0.25,
+  "visual_style": "watercolor",
+  "seed": 18,
+  "speakers": [
+    {
+      "id": "narrator",
+      "voice_id": "anna"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "speaker": "narrator",
+      "text": "There is a pot of lavender on the patio.",
+      "delivery": "Speak clearly and pause at the end."
+    },
+    {
+      "id": "s02",
+      "speaker": "narrator",
+      "text": "The flowers are purple, and the watering can is yellow.",
+      "delivery": "Emphasize the colors gently."
+    },
+    {
+      "id": "s03",
+      "speaker": "narrator",
+      "text": "I water the plant when the soil is dry.",
+      "delivery": "Speak with a calm rhythm."
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v01",
+      "from_segment": "s01",
+      "through_segment": "s03",
+      "description": "A yellow watering can and lavender pot on a garden patio",
+      "search_queries": [
+        "yellow watering can and lavender pot"
+      ],
+      "generation_prompt": "Watercolor of a yellow watering can beside lavender.",
+      "motion": "slow_pan_up",
+      "transition": "cut"
+    }
+  ]
+}
