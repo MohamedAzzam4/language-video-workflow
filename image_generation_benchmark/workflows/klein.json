@@ -390,14 +390,14 @@
       ],
       "outputs": [
         {
-          "name": "LATENT",
+          "name": "output",
           "type": "LATENT",
           "links": [
             11
           ]
         },
         {
-          "name": "LATENT",
+          "name": "denoised_output",
           "type": "LATENT",
           "links": null
         }
@@ -468,7 +468,13 @@
           "link": 13
         }
       ],
-      "outputs": [],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
       "properties": {
         "Node name for S&R": "SaveImage"
       },

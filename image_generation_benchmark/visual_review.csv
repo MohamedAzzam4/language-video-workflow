@@ -1,0 +1,49 @@
+id,semantic_1_to_5,style_1_to_5,simplicity_1_to_5,accepted,observation
+r1-lightning-flat-shopping-768x432-58231,2,4,3,no,Cart is full of apples and the requested putting action is missing.
+r1-lightning-flat-shopping-768x432-91407,1,4,2,no,Split-panel apple shelves without the shopper or cart.
+r1-lightning-flat-nature-768x432-58231,3,4,3,no,Small walker appears to be in the lake instead of following a shore.
+r1-lightning-flat-nature-768x432-91407,2,3,2,no,Split-panel landscape without a readable walker.
+r1-lightning-flat-overthinking-768x432-58231,2,4,4,no,Recognizable bed and night window but no person.
+r1-lightning-flat-overthinking-768x432-91407,2,3,3,no,Split-panel beds without a person.
+r1-lightning-flat-shopping-1024x576-58231,3,4,3,no,Shopper reaches towards cart but a large apple floats separately.
+r1-lightning-flat-shopping-1024x576-91407,3,4,3,no,Cart and shopper are clear but the visible action is pushing and the apples are oversized.
+r1-lightning-flat-nature-1024x576-58231,2,4,4,no,A small animal replaces the person at the lake.
+r1-lightning-flat-nature-1024x576-91407,5,4,4,yes,A person is identifiable on the wooded shoreline.
+r1-lightning-flat-overthinking-1024x576-58231,2,3,3,no,Empty bed and window with comparatively busy interior detail.
+r1-lightning-flat-overthinking-1024x576-91407,2,4,4,no,Large empty bed with no readable person or thoughts.
+r1-sdxl-flat-shopping-768x432-58231,1,4,3,no,Only shelves of apples; missing person and cart.
+r1-sdxl-flat-shopping-768x432-91407,2,4,3,no,Apples and metal cart-like rails without a person or the transfer action.
+r1-sdxl-flat-nature-768x432-58231,4,5,4,yes,Shore-side silhouette and trees read clearly despite spare detail.
+r1-sdxl-flat-nature-768x432-91407,2,4,2,no,Complex overlapping linework with no identifiable walker.
+r1-sdxl-flat-overthinking-768x432-58231,2,4,4,no,Clear night and bed without a person.
+r1-sdxl-flat-overthinking-768x432-91407,2,4,2,no,Duplicate bedroom panels without a person.
+r1-sdxl-flat-shopping-1024x576-58231,3,4,3,no,People and cart are present but the cart is already overfull and the who-does-what is unclear.
+r1-sdxl-flat-shopping-1024x576-91407,3,4,3,no,Shopper and cart are clear but the enlarged apples and malformed small trolley muddle the action.
+r1-sdxl-flat-nature-1024x576-58231,3,4,4,no,Tiny figure appears in the water instead of walking the shore.
+r1-sdxl-flat-nature-1024x576-91407,5,5,4,yes,Readable walker next to lake beneath the tree.
+r1-sdxl-flat-overthinking-1024x576-58231,2,4,3,no,Legible bedroom but no person.
+r1-sdxl-flat-overthinking-1024x576-91407,4,5,4,yes,A person sits on the bed with a warm moon-like window and a reflective pose.
+r1-schnell-flat-shopping-768x432-58231,4,5,5,no,Readable prompt action and setting but the third apple is not clearly visible.
+r1-schnell-flat-shopping-768x432-91407,4,5,5,no,Clear cart and active hand but four apples appear.
+r1-schnell-flat-nature-768x432-58231,5,5,5,yes,Walker and lake shoreline are clear with low background detail.
+r1-schnell-flat-nature-768x432-91407,5,5,5,yes,Graphic path and full-body walker can both be read quickly.
+r1-schnell-flat-overthinking-768x432-58231,5,5,5,yes,Person sits awake on bed next to night window with spare thought marks.
+r1-schnell-flat-overthinking-768x432-91407,5,5,5,yes,A seated awake person and centered moon support the narration.
+r1-schnell-flat-shopping-1024x576-58231,3,5,4,no,Hand on cart handle and six apples replace the requested transfer.
+r1-schnell-flat-shopping-1024x576-91407,5,5,5,yes,Two apples in the cart and one held just above it create exact count and gesture.
+r1-schnell-flat-nature-1024x576-58231,5,5,5,yes,Clear walking gesture on the lake shore with well-separated trees.
+r1-schnell-flat-nature-1024x576-91407,5,5,5,yes,Full-body walker on the shoreline with very little irrelevant detail.
+r1-schnell-flat-overthinking-1024x576-58231,5,5,5,yes,Night bedroom and a seated person with subtle thought indications.
+r1-schnell-flat-overthinking-1024x576-91407,5,5,5,yes,Seated person and clearly placed thought icons under night lighting.
+r1-klein-flat-shopping-768x432-58231,4,5,4,no,Clear placing gesture but four oversized apples in the basket.
+r1-klein-flat-shopping-768x432-91407,4,5,4,no,Clear hand and cart but the visible count exceeds three.
+r1-klein-flat-nature-768x432-58231,5,5,5,yes,The walk and wooded lake are visually distinct and clean.
+r1-klein-flat-nature-768x432-91407,5,5,5,yes,Simple silhouette and clear walking posture near the lake.
+r1-klein-flat-overthinking-768x432-58231,5,5,4,no,Correct scene but text appears in the thought bubble.
+r1-klein-flat-overthinking-768x432-91407,5,5,5,yes,Clear night bedroom and an awake character with simple thought icons.
+r1-klein-flat-shopping-1024x576-58231,4,5,5,no,Clear gesture and supermarket but four apples are visible in the basket.
+r1-klein-flat-shopping-1024x576-91407,4,5,4,no,The hand and basket are legible but the apples overlap and exact count is unclear.
+r1-klein-flat-nature-1024x576-58231,5,5,5,yes,Very clear shore walk with a palette appropriate for language learning.
+r1-klein-flat-nature-1024x576-91407,5,5,5,yes,Readable walking motion and water with ample negative space.
+r1-klein-flat-overthinking-1024x576-58231,5,5,5,yes,The seated character and moon are clear and the bubbles use abstract marks.
+r1-klein-flat-overthinking-1024x576-91407,3,5,4,no,Character is lying with eyes closed and looks asleep instead of sitting awake.

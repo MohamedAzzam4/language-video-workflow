@@ -1,0 +1,98 @@
+{
+  "r1-lightning-flat-768": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 4.053,
+    "max_warm_seconds": 6.183,
+    "max_total_vram_mib": 7709.0,
+    "estimates_seconds": {
+      "30": 121.6,
+      "60": 243.2,
+      "100": 405.3
+    }
+  },
+  "r1-lightning-flat-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 4.223,
+    "max_warm_seconds": 8.611,
+    "max_total_vram_mib": 7849.7,
+    "estimates_seconds": {
+      "30": 126.7,
+      "60": 253.4,
+      "100": 422.2
+    }
+  },
+  "r1-sdxl-flat-768": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 10.162,
+    "max_warm_seconds": 13.699,
+    "max_total_vram_mib": 7234.2,
+    "estimates_seconds": {
+      "30": 304.9,
+      "60": 609.7,
+      "100": 1016.2
+    }
+  },
+  "r1-sdxl-flat-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 12.645,
+    "max_warm_seconds": 17.132,
+    "max_total_vram_mib": 7151.6,
+    "estimates_seconds": {
+      "30": 379.3,
+      "60": 758.7,
+      "100": 1264.5
+    }
+  },
+  "r1-schnell-flat-768": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 14.664,
+    "max_warm_seconds": 48.368,
+    "max_total_vram_mib": 6985.4,
+    "estimates_seconds": {
+      "30": 439.9,
+      "60": 879.8,
+      "100": 1466.4
+    }
+  },
+  "r1-schnell-flat-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 46.526,
+    "max_warm_seconds": 85.363,
+    "max_total_vram_mib": 6987.6,
+    "estimates_seconds": {
+      "30": 1395.8,
+      "60": 2791.5,
+      "100": 4652.6
+    }
+  },
+  "r1-klein-flat-768": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 3.474,
+    "max_warm_seconds": 5.678,
+    "max_total_vram_mib": 7728.5,
+    "estimates_seconds": {
+      "30": 104.2,
+      "60": 208.4,
+      "100": 347.4
+    }
+  },
+  "r1-klein-flat-1024": {
+    "ok": 6,
+    "attempts": 6,
+    "median_warm_seconds": 5.047,
+    "max_warm_seconds": 8.839,
+    "max_total_vram_mib": 7724.2,
+    "estimates_seconds": {
+      "30": 151.4,
+      "60": 302.8,
+      "100": 504.7
+    }
+  }
+}
