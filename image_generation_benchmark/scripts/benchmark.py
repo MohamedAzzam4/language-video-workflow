@@ -240,7 +240,7 @@ def main():
         boot = monotonic()
         cold = True
         try:
-            while monotonic() - boot < 480:
+            for attempt in range(960):
                 if process.poll() is not None:
                     raise RuntimeError(f"ComfyUI exited on startup. Read {log}")
                 try:
