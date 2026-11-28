@@ -1,0 +1,16 @@
+{
+  "font": "assets/noto-sans-latin.ttf",
+  "german_size": 42,
+  "german_stroke": 0.5,
+  "german_color": "#FFFFFF",
+  "english_size": 32,
+  "english_color": "#D8C7A5",
+  "background": [24, 22, 21, 194],
+  "horizontal_padding": 24,
+  "vertical_padding": 12,
+  "language_gap": 7,
+  "line_gap": 4,
+  "corner_radius": 12,
+  "bottom_margin": 66,
+  "max_width": 1500
+}

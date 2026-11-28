@@ -1,0 +1,31 @@
+{
+  "wav_sha256": "17842ae057e638b13450d98ca49ef956248e54fcc7b13ca622bc4a18e85b3f14",
+  "source": "Existing stable-ts alignment reviewed against a separate Whisper transcription, a targeted 53–66 second transcription, and FFmpeg waveform silence boundaries. Edits are in milliseconds relative to the WAV.",
+  "bounds_ms": {
+    "s04": [null, 16341],
+    "s07": [24585, null],
+    "s08": [30180, null],
+    "s12": [null, 52956],
+    "s13": [53381, 58049],
+    "s14": [58258, 61524],
+    "s15": [61920, 65162],
+    "s17": [68541, null],
+    "s19": [77080, null],
+    "s20": [83120, 86796],
+    "s21": [null, 91262],
+    "s24": [null, 101801],
+    "s25": [102640, null],
+    "s27": [111800, null],
+    "s30": [null, 125216],
+    "s33": [134038, 136016],
+    "s34": [136386, null],
+    "s36": [null, 143922],
+    "s38": [149921, 153631],
+    "s40": [null, 162013],
+    "s42": [null, 169541],
+    "s49": [null, 195025],
+    "s51": [null, 202746],
+    "s55": [null, 219833],
+    "s56": [null, 223862]
+  }
+}

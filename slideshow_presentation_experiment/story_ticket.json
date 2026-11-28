@@ -1,0 +1,687 @@
+{
+  "schema_version": "visual_story_v1",
+  "title": "Warum denken wir zu viel nach?",
+  "language": "de-DE",
+  "level": "B1",
+  "content_type": "educational_narration",
+  "target_duration_minutes": 4,
+  "visual_style": "warm_storybook",
+  "seed": 42,
+  "speakers": [
+    {
+      "id": "narrator",
+      "voice_id": "martin"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "speaker": "narrator",
+      "text": "Dein Handy leuchtet auf. Eine Freundin schreibt nur: „Okay.“",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Your phone lights up. A friend replies with just one word: “Okay.”"
+    },
+    {
+      "id": "s02",
+      "speaker": "narrator",
+      "text": "Du liest die Nachricht noch einmal. Warum klingt sie heute so kurz?",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "You read the message again. Why does it sound so brief today?"
+    },
+    {
+      "id": "s03",
+      "speaker": "narrator",
+      "text": "Vielleicht war das nur eine schnelle Antwort. Trotzdem lässt sie dich nicht los.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Maybe it was just a quick reply. Still, you can't stop thinking about it."
+    },
+    {
+      "id": "s04",
+      "speaker": "narrator",
+      "text": "Am Schreibtisch schaust du wieder aufs Handy.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "At your desk, you check your phone again."
+    },
+    {
+      "id": "s05",
+      "speaker": "narrator",
+      "text": "Du gehst das letzte Gespräch im Kopf durch.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "You replay your last conversation in your head."
+    },
+    {
+      "id": "s06",
+      "speaker": "narrator",
+      "text": "Habe ich etwas Falsches gesagt? Hätte ich anders antworten sollen?",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Did I say something wrong? Should I have replied differently?"
+    },
+    {
+      "id": "s07",
+      "speaker": "narrator",
+      "text": "Das Gespräch ist längst vorbei, aber in deinem Kopf geht es weiter.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "The conversation ended a while ago, but it keeps going in your head."
+    },
+    {
+      "id": "s08",
+      "speaker": "narrator",
+      "text": "Wenn dieselben Fragen immer wieder zurückkommen und du dabei keine neue Antwort findest, nennt man das Grübeln.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "When the same questions keep coming back and you never find a new answer, that's called rumination."
+    },
+    {
+      "id": "s09",
+      "speaker": "narrator",
+      "text": "Du denkst nach, aber du kommst kaum weiter.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "You keep thinking, but you hardly get anywhere."
+    },
+    {
+      "id": "s10",
+      "speaker": "narrator",
+      "text": "Im Alltag merkst du das vielleicht daran, dass du für einfache Aufgaben länger brauchst.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "In daily life, you might notice that simple tasks take you longer."
+    },
+    {
+      "id": "s11",
+      "speaker": "narrator",
+      "text": "Am Abend wird es im Zimmer ruhig.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "In the evening, the room grows quiet."
+    },
+    {
+      "id": "s12",
+      "speaker": "narrator",
+      "text": "Du bist müde und möchtest schlafen, aber die Fragen kommen wieder.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "You're tired and want to sleep, but the questions come back."
+    },
+    {
+      "id": "s13",
+      "speaker": "narrator",
+      "text": "Auf einmal denkst du auch an morgen. Was, wenn ich zu spät aufstehe?",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Suddenly, you're thinking about tomorrow too. What if I get up too late?"
+    },
+    {
+      "id": "s14",
+      "speaker": "narrator",
+      "text": "Ein Blick auf die Uhr zeigt dir, wie spät es schon ist.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "A glance at the clock tells you how late it already is."
+    },
+    {
+      "id": "s15",
+      "speaker": "narrator",
+      "text": "Jetzt machst du dir auch noch Sorgen, weil du immer noch wach bist.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Now you're also worried because you're still awake."
+    },
+    {
+      "id": "s16",
+      "speaker": "narrator",
+      "text": "Und schon hast du eine Sorge mehr.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "And just like that, you have one more thing to worry about."
+    },
+    {
+      "id": "s17",
+      "speaker": "narrator",
+      "text": "Auch eine kleine Entscheidung kann sich plötzlich groß anfühlen.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Even a small decision can suddenly feel like a big one."
+    },
+    {
+      "id": "s18",
+      "speaker": "narrator",
+      "text": "Soll ich heute nachfragen oder lieber bis morgen warten?",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Should I ask today or wait until tomorrow?"
+    },
+    {
+      "id": "s19",
+      "speaker": "narrator",
+      "text": "Wenn du beide Möglichkeiten immer wieder prüfst, wird die Wahl manchmal sogar schwerer.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Sometimes going over both options again and again makes the choice even harder."
+    },
+    {
+      "id": "s20",
+      "speaker": "narrator",
+      "text": "Stell dir deine Gedanken wie ein Stück Schnur mit vielen Knoten vor.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Imagine your thoughts as a piece of string with lots of knots."
+    },
+    {
+      "id": "s21",
+      "speaker": "narrator",
+      "text": "Wenn du überall zugleich ziehst, weißt du bald nicht mehr, wo du anfangen sollst.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "If you pull everywhere at once, it gets hard to know where to start."
+    },
+    {
+      "id": "s22",
+      "speaker": "narrator",
+      "text": "Such dir erst einmal ein Ende.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Start by finding one end."
+    },
+    {
+      "id": "s23",
+      "speaker": "narrator",
+      "text": "Frag dich: Was beschäftigt mich gerade am meisten?",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Ask yourself: What's on my mind most right now?"
+    },
+    {
+      "id": "s24",
+      "speaker": "narrator",
+      "text": "Vielleicht ist es die Angst, dass deine Freundin sauer auf dich ist.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Maybe you're afraid your friend is upset with you."
+    },
+    {
+      "id": "s25",
+      "speaker": "narrator",
+      "text": "Wenn du die Sorge in Worte fasst, kannst du sie genauer anschauen.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Putting the worry into words helps you look at it more closely."
+    },
+    {
+      "id": "s26",
+      "speaker": "narrator",
+      "text": "Manchmal hilft Nachdenken, weil es zu einem nächsten Schritt führt.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Thinking things through can help when it leads to a next step."
+    },
+    {
+      "id": "s27",
+      "speaker": "narrator",
+      "text": "Beim Grübeln landest du oft wieder bei derselben Frage.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "When you ruminate, you often end up back at the same question."
+    },
+    {
+      "id": "s28",
+      "speaker": "narrator",
+      "text": "Frag dich deshalb: Kann ich gerade etwas tun?",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "So ask yourself: Is there something I can do right now?"
+    },
+    {
+      "id": "s29",
+      "speaker": "narrator",
+      "text": "Schreib den Gedanken in einem kurzen Satz auf.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Write the thought down in one short sentence."
+    },
+    {
+      "id": "s30",
+      "speaker": "narrator",
+      "text": "Zum Beispiel: Ich glaube, sie ist sauer auf mich.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "For example: I think she's upset with me."
+    },
+    {
+      "id": "s31",
+      "speaker": "narrator",
+      "text": "Auf dem Papier kannst du dir den Satz in Ruhe ansehen.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "On paper, you can take a moment to look at that sentence."
+    },
+    {
+      "id": "s32",
+      "speaker": "narrator",
+      "text": "Teile die Seite in zwei Spalten. Was weiß ich? Was vermute ich?",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Divide the page into two columns. What do I know? What am I guessing?"
+    },
+    {
+      "id": "s33",
+      "speaker": "narrator",
+      "text": "Du weißt, dass sie kurz geantwortet hat.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "You know she sent a short reply."
+    },
+    {
+      "id": "s34",
+      "speaker": "narrator",
+      "text": "Dass sie sauer ist, ist bisher nur eine Vermutung.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "So far, the idea that she's upset is only a guess."
+    },
+    {
+      "id": "s35",
+      "speaker": "narrator",
+      "text": "Überleg, welche andere Erklärung möglich wäre.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Think about what else might explain it."
+    },
+    {
+      "id": "s36",
+      "speaker": "narrator",
+      "text": "Vielleicht hatte sie einfach wenig Zeit.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Maybe she was just short on time."
+    },
+    {
+      "id": "s37",
+      "speaker": "narrator",
+      "text": "Wenn dir die Frage wichtig bleibt, kannst du sie später freundlich darauf ansprechen.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "If it still matters to you, you can gently ask her about it later."
+    },
+    {
+      "id": "s38",
+      "speaker": "narrator",
+      "text": "Wenn du gerade nichts klären kannst, gönn dir eine kurze Pause.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "If you can't clear things up right now, give yourself a short break."
+    },
+    {
+      "id": "s39",
+      "speaker": "narrator",
+      "text": "Lass die Schultern sinken und atme ruhig ein und aus.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Let your shoulders drop and breathe gently in and out."
+    },
+    {
+      "id": "s40",
+      "speaker": "narrator",
+      "text": "Spür einen Moment lang, wie sich dein Brustkorb bewegt.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Take a moment to feel how your chest moves."
+    },
+    {
+      "id": "s41",
+      "speaker": "narrator",
+      "text": "Oder hol dir ein Glas Wasser.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Or get yourself a glass of water."
+    },
+    {
+      "id": "s42",
+      "speaker": "narrator",
+      "text": "Hör beim Eingießen auf das Geräusch und spür, wie kühl das Glas ist.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Listen as you pour and notice how cool the glass feels."
+    },
+    {
+      "id": "s43",
+      "speaker": "narrator",
+      "text": "Nimm dir Zeit für den ersten Schluck.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Take your time with the first sip."
+    },
+    {
+      "id": "s44",
+      "speaker": "narrator",
+      "text": "Wenn du etwas Zeit hast, geh ein paar Minuten nach draußen.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "If you have a little time, go outside for a few minutes."
+    },
+    {
+      "id": "s45",
+      "speaker": "narrator",
+      "text": "Schau beim Gehen auf die Bäume oder hör den Vögeln zu.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "As you walk, look at the trees or listen to the birds."
+    },
+    {
+      "id": "s46",
+      "speaker": "narrator",
+      "text": "Du brauchst dafür kein bestimmtes Ziel.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "You don't need to be going anywhere in particular."
+    },
+    {
+      "id": "s47",
+      "speaker": "narrator",
+      "text": "Achte darauf, wie deine Füße den Boden berühren.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Notice how your feet touch the ground."
+    },
+    {
+      "id": "s48",
+      "speaker": "narrator",
+      "text": "Vielleicht raschelt unter deinen Schuhen trockenes Laub.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Maybe there are dry leaves rustling under your shoes."
+    },
+    {
+      "id": "s49",
+      "speaker": "narrator",
+      "text": "Kehre zu diesem Geräusch zurück, wenn du wieder ins Grübeln kommst.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Return to that sound if you start going over things again."
+    },
+    {
+      "id": "s50",
+      "speaker": "narrator",
+      "text": "Auch drinnen kannst du kurz etwas anderes tun.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "You can do something different for a moment indoors, too."
+    },
+    {
+      "id": "s51",
+      "speaker": "narrator",
+      "text": "Öffne das Fenster und spür die Luft auf deinem Gesicht.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Open a window and feel the air on your face."
+    },
+    {
+      "id": "s52",
+      "speaker": "narrator",
+      "text": "Dabei kannst du dir überlegen, was du als Nächstes tun möchtest.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "While you're there, think about what you'd like to do next."
+    },
+    {
+      "id": "s53",
+      "speaker": "narrator",
+      "text": "Manchmal hilft es, mit jemandem zu sprechen, dem du vertraust.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Sometimes it helps to talk to someone you trust."
+    },
+    {
+      "id": "s54",
+      "speaker": "narrator",
+      "text": "Erzähl, was passiert ist und was du dir dabei gedacht hast.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Tell them what happened and what went through your mind."
+    },
+    {
+      "id": "s55",
+      "speaker": "narrator",
+      "text": "Vielleicht hört die andere Person etwas ganz anderes aus der Nachricht heraus.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "They might read something quite different into the message."
+    },
+    {
+      "id": "s56",
+      "speaker": "narrator",
+      "text": "Am Abend kannst du offene Fragen im Notizbuch sammeln.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "In the evening, you can jot down any unanswered questions in a notebook."
+    },
+    {
+      "id": "s57",
+      "speaker": "narrator",
+      "text": "Wenn es einen nächsten Schritt gibt, schreib ihn dazu.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "If there's a next step, write that down too."
+    },
+    {
+      "id": "s58",
+      "speaker": "narrator",
+      "text": "Klapp dann das Buch zu. Für heute darf die Frage warten.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Then close the book. The question can wait for today."
+    },
+    {
+      "id": "s59",
+      "speaker": "narrator",
+      "text": "Mach dir einen Tee und lass dir Zeit.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Make yourself some tea and take your time."
+    },
+    {
+      "id": "s60",
+      "speaker": "narrator",
+      "text": "Wenn du wieder ins Grübeln gerätst, probier einen kleinen Schritt aus.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "If you catch yourself overthinking again, try one small step."
+    },
+    {
+      "id": "s61",
+      "speaker": "narrator",
+      "text": "Schreib einen Satz auf, frag nach oder mach kurz Pause.",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Write down a sentence, ask about it, or take a short break."
+    }
+  ],
+  "visuals": [
+    {
+      "id": "scene-01",
+      "from_segment": "s01",
+      "through_segment": "s03",
+      "description": "Single pair of hands frames one phone and an empty message icon.",
+      "search_queries": [
+        "phone"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. First-person macro view. One pair of hands from the lower edge holds a single dark teal smartphone above a bare cream desk. Tiny blank message bubble on its screen. Crop tight to hands and phone. No face or body. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-02",
+      "from_segment": "s04",
+      "through_segment": "s07",
+      "description": "One woman rereads her phone beneath the desk lamp.",
+      "search_queries": [
+        "desk"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Side-on interior at dusk. One woman alone at the desk, looking down at a single phone beneath one small warm lamp. No other person. She has a short dark wavy bob, warm tan skin, a rust sweater and teal trousers. Muted cream, rust and teal. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-03",
+      "from_segment": "s08",
+      "through_segment": "s10",
+      "description": "A single profile and isolated looping arrows convey repeated thought.",
+      "search_queries": [
+        "loop"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. One very large profile head on the left, woman with short dark wavy bob and a rust collar. To the right of this single face, two arrows form one loop around a small tangled line. Diagram with generous cream negative space. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-04",
+      "from_segment": "s11",
+      "through_segment": "s13",
+      "description": "The protagonist sits upright alone in a moonlit bedroom.",
+      "search_queries": [
+        "bed"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Wide room view; the person sits perched on the edge of the bed under a blue moonlit window with feet on the floor. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-05",
+      "from_segment": "s14",
+      "through_segment": "s16",
+      "description": "Around 1 a.m. on the clock supports the late-night wakefulness beat.",
+      "search_queries": [
+        "clock"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. One bedside alarm clock alone on the wooden nightstand, both hands pointing straight up, unlabeled tick marks instead of numerals. Moonlight through a window. Muted teal with a small rusty blanket corner at far right. Macro object shot. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-06",
+      "from_segment": "s17",
+      "through_segment": "s19",
+      "description": "A small figure pauses at the stem of a clean Y-shaped branching path.",
+      "search_queries": [
+        "fork"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Overhead map-like view of one dusty path that branches into a distinct Y. One small woman with dark bob and a rust sweater stands at the base of the Y, paused and looking between the two branches. Open cream land, muted teal and rust. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-07",
+      "from_segment": "s20",
+      "through_segment": "s22",
+      "description": "Tangled string and a loose end are distinct in the woman's raised hand.",
+      "search_queries": [
+        "tangle"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Close-up top-down view of a hand holding a small tangled ball of string, with one loose end distinct. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-08",
+      "from_segment": "s23",
+      "through_segment": "s25",
+      "description": "A worried reflection repeats the hair and rust sweater clearly.",
+      "search_queries": [
+        "mirror"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Three-quarter view from behind, one woman with short dark wavy bob wearing a rust sweater stands in front of a simple wall mirror. Her reflection has the same visible rust sweater and bob. Worried eyes on the reflection, minimalist cream bathroom. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-09",
+      "from_segment": "s26",
+      "through_segment": "s28",
+      "description": "The empty and tangled thought bubbles around one character form a clear contrast.",
+      "search_queries": [
+        "comparison"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Two simple blank speech bubbles side by side, one plain and one showing a small tangle; the person looks between them. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-10",
+      "from_segment": "s29",
+      "through_segment": "s31",
+      "description": "One hand writes an abstract line in a clearly bound notebook without letters.",
+      "search_queries": [
+        "write"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Top-down close-up centered on one open spiral-bound paper notebook. Clearly visible curved center seam and little metal spiral rings. Exactly one right hand in a russet cuff writes a single abstract pencil curve across the paper. No second hand, no other objects, no letters. Soft cream and faded teal. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-11",
+      "from_segment": "s32",
+      "through_segment": "s34",
+      "description": "One hand sorts a plain card into two clear color groups without an extra figure.",
+      "search_queries": [
+        "facts"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Close-up looking straight down at a cream table. Two small separated piles of blank rectangular paper cards, one off-white and one muted teal. Only one hand, entering from the bottom of the picture in a rust-colored cuff, moves a single cream card toward its matching pile. No other arms or figures. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-12",
+      "from_segment": "s35",
+      "through_segment": "s37",
+      "description": "One card with a golden circle is held at turning angle by one pair of hands.",
+      "search_queries": [
+        "reframe"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Tight side view of a single hand in a rust sleeve turning over one small muted teal card on a cream table. The reverse of that same card shows a centered warm golden circle. Focus on the card between fingertips; hands only. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-13",
+      "from_segment": "s38",
+      "through_segment": "s40",
+      "description": "Closed eyes and one hand at the chest communicate calm breathing.",
+      "search_queries": [
+        "breathe"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Chest-up portrait of one dark-bobbed woman wearing a rust sweater. Eyes closed and relaxed shoulders. One hand resting flat over her heart; her other arm hangs low out of frame. Plain cream background, quiet expression. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-14",
+      "from_segment": "s41",
+      "through_segment": "s43",
+      "description": "A visible stream from the cup into the glass clearly communicates pouring.",
+      "search_queries": [
+        "water"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Close-up of a clear glass on a bare wooden table. A hand with a rust cuff tilts a small pitcher over the glass and a clear continuous stream of water visibly connects the pitcher spout to the glass. Crop to the objects and one hand only. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-15",
+      "from_segment": "s44",
+      "through_segment": "s46",
+      "description": "The protagonist walks down a spare park path with autumn colors.",
+      "search_queries": [
+        "walk"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Wide view of the person taking a slow walk on a quiet tree-lined path among a few falling leaves. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-16",
+      "from_segment": "s47",
+      "through_segment": "s49",
+      "description": "One walker's shoes and autumn leaves fill the frame with no second figure.",
+      "search_queries": [
+        "ground"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Ground-level close-up. A pair of black shoes and the bottom cuffs of muted teal trousers are the only part of one walker visible. One foot presses against a few orange leaves on a quiet park path. Tight crop below the knees. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-17",
+      "from_segment": "s50",
+      "through_segment": "s52",
+      "description": "One protagonist pushes open a window and the pale curtain billows.",
+      "search_queries": [
+        "window"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. One woman with a dark wavy bob and a rust sweater reaches to push a visibly open window outward. Her hand touches the open window frame. One airy pale curtain lifts slightly into the room. Clear side view at dawn. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-18",
+      "from_segment": "s53",
+      "through_segment": "s55",
+      "description": "Two deliberately distinct people on a bench read as a supportive conversation.",
+      "search_queries": [
+        "support"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. A wide two-person scene from behind at a park bench. The main person gestures naturally while a friend listens. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-19",
+      "from_segment": "s56",
+      "through_segment": "s58",
+      "description": "A hand resting on the closed notebook beside a mug conveys closure.",
+      "search_queries": [
+        "notebook"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Close-up of the main person's hand closing the simple notebook on a desk beside an unmarked warm tea mug. For scenes with the main person, keep the same adult woman: short dark wavy bob hair, warm tan skin, rust sweater, muted teal trousers. Limited palette of cream, rust, muted teal, and charcoal. Consistent shapes and line weight across a calm educational episode. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-20",
+      "from_segment": "s59",
+      "through_segment": "s61",
+      "description": "Single side-profile protagonist sips from a teal mug beside the dawn window.",
+      "search_queries": [
+        "tea"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Medium side profile of just one woman recovering her calm by a dawn window. Dark wavy bob, warm tan skin, rust sweater. Her eyes are closed and she sips from a single muted teal tea mug. Soft cream dawn light, uncluttered. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    }
+  ]
+}
