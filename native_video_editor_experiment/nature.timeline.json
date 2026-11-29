@@ -1,0 +1,102 @@
+{
+  "audio": {
+    "end_sample": 288000,
+    "file": "../../Language Videos Automation/output/final-pilots/nature/audio.wav",
+    "sample_rate": 24000,
+    "sha256": "8e3c9696c784d978d7e02e4ecb09e77c7848b11b6ba74790d4bf81444f1fea4e",
+    "start_sample": 0
+  },
+  "caption_track": [
+    {
+      "end_frame": 111,
+      "end_ms": 3700,
+      "segment": "s01",
+      "speaker": "narrator",
+      "start_frame": 11,
+      "start_ms": 340,
+      "text": "Am Samstag stehe ich früh auf und gehe in den Wald.",
+      "translation": "On Saturday I get up early and go into the forest.",
+      "warnings": []
+    },
+    {
+      "end_frame": 197,
+      "end_ms": 6540,
+      "segment": "s02",
+      "speaker": "narrator",
+      "start_frame": 132,
+      "start_ms": 4400,
+      "text": "Auf dem schmalen Weg ist es noch kühl.",
+      "translation": "It is still cool on the narrow path.",
+      "warnings": []
+    },
+    {
+      "end_frame": 262,
+      "end_ms": 8720,
+      "segment": "s03",
+      "speaker": "narrator",
+      "start_frame": 217,
+      "start_ms": 7220,
+      "text": "Über mir stehen hohe Bäume.",
+      "translation": "Tall trees stand above me.",
+      "warnings": []
+    },
+    {
+      "end_frame": 353,
+      "end_ms": 11760,
+      "segment": "s04",
+      "speaker": "narrator",
+      "start_frame": 284,
+      "start_ms": 9440,
+      "text": "Ich bleibe bei einem alten Baum stehen.",
+      "translation": "I stop beside an old tree.",
+      "warnings": []
+    }
+  ],
+  "composition": "auto",
+  "duration_ms": 12000,
+  "fade_out": false,
+  "font_size": 52,
+  "fps": 30,
+  "frame_count": 360,
+  "height": 1080,
+  "highlight": false,
+  "notes": [],
+  "preferred_image_seconds": 10,
+  "seed": 42,
+  "version": 1,
+  "visual_track": [
+    {
+      "end_frame": 284,
+      "end_ms": 9467,
+      "focal_point": [
+        0.5,
+        0.5
+      ],
+      "id": "v01",
+      "image": "output/final-pilots/nature/images/92a2c744c2f3d27bc54c613af2fcdc7d0cf3cd6297d3ed5573d926bcd266f004",
+      "motion": "static",
+      "sha256": "92a2c744c2f3d27bc54c613af2fcdc7d0cf3cd6297d3ed5573d926bcd266f004",
+      "start_frame": 0,
+      "start_ms": 0,
+      "transition": "cut",
+      "transition_frames": 0
+    },
+    {
+      "end_frame": 360,
+      "end_ms": 12000,
+      "focal_point": [
+        0.5,
+        0.5
+      ],
+      "id": "v02",
+      "image": "output/final-pilots/nature/images/d1309505cbe7180078c5ff925dfdbf2bc9c3d5e11856f1d56a6b827dfbb06c2c",
+      "motion": "static",
+      "sha256": "d1309505cbe7180078c5ff925dfdbf2bc9c3d5e11856f1d56a6b827dfbb06c2c",
+      "start_frame": 284,
+      "start_ms": 9467,
+      "transition": "cut",
+      "transition_frames": 0
+    }
+  ],
+  "width": 1920
+}

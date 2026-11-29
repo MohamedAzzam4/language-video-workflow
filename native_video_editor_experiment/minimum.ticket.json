@@ -1,0 +1,58 @@
+{
+  "schema_version": "visual_story_v1",
+  "title": "Warum denken wir zu viel nach?",
+  "language": "de-DE",
+  "level": "B1",
+  "content_type": "educational_narration",
+  "target_duration_minutes": 4,
+  "visual_style": "warm_storybook",
+  "seed": 42,
+  "speakers": [
+    {
+      "id": "narrator",
+      "voice_id": "martin"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "speaker": "narrator",
+      "text": "Dein Handy leuchtet auf. Eine Freundin schreibt nur: „Okay.“",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "Your phone lights up. A friend replies with just one word: “Okay.”"
+    },
+    {
+      "id": "s02",
+      "speaker": "narrator",
+      "text": "Du liest die Nachricht noch einmal. Warum klingt sie heute so kurz?",
+      "delivery": "Warm and reflective, articulate clearly, with gentle pauses between complete thoughts",
+      "translation": "You read the message again. Why does it sound so brief today?"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "scene-01",
+      "from_segment": "s01",
+      "through_segment": "s03",
+      "description": "Single pair of hands frames one phone and an empty message icon.",
+      "search_queries": [
+        "phone"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. First-person macro view. One pair of hands from the lower edge holds a single dark teal smartphone above a bare cream desk. Tiny blank message bubble on its screen. Crop tight to hands and phone. No face or body. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    },
+    {
+      "id": "scene-02",
+      "from_segment": "s04",
+      "through_segment": "s07",
+      "description": "One woman rereads her phone beneath the desk lamp.",
+      "search_queries": [
+        "desk"
+      ],
+      "generation_prompt": "Warm 2D storybook illustration, restrained matte gouache, gentle textured paper, warm ochre and terracotta with muted teal, large readable silhouettes, sparse details. Side-on interior at dusk. One woman alone at the desk, looking down at a single phone beneath one small warm lamp. No other person. She has a short dark wavy bob, warm tan skin, a rust sweater and teal trousers. Muted cream, rust and teal. Wide 16:9 scene with a single clear visual idea. Keep main objects separate and legible, fit them within frame. No captions, lettering, logos, or watermark. Illustration, never a photograph or 3D render.",
+      "motion": "static",
+      "transition": "cut"
+    }
+  ]
+}

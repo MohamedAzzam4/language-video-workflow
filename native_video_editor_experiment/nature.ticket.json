@@ -1,0 +1,72 @@
+{
+  "schema_version": "visual_story_v1",
+  "title": "Ein Tag in der Natur",
+  "language": "de-DE",
+  "level": "A2",
+  "content_type": "story",
+  "target_duration_minutes": 1,
+  "visual_style": "warm_storybook",
+  "seed": 42,
+  "speakers": [
+    {
+      "id": "narrator",
+      "voice_id": "martin"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "speaker": "narrator",
+      "text": "Am Samstag stehe ich früh auf und gehe in den Wald.",
+      "delivery": "Clear and gently paced",
+      "translation": "On Saturday I get up early and go into the forest."
+    },
+    {
+      "id": "s02",
+      "speaker": "narrator",
+      "text": "Auf dem schmalen Weg ist es noch kühl.",
+      "delivery": "Clear and gently paced",
+      "translation": "It is still cool on the narrow path."
+    },
+    {
+      "id": "s03",
+      "speaker": "narrator",
+      "text": "Über mir stehen hohe Bäume.",
+      "delivery": "Clear and gently paced",
+      "translation": "Tall trees stand above me."
+    },
+    {
+      "id": "s04",
+      "speaker": "narrator",
+      "text": "Ich bleibe bei einem alten Baum stehen.",
+      "delivery": "Clear and gently paced",
+      "translation": "I stop beside an old tree."
+    }
+  ],
+  "visuals": [
+    {
+      "id": "v01",
+      "from_segment": "s01",
+      "through_segment": "s03",
+      "description": "A young woman with a green backpack walks beneath tall trees on a forest trail",
+      "search_queries": [
+        "A young woman with a green backpack walks beneath tall trees on a forest trail"
+      ],
+      "generation_prompt": "A young woman with a green backpack walks beneath tall trees on a forest trail",
+      "motion": "slow_zoom_in",
+      "transition": "fade"
+    },
+    {
+      "id": "v02",
+      "from_segment": "s04",
+      "through_segment": "s06",
+      "description": "The woman touches the rough bark of a large tree trunk",
+      "search_queries": [
+        "The woman touches the rough bark of a large tree trunk"
+      ],
+      "generation_prompt": "The woman touches the rough bark of a large tree trunk",
+      "motion": "static",
+      "transition": "crossfade"
+    }
+  ]
+}

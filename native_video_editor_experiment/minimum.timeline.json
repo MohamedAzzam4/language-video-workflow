@@ -1,0 +1,84 @@
+{
+  "audio": {
+    "end_sample": 216000,
+    "file": "../../Language Videos Automation/slideshow_presentation_experiment/narration.wav",
+    "sample_rate": 24000,
+    "sha256": "17842ae057e638b13450d98ca49ef956248e54fcc7b13ca622bc4a18e85b3f14",
+    "start_sample": 0
+  },
+  "caption_track": [
+    {
+      "end_frame": 113,
+      "end_ms": 3760,
+      "segment": "s01",
+      "speaker": "narrator",
+      "start_frame": 2,
+      "start_ms": 40,
+      "text": "Dein Handy leuchtet auf. Eine Freundin schreibt nur: „Okay.“",
+      "translation": "Your phone lights up. A friend replies with just one word: “Okay.”",
+      "warnings": []
+    },
+    {
+      "end_frame": 262,
+      "end_ms": 8720,
+      "segment": "s02",
+      "speaker": "narrator",
+      "start_frame": 154,
+      "start_ms": 5120,
+      "text": "Du liest die Nachricht noch einmal. Warum klingt sie heute so kurz?",
+      "translation": "You read the message again. Why does it sound so brief today?",
+      "warnings": []
+    }
+  ],
+  "composition": "auto",
+  "duration_ms": 9000,
+  "font_size": 42,
+  "fps": 30,
+  "frame_count": 270,
+  "height": 1080,
+  "highlight": false,
+  "notes": [
+    "scene-01 lasts 14.4s to preserve its semantic range.",
+    "scene-02 lasts 15.8s to preserve its semantic range.",
+    "scene-03 lasts 15.8s to preserve its semantic range.",
+    "scene-06 lasts 14.6s to preserve its semantic range."
+  ],
+  "preferred_image_seconds": 10,
+  "seed": 42,
+  "version": 1,
+  "visual_track": [
+    {
+      "end_frame": 135,
+      "end_ms": 4500,
+      "focal_point": [
+        0.5,
+        0.5
+      ],
+      "id": "scene-01",
+      "image": "image_generation_benchmark/production_sample/01-phone.png",
+      "motion": "static",
+      "sha256": "1fbac48b9395fe5a0d22ab438b4b5704fbbeb4f8707552a393bf645d1518c4b0",
+      "start_frame": 0,
+      "start_ms": 0,
+      "transition": "cut",
+      "transition_frames": 0
+    },
+    {
+      "end_frame": 270,
+      "end_ms": 9000,
+      "focal_point": [
+        0.5,
+        0.5
+      ],
+      "id": "scene-02",
+      "image": "image_generation_benchmark/production_sample/02-desk.png",
+      "motion": "static",
+      "sha256": "21e0b573fcf77646aa8021954c287ea055bdf0d81afbee9b633c7348bb02dbba",
+      "start_frame": 135,
+      "start_ms": 4500,
+      "transition": "cut",
+      "transition_frames": 0
+    }
+  ],
+  "width": 1920
+}
