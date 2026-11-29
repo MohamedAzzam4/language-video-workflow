@@ -1,5 +1,10 @@
 # Language Video Workflow
 
+## EasyLang Studio production integration
+
+Run `py -3.13 -m easylang_studio` to open the production workspace. See the [integration guide](reports/studio-integration/README.md) for the Master ticket, setup, test evidence and sample outputs.
+
+
 Make a language-learning video from a topic or an existing script. Python runs the entire pipeline. No n8n, web server, or video generation API.
 
 ## Implementation plan

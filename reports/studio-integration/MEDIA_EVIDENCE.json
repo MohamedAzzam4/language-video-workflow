@@ -1,0 +1,86 @@
+{
+  "overthinking-fast": {
+    "path": "output/integration-evidence/1a8cae36f85d4e05b95034582c0bdb60/exports/fast-b64573210f7a.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "frames": 7361,
+    "audio_seconds": 245.36,
+    "original_sha256": "17842ae057e638b13450d98ca49ef956248e54fcc7b13ca622bc4a18e85b3f14"
+  },
+  "nature-fast": {
+    "path": "output/browser-release/6fd0ba389cf942e6bc989fc0fea447ee/exports/fast-5e0ca7111338.mp4",
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "frames": 360,
+    "audio_seconds": 12.0,
+    "original_sha256": "75332c5c83d160eab4829e8d96e2d0beb702a50bd37e76ea82e7b2625ba81569"
+  },
+  "nature-native-edited": {
+    "path": "output/native-final/922afaf894b446ea9532cad03613a6d8/exports/native-a053a927656c.mp4",
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "frames": 360,
+    "audio_seconds": 12.0,
+    "original_sha256": "75332c5c83d160eab4829e8d96e2d0beb702a50bd37e76ea82e7b2625ba81569"
+  },
+  "overthinking-native": {
+    "path": "output/integration-evidence/1a8cae36f85d4e05b95034582c0bdb60/editor/b64573210f7a/lesson.osp",
+    "tracks": [
+      {
+        "label": "Narration",
+        "locked": true,
+        "clips": 1
+      },
+      {
+        "label": "Illustrations",
+        "locked": false,
+        "clips": 20
+      },
+      {
+        "label": "de-DE",
+        "locked": false,
+        "clips": 61
+      },
+      {
+        "label": "en-US",
+        "locked": false,
+        "clips": 61
+      }
+    ],
+    "requested": [
+      "fast",
+      "native"
+    ]
+  },
+  "nature-native-only": {
+    "path": "output/integration-evidence/537ea4891a4543a0b8dd10cb3f8ba547/editor/9d377f73b557/lesson.osp",
+    "tracks": [
+      {
+        "label": "Narration",
+        "locked": true,
+        "clips": 1
+      },
+      {
+        "label": "Illustrations",
+        "locked": false,
+        "clips": 2
+      },
+      {
+        "label": "de-DE",
+        "locked": false,
+        "clips": 4
+      },
+      {
+        "label": "en-US",
+        "locked": false,
+        "clips": 4
+      }
+    ],
+    "requested": [
+      "native"
+    ]
+  }
+}
