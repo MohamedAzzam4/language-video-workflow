@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EasyLang Studio Master ticket v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "title",
+    "language",
+    "level",
+    "content_type",
+    "target_duration_minutes",
+    "visual_style",
+    "speakers",
+    "segments",
+    "visuals",
+    "project_id",
+    "translation_language",
+    "style_guidance",
+    "publishing"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "easylang_master_v1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "\\S"
+    },
+    "language": {
+      "enum": [
+        "de-DE",
+        "en-US",
+        "es-ES"
+      ]
+    },
+    "level": {
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ]
+    },
+    "content_type": {
+      "enum": [
+        "story",
+        "educational_narration",
+        "everyday_situation",
+        "dialogue"
+      ]
+    },
+    "target_duration_minutes": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 15
+    },
+    "visual_style": {
+      "enum": [
+        "stock_photography",
+        "warm_storybook",
+        "warm_editorial",
+        "watercolor"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "speakers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 120,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "speaker",
+          "text",
+          "translation"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "speaker": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 220,
+            "pattern": "\\S"
+          },
+          "translation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 220,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "visuals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 120,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from_segment",
+          "through_segment",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "from_segment": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "through_segment": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "\\S"
+          },
+          "generation_prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800,
+            "pattern": "\\S"
+          },
+          "reuse": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "generation_prompt"
+            ]
+          },
+          {
+            "required": [
+              "reuse"
+            ]
+          }
+        ]
+      }
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+    },
+    "translation_language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$"
+    },
+    "style_guidance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800,
+      "pattern": "\\S"
+    },
+    "character_guidance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800,
+      "pattern": "\\S"
+    },
+    "publishing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "description",
+        "tags",
+        "hashtags",
+        "pinned_comment"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000,
+          "pattern": "\\S"
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 30,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "pattern": "\\S"
+          }
+        },
+        "hashtags": {
+          "type": "array",
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 51,
+            "pattern": "^#[^\\s#]+$"
+          }
+        },
+        "pinned_comment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        }
+      }
+    }
+  }
+}
