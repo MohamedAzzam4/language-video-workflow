@@ -17,13 +17,13 @@ IMPORT_FORMATS = {".wav": "wav", ".mp3": "mp3", ".m4a": "mov", ".aac": "aac",
                   ".ogg": "ogg", ".flac": "flac", ".webm": "matroska"}
 
 
-def aligned_segments(recording, ticket, samples):
+def aligned_segments(recording, ticket, samples, *, model="base"):
     try:
         import stable_whisper
     except ImportError as exc:
         raise ValueError('Install local alignment as described in README: stable-ts==2.19.1.') from exc
     try:
-        segments = lesson.whisper_segments(stable_whisper, recording, visual_story.speech_story(ticket))
+        segments = lesson.whisper_segments(stable_whisper, recording, visual_story.speech_story(ticket), model=model)
     except ValueError as exc:
         raise ValueError(f"{exc} Affected script range: {ticket['segments'][0]['id']}–{ticket['segments'][-1]['id']}.") from exc
 
@@ -66,7 +66,8 @@ def aligned_segments(recording, ticket, samples):
     return output
 
 
-def prepare(ticket, folder, audio=None, *, demo=False, key=None, model=lesson.TTS_MODEL, routes=None, progress=print):
+def prepare(ticket, folder, audio=None, *, demo=False, key=None, model=lesson.TTS_MODEL, routes=None, progress=print,
+            alignment_model="base", keep_source=False):
     folder.mkdir(parents=True, exist_ok=True)
     story = visual_story.speech_story(ticket)
     target = folder / "audio.wav"
@@ -78,7 +79,7 @@ def prepare(ticket, folder, audio=None, *, demo=False, key=None, model=lesson.TT
         suffix = audio.suffix.lower()
         if suffix not in IMPORT_FORMATS or not data:
             raise ValueError("Use a nonempty WAV, MP3, M4A, AAC, OGG, FLAC or WebM recording.")
-        origin = folder / f"original-{assets.digest(data)[:24]}{suffix}"
+        origin = audio if keep_source else folder / f"original-{assets.digest(data)[:24]}{suffix}"
         if not origin.is_file():
             with tempfile.NamedTemporaryFile(dir=folder, delete=False) as file:
                 temporary = Path(file.name)
@@ -121,7 +122,7 @@ def prepare(ticket, folder, audio=None, *, demo=False, key=None, model=lesson.TT
             subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-f", "wav", "-i", str(wav), "-vn", "-map", "0:a:0",
                             "-ac", "1", "-ar", str(lesson.RATE), "-c:a", "pcm_s16le", str(analysis)], check=True)
             samples = len(lesson.read_pcm(analysis.read_bytes())) // 2
-            alignment = aligned_segments(analysis, ticket, samples)
+            alignment = aligned_segments(analysis, ticket, samples, model=alignment_model)
         wav_sha256 = assets.digest(wav.read_bytes())
         wav.replace(target)
     result = dict(identity=identity, original=origin.name if origin else None, samples=samples,

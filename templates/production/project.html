@@ -1,0 +1,146 @@
+{% extends 'production/base.html' %}
+{% block title %}{{ state.title }} · EasyLang Studio{% endblock %}
+{% macro action_form(task, name, style='', result=None) %}
+<form method="post" action="{{ url_for('action', ident=state.id) }}">
+  <input type="hidden" name="token" value="{{ token }}">
+  <input type="hidden" name="tab" value="{{ tab }}">
+  {% if tab == 'assets' %}<input type="hidden" name="scene" value="{{ scene.id }}">{% endif %}
+  {% if result %}<input type="hidden" name="result" value="{{ result }}">{% endif %}
+  <button class="{{ style }}" name="action" value="{{ task }}">{{ name }}</button>
+</form>
+{% endmacro %}
+{% macro saved_output(target, output) %}
+<div class="deliverable">
+  <div><strong>{{ stages[target] }}</strong>
+    {% if target == 'fast' %}<p class="muted">{% if state.stages.fast.status == "pending" %}Previous render. Continue production to apply new changes.{% else %}Rendered from the Studio timeline.{% endif %}</p>
+    {% elif target == 'native' %}<p class="muted">OpenShot owns subsequent montage edits. If you move the project, relink its media in OpenShot.</p>
+    {% else %}<p class="muted">Rendered from the saved OpenShot project.</p>{% endif %}
+  </div>
+  <div class="actions">
+    {% if target == 'native' %}
+      {% if state.status not in active %}{{ action_form('open_project', 'Open in OpenShot') }}
+      {% else %}<span class="muted">Open after this run</span>{% endif %}
+    {% else %}<a class="button" href="{{ url_for('artifact', ident=state.id, name=output.file) }}">Open video</a>{% endif %}
+  </div>
+</div>
+{% endmacro %}
+{% block content %}
+<div class="page-heading project-heading">
+  <div><a class="back" href="{{ url_for('index') }}">All projects</a>
+    <h1>{{ state.title }}</h1>
+    <p>{{ ticket.level }} · {{ ticket.language }} / {{ ticket.translation_language }} · {{ ticket.visuals|length }} scenes</p>
+  </div>
+  {{ action_form('open_folder', 'Open project folder') }}
+</div>
+<nav class="tabs" aria-label="Project">
+  {% for id, name in [('production','Production'), ('assets','Assets & review'), ('outputs','Outputs')] %}
+  <a href="{{ url_for('detail', ident=state.id, tab=id) }}" {% if tab == id %}aria-current="page"{% endif %}>{{ name }}</a>
+  {% endfor %}
+</nav>
+{% if tab == 'production' %}
+<div class="columns" id="production" data-state-url="{{ url_for('progress', ident=state.id) }}" data-status="{{ state.status }}">
+  <section class="surface panel">
+    {% set current = state.stages.get(state.stage, {}) %}
+    <div class="status-head">
+      <span class="status" id="run-status" data-state="{{ state.status }}" role="status">{{ labels[state.status] }}</span>
+      <span class="muted timer" id="elapsed"></span>
+    </div>
+    <h2 id="current-stage">{% if state.status == 'waiting_for_review' %}Illustrations ready{% elif state.status == 'completed' %}Production complete{% else %}{{ stages.get(state.stage, 'Ready to produce') }}{% endif %}</h2>
+    {% if state.status in active %}
+    <p class="muted" id="operation">{{ current.get('operation') or next_action(state) }}</p>
+    {% elif state.status == 'waiting_for_review' %}<p>{{ state.images|length }} illustrations saved.</p>
+    {% elif state.status in ['pending', 'interrupted', 'cancelled'] %}<p class="muted">{{ next_action(state) }}</p>{% endif %}
+    <progress id="progress" aria-label="Current production stage" {% if state.status not in active %}hidden{% endif %}></progress>
+    <p class="measure muted"><span id="units"></span><span id="connection" role="status"></span></p>
+    {% if state.error %}
+    <div class="notice error" role="alert">{% if state.error.item %}<strong>Scene {{ state.error.item }}</strong>{% endif %}
+      <p>{{ state.error.summary }}</p>
+      {% if state.error.summary != state.error.next_action and state.error.stage != 'narration' %}<p>{{ state.error.next_action }}</p>{% endif %}
+      {% if state.audio or state.images %}<p>{{ 'Original audio is saved. ' if state.audio else '' }}{{ state.images|length }} scene selections saved.</p>{% endif %}
+    </div>
+    {% endif %}
+    {% if state.alignment_warnings %}
+    <p class="notice">Alignment flagged {{ state.alignment_warnings|length }} segments for review. See Technical details and the alignment manifest.</p>
+    {% endif %}
+    <div class="actions run-actions">
+      {% if state.status in active %}{{ action_form('stop','Stop after current work') }}
+      {% elif state.status == 'waiting_for_review' %}
+        <a class="button primary" href="{{ url_for('detail', ident=state.id, tab='assets') }}">Review illustrations</a>
+        {{ action_form('skip_review','Skip review') }}
+      {% elif state.status == 'completed' %}
+        <a class="button primary" href="{{ url_for('detail', ident=state.id, tab='outputs') }}">Open outputs</a>
+      {% elif (not state.error or state.error.retryable) and (state.audio or live_tts or state.status == 'pending') %}
+        {{ action_form('start' if state.status == 'pending' else 'resume',
+          'Continue production' if state.status == 'pending' else 'Resume production', 'primary') }}
+      {% endif %}
+    </div>
+    {% if not state.audio and state.status not in active %}
+    <details class="spaced" {% if state.error and state.error.stage == 'narration' %}open{% endif %}><summary>Import existing narration</summary>
+      <form method="post" action="{{ url_for('action', ident=state.id) }}" enctype="multipart/form-data">
+        <input type="hidden" name="token" value="{{ token }}">
+        <label for="upload-recording">Recording file</label>
+        <input type="file" id="upload-recording" name="upload" accept=".wav,.mp3,.m4a,.aac,.ogg,.flac,.webm" required>
+        <button class="{% if not live_tts %}primary{% endif %}" name="action" value="audio">Import and lock narration</button>
+      </form>
+    </details>
+    {% endif %}
+    <div class="section-head"><h3>Stages</h3><span class="muted" id="stage-count">{{ state.stages.values()|selectattr('status', 'in', done)|list|length }} of {{ state.stages|length }} resolved</span></div>
+    <ol class="stage-list">
+    {% for key in stages if key in state.stages %}
+      <li data-stage="{{ key }}"><span>{{ stages[key] }}</span>
+        <span class="status" data-state="{{ state.stages[key].status }}">{{ labels[state.stages[key].status] }}</span></li>
+    {% endfor %}
+    </ol>
+    <details class="technical" id="technical"><summary>Technical details</summary>
+      <p class="muted">The snapshot contains stage events and error codes.</p>
+      <pre id="diagnostics">{{ {'status': state.status, 'stage': state.stage, 'run_id': state.get('run_id'), 'error': state.error, 'history': state.history, 'alignment_warnings': state.get('alignment_warnings', {})}|tojson(indent=2) }}</pre>
+      {% if "logs/activity.jsonl" in files %}<p><a href="{{ url_for('artifact', ident=state.id, name='logs/activity.jsonl') }}">Download activity log</a></p>{% endif %}
+      <button type="button" id="copy-diagnostics">Copy diagnostics</button> <span id="copy-result" role="status"></span>
+    </details>
+  </section>
+  <aside class="surface panel side">
+    <h2>Deliverables</h2>
+    {% for target in state.outputs %}
+      {% if target in state.results %}{{ saved_output(target, state.results[target]) }}
+      {% else %}<div class="deliverable"><strong>{{ stages[target] }}</strong><span class="muted">{{ labels[state.stages[target].status] }}</span></div>{% endif %}
+    {% endfor %}
+    <h3>Project settings</h3>
+    <dl><div><dt>Format</dt><dd>{{ 'Portrait' if state.portrait else 'Landscape' }}</dd></div>
+      <div><dt>Visual review</dt><dd>{{ 'Enabled' if state.review else 'Optional' }}</dd></div>
+      <div><dt>Narration</dt><dd>{{ 'Locked original' if state.audio else 'Awaiting recording' }}</dd></div></dl>
+  </aside>
+</div>
+{% elif tab == 'assets' %}
+{% include 'production/assets.html' %}
+{% else %}
+<div class="columns">
+  <section class="surface panel"><h2>Deliverables</h2>
+    {% if not state.results %}<p class="muted">Requested files appear here after production.</p>{% endif %}
+    {% for target, output in state.results.items() %}{{ saved_output(target, output) }}{% endfor %}
+    {% if state.results.get('native') and state.status not in active %}
+    <div class="actions spaced">{{ action_form('native_export','Export saved OpenShot', 'primary') }}</div>
+    <details class="spaced"><summary>Build another editable revision</summary>
+      <p class="muted">Build a separate OpenShot project from the Studio timeline. Existing OpenShot edits remain in their saved revision.</p>
+      {{ action_form('rebuild','Create new revision') }}
+    </details>
+    {% endif %}
+    {% if state.previous_results %}
+    <details class="spaced"><summary>Previous outputs</summary><ul class="file-list">
+    {% for target, rows in state.previous_results.items() %}{% for row in rows %}
+      <li><a href="{{ url_for('artifact', ident=state.id, name=row.file) }}">{{ stages[target] }} · {{ row.file }}</a></li>
+    {% endfor %}{% endfor %}</ul></details>
+    {% endif %}
+  </section>
+  <aside class="surface panel side"><h2>Production files</h2>
+    <ul class="file-list">
+      {% for path, name in files.items() %}<li><a href="{{ url_for('artifact', ident=state.id, name=path) }}">{{ name }}</a></li>{% endfor %}
+    </ul>
+    <details class="spaced"><summary>Publishing metadata</summary>
+      <p><strong>{{ ticket.publishing.title }}</strong></p><p>{{ ticket.publishing.description }}</p>
+      <p>{{ ticket.publishing.tags|join(', ') }}</p><p>{{ ticket.publishing.hashtags|join(' ') }}</p>
+      <p>{{ ticket.publishing.pinned_comment }}</p>
+    </details>
+  </aside>
+</div>
+{% endif %}
+{% endblock %}

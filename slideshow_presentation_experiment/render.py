@@ -10,9 +10,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -60,9 +61,22 @@ def caption_box(caption, style):
     language_lines = []
     y = vpad
     for language, key in (("german", "text"), ("english", "translation")):
-        font = ImageFont.truetype(ROOT / style["font"], style[language + "_size"] * scale)
         stroke = round(style.get(language + "_stroke", 0) * scale)
-        lines = caption_lines(caption[key], font, stroke, limit)
+        font_file = ROOT / style["font"]
+        size = style[language + "_size"]
+        while True:
+            font = ImageFont.truetype(font_file, size * scale)
+            try:
+                lines = caption_lines(caption[key], font, stroke, limit)
+                break
+            except ValueError:
+                if size <= 18:
+                    # At the readability floor, allow extra lines instead of clipping the cue.
+                    widest = max(map(font.getlength, caption[key]))
+                    columns = max(1, int((limit - 2 * stroke) / widest) - 1)
+                    lines = textwrap.wrap(caption[key], width=columns)
+                    break
+                size -= 1
         language_lines.append(list(lines))
         _, ascender, _, descender = font.getbbox("ÄÖÜäöüğßyp", anchor="ls", stroke_width=stroke)
         for index, line in enumerate(lines):
@@ -87,8 +101,10 @@ def caption_box(caption, style):
     return box.resize(output_size, Image.Resampling.LANCZOS), language_lines
 
 
-def illustration(path):
+def illustration(path, size=None):
     with Image.open(path) as image:
+        if size is not None:
+            return ImageOps.fit(ImageOps.exif_transpose(image).convert("RGB"), size, Image.Resampling.LANCZOS)
         if image.width * SIZE[1] != image.height * SIZE[0]:
             raise ValueError(f"Expected a 16:9 benchmark illustration: {path.name}")
         return image.convert("RGB").resize(SIZE, Image.Resampling.LANCZOS)
@@ -178,16 +194,20 @@ def apply_alignment_review(alignment):
                     segment[key] = round(ms * alignment["sample_rate"] / 1000)
 
 
-def encode(timeline, style, destination, wav):
+def encode(timeline, style, destination, wav, *, root=ROOT, progress=None):
     fps = timeline["fps"]
+    size = (timeline.get("width", SIZE[0]), timeline.get("height", SIZE[1]))
     entries = ["ffconcat version 1.0"]
     previous = None
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="slideshow-") as temporary:
         work = Path(temporary)
-        for start, end, scene, caption in schedule(timeline):
+        jobs = list(schedule(timeline))
+        for index, (start, end, scene, caption) in enumerate(jobs):
+            if progress:
+                progress("Preparing stills", index, len(jobs))
             if scene != previous:
-                background = illustration(ROOT / scene["image"])
+                background = illustration(root / scene["image"], size)
                 previous = scene
             box = caption_box(caption, style)[0] if caption else None
             filename = f"{start}.png"
@@ -199,12 +219,21 @@ def encode(timeline, style, destination, wav):
         partial = destination.with_suffix(".partial.mp4")
         filtergraph = (f"fps={fps},trim=end_frame={timeline['frame_count']},"
                        "scale=out_color_matrix=bt709,format=yuv420p")
-        subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "concat", "-safe", "0",
+        if progress:
+            progress("Encoding video", 0, timeline["frame_count"])
+        command = ["ffmpeg", "-v", "error", "-nostdin", "-y", "-progress", "pipe:1", "-nostats",
+                   "-filter_threads", "2", "-f", "concat", "-safe", "0",
                         "-i", "frames.ffconcat", "-i", str(wav), "-map", "0:v", "-map", "1:a",
-                        "-vf", filtergraph, "-c:v", "libx264", "-preset", "fast", "-crf", "17",
+                        "-vf", filtergraph, "-c:v", "libx264", "-threads", "4", "-preset", "fast", "-crf", "17",
                         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(partial)],
-                       cwd=work, check=True)
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(partial)]
+        with subprocess.Popen(command, cwd=work, stdout=subprocess.PIPE, text=True) as process:
+            for line in process.stdout:
+                if progress and line.startswith("frame="):
+                    done = min(int(line.split("=", 1)[1]), timeline["frame_count"])
+                    progress("Encoding video", done, timeline["frame_count"])
+            if process.wait():
+                raise subprocess.CalledProcessError(process.returncode, "ffmpeg")
         verify_streams(partial, timeline)
         partial.replace(destination)
     return time.perf_counter() - started
@@ -217,7 +246,8 @@ def verify_streams(video, timeline):
     audio = timeline["audio"]
     duration = audio["end_sample"] / audio["sample_rate"]
     if ((picture["codec_name"], sound["codec_name"]) != ("h264", "aac")
-            or (picture["width"], picture["height"]) != SIZE or picture["avg_frame_rate"] != f"{fps}/1"
+            or (picture["width"], picture["height"]) != (timeline.get("width", SIZE[0]), timeline.get("height", SIZE[1]))
+            or picture["avg_frame_rate"] != f"{fps}/1"
             or int(picture["nb_frames"]) != timeline["frame_count"]
             or abs(float(sound["duration"]) - duration) > 0.002
             or abs(float(picture["duration"]) - duration) > 1 / fps + 0.001):

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>{% block title %}EasyLang Studio{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='production.css') }}">
+  <script defer src="{{ url_for('static', filename='production.js') }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame mast-inner">
+      <a class="brand" href="{{ url_for('index') }}" translate="no">EasyLang<span> Studio</span></a>
+      <nav aria-label="Workspace">
+        <a href="{{ url_for('index') }}" {% if request.endpoint != 'settings' %}aria-current="true"{% endif %}>Projects</a>
+        <a href="{{ url_for('settings') }}" {% if request.endpoint == 'settings' %}aria-current="page"{% endif %}>Settings</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main">
+    {% for message in get_flashed_messages() %}<p class="toast" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

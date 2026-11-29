@@ -1,0 +1,24 @@
+{% extends 'production/base.html' %}
+{% block title %}Projects · EasyLang Studio{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Projects</h1><p>Produce and reopen language-learning videos.</p></div>
+  <a class="button primary" href="{{ url_for('new') }}">New project</a>
+</div>
+{% if projects %}
+<div class="surface projects">
+  <div class="project-row project-labels" aria-hidden="true"><span>Project</span><span>Status</span><span>Last updated</span><span>Next action</span></div>
+  {% for state in projects %}
+  <div class="project-row">
+    <a class="project-name" href="{{ url_for('detail', ident=state.id) }}">{{ state.title }}</a>
+    <span class="status" data-state="{{ state.status }}">{{ labels[state.status] }}</span>
+    <time datetime="{{ state.updated_at }}">{{ state.updated_at[:10] }}</time>
+    <span class="muted">{{ next_action(state) }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<section class="surface empty"><h2>No projects yet</h2><p>Import a Master JSON ticket to create your first production.</p>
+  <a href="{{ url_for('materials', name='example') }}">Download an example ticket</a>
+</section>
+{% endif %}
+{% endblock %}

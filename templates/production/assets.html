@@ -1,0 +1,128 @@
+{% set locked = state.results.get('native') or state.status in active %}
+<div class="columns assets-columns">
+  <aside class="surface panel side">
+    <h2>Scenes</h2>
+    <nav class="scenes" aria-label="Illustrations">
+      {% for row in ticket.visuals %}
+        {% set versions = state.images.get(row.id) %}
+        <a href="{{ url_for('detail', ident=state.id, tab='assets', scene=row.id, _anchor='scene') }}"
+          {% if row.id == scene.id %}aria-current="page"{% endif %}>
+          {% if versions %}{% set thumb = versions.versions[versions.selected] %}
+          <img src="{{ url_for('artifact', ident=state.id, name=thumb.file) }}" alt="" width="76" height="43" loading="lazy">
+          {% else %}<span class="thumb-placeholder" aria-hidden="true"></span>{% endif %}
+          <span><strong>Scene {{ loop.index }}</strong><small>{{ row.description }}</small></span>
+        </a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <section class="surface panel" id="scene">
+    <h2>{{ scene.description }}</h2>
+    {% if locked %}
+      <p class="muted">{{ 'Edit the saved montage in OpenShot.' if state.results.get('native') else 'Scene editing is available after the current run stops.' }}</p>
+    {% endif %}
+    {% if image %}<a class="preview" href="{{ url_for('artifact', ident=state.id, name=image.file) }}">
+      <img src="{{ url_for('artifact', ident=state.id, name=image.file) }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ scene.description }}">
+      <span>Open full-resolution image</span></a>
+    {% else %}<p class="notice">This scene has no saved illustration.</p>{% endif %}
+    <details class="spaced"><summary>Generation prompt</summary>
+      <p>{{ (image.prompt if image else none) or scene.generation_prompt or 'Reuses an earlier scene.' }}</p>
+    </details>
+    {% if not locked %}
+    <div class="actions spaced">{{ action_form('regenerate','Regenerate this scene') }}</div>
+    <details class="spaced"><summary>Replace or restore illustration</summary>
+      <form method="post" action="{{ url_for('action', ident=state.id) }}" enctype="multipart/form-data" class="spaced">
+        <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="tab" value="assets">
+        <input type="hidden" name="scene" value="{{ scene.id }}">
+        <label for="image-upload">Local image</label>
+        <input id="image-upload" type="file" name="upload" accept="image/png,image/jpeg,image/webp" required>
+        <button name="action" value="upload_image">Import image</button>
+      </form>
+      {% set current_versions = state.images.get(scene.id) %}
+      {% if current_versions and current_versions.versions|length > 1 %}
+      <form method="post" action="{{ url_for('action', ident=state.id) }}" class="spaced">
+        <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="tab" value="assets">
+        <input type="hidden" name="scene" value="{{ scene.id }}">
+        <label for="version">Saved version</label><select id="version" name="version">
+          {% for row in current_versions.versions %}<option value="{{ loop.index0 }}" {% if current_versions.selected == loop.index0 %}selected{% endif %}>Version {{ loop.index }} · {{ row.source }}</option>{% endfor %}
+        </select><button name="action" value="restore">Restore selection</button>
+      </form>
+      {% endif %}
+      {% if state.images.keys()|reject('equalto', scene.id)|list %}
+      <form method="post" action="{{ url_for('action', ident=state.id) }}" class="spaced">
+        <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="tab" value="assets">
+        <input type="hidden" name="scene" value="{{ scene.id }}">
+        <label for="source-scene">Illustration from another scene</label>
+        <select id="source-scene" name="source_scene">
+          {% for row in ticket.visuals if row.id in state.images and row.id != scene.id %}<option value="{{ row.id }}">{{ row.description }}</option>{% endfor %}
+        </select><div class="actions"><button name="action" value="reuse_image">Use selected illustration</button>
+          {% if image %}<button name="action" value="swap_images">Swap illustrations</button>{% endif %}</div>
+      </form>
+      {% endif %}
+      {% if library %}
+      <form method="post" action="{{ url_for('action', ident=state.id) }}" class="spaced">
+        <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="tab" value="assets">
+        <input type="hidden" name="scene" value="{{ scene.id }}">
+        <label for="asset-id">Local library asset ID</label><input id="asset-id" name="asset_id" required>
+        <button name="action" value="library">Use library image</button>
+      </form>
+      {% endif %}
+    </details>
+    {% endif %}
+    {% if not locked and cut_options|length > 1 %}
+    <details class="spaced"><summary>Scene timing</summary>
+      <form method="post" action="{{ url_for('action', ident=state.id) }}">
+        <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="tab" value="assets">
+        <input type="hidden" name="scene" value="{{ scene.id }}">
+        <label for="cut-segment">Show this scene from</label>
+        <select id="cut-segment" name="cut_segment">{% for row in cut_options %}
+          <option value="{{ row.id }}" {% if row.id == scene.from_segment %}selected{% endif %}>{{ row.text }}</option>
+        {% endfor %}</select>
+        <button name="action" value="scene_cut">Save scene cut</button>
+      </form>
+    </details>
+    {% endif %}
+    <details class="spaced" open><summary>Narration and translation</summary>
+      <form method="post" action="{{ url_for('action', ident=state.id) }}" autocomplete="off">
+        <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="tab" value="assets">
+        <input type="hidden" name="scene" value="{{ scene.id }}">
+        {% for row in excerpt %}
+        <div class="cue"><p lang="{{ ticket.language }}">{{ row.text }}</p>
+        {% if locked %}<p class="muted" lang="{{ ticket.translation_language }}">{{ state.translations.get(row.id, row.translation) }}</p>
+        {% else %}<label for="line-{{ row.id }}">Translation {{ loop.index }}</label>
+          <textarea id="line-{{ row.id }}" name="translation-{{ row.id }}" rows="2" maxlength="220" required
+                    lang="{{ ticket.translation_language }}">{{ state.translations.get(row.id, row.translation) }}</textarea>
+        {% endif %}</div>
+        {% endfor %}
+        {% if not locked %}<button name="action" value="translation">Save translations</button>{% endif %}
+      </form>
+    </details>
+    {% if review_ready %}
+    <section class="review">
+      <h3>External visual review</h3>
+      <div class="actions"><a class="button" href="{{ url_for('review_package', ident=state.id) }}">Export review package</a>
+        {% if state.status == 'waiting_for_review' %}{{ action_form('finish_review','Finish review', 'primary') }}{% endif %}
+      </div>
+      {% if not locked %}
+      <details class="spaced" {% if proposal %}open{% endif %}><summary>Import review corrections</summary>
+        <form method="post" action="{{ url_for('action', ident=state.id) }}" enctype="multipart/form-data">
+          <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="tab" value="assets">
+          <input type="hidden" name="scene" value="{{ scene.id }}">
+          <label for="review-correction">Correction JSON</label>
+          <input id="review-correction" type="file" name="upload" accept=".json,application/json" required>
+          <button name="action" value="preview_review">Preview corrections</button>
+        </form>
+        {% if proposal %}
+        <form method="post" action="{{ url_for('action', ident=state.id) }}" class="spaced">
+          <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="tab" value="assets">
+          <input type="hidden" name="scene" value="{{ scene.id }}">
+          <fieldset><legend>Scenes to regenerate</legend>
+            {% for id, prompt in proposal.items() %}<label class="choice"><input type="checkbox" name="scenes" value="{{ id }}"><span><strong>{{ id }}</strong><small>{{ prompt }}</small></span></label>{% endfor %}
+          </fieldset><button class="primary" name="action" value="apply_review">Regenerate selected scenes</button>
+        </form>
+        {% endif %}
+      </details>
+      {% endif %}
+    </section>
+    {% endif %}
+  </section>
+</div>

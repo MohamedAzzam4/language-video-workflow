@@ -261,7 +261,7 @@ def tone_wav(speaker):
     return stream.getvalue()
 
 
-def speech_track(story, folder, key, model, *, routes=None):
+def speech_track(story, folder, key, model, *, routes=None, before_request=None):
     speakers = list(dict.fromkeys(turn["speaker"] for turn in story["turns"]))
     multi = len(speakers) == 2
     speech_config = {"speakers": [{"speaker": name, "voice": VOICES[name]} for name in speakers]} if multi else [
@@ -284,6 +284,8 @@ def speech_track(story, folder, key, model, *, routes=None):
         return path, read_pcm(path.read_bytes())
     if routes is not None:
         key = routes.reserve()
+    if before_request:
+        before_request()
     print(f"Generating the whole lesson in one TTS request ({model}).", flush=True)
     block = gemini(key, "audio", **request)
     wav_bytes = base64.b64decode(block["data"], validate=True)
@@ -306,10 +308,10 @@ def demo_track(turns):
     return bytes(pcm), intervals
 
 
-def whisper_segments(whisper, path, story):
+def whisper_segments(whisper, path, story, *, model="base"):
     transcript = "\n".join(turn["text"].strip() for turn in story["turns"])
-    print("Aligning captions locally (first run may download Whisper base).", flush=True)
-    result = whisper.load_model("base", device="cpu").align(
+    print("Aligning captions locally.", flush=True)
+    result = whisper.load_model(model, device="cpu").align(
         str(path), transcript, language=story["language"].split("-")[0],
         original_split=True, failure_threshold=0.25, verbose=None,
     )

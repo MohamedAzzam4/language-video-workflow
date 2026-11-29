@@ -1,0 +1,51 @@
+{% extends 'production/base.html' %}
+{% block title %}New project · EasyLang Studio{% endblock %}
+{% block content %}
+<div class="page-heading"><div><a class="back" href="{{ url_for('index') }}">All projects</a><h1>New project</h1><p>Bring a Master JSON ticket authored outside Studio.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="columns" id="new-project" autocomplete="off">
+  <input type="hidden" name="token" value="{{ token }}">
+  <section class="surface panel">
+    <h2>Master ticket</h2>
+    <label for="ticket">Paste JSON</label>
+    <textarea id="ticket" name="ticket" rows="12" spellcheck="false" aria-describedby="ticket-help{% if error %} ticket-error{% endif %}" {% if error %}aria-invalid="true"{% endif %}>{{ text }}</textarea>
+    {% if error %}<p class="notice error" id="ticket-error" role="alert">{{ error }}</p>{% endif %}
+    <label for="ticket-file">Or import a JSON file</label>
+    <input type="file" name="ticket_file" id="ticket-file" accept=".json,application/json">
+    <p id="ticket-help" class="muted download-links">
+      <a href="{{ url_for('materials', name='schema') }}">JSON schema</a>
+      <a href="{{ url_for('materials', name='instructions') }}">Generation instructions</a>
+      <a href="{{ url_for('materials', name='example') }}">Example ticket</a>
+    </p>
+    <button name="action" value="validate">Validate ticket</button>
+    {% if summary %}
+    <div class="notice success" role="status"><strong>{{ summary.title }}</strong>
+      <p>{{ summary.level }} · {{ summary.language }} / {{ summary.translation_language }} · {{ summary.visuals|length }} scenes · {{ summary.segments|length }} segments</p>
+    </div>
+    {% endif %}
+  </section>
+  <section class="surface panel">
+    <h2>Production options</h2>
+    <fieldset class="spaced"><legend>Deliverables</legend>
+      <label class="choice"><input type="checkbox" name="outputs" value="fast" {% if 'fast' in outputs %}checked{% endif %}>
+        <span><strong>Fast MP4</strong><small>Render the Studio timeline with FFmpeg.</small></span>
+      </label>
+      <label class="choice"><input type="checkbox" name="outputs" value="native" {% if 'native' in outputs %}checked{% endif %}>
+        <span><strong>Editable OpenShot</strong><small>Create the native project and separate tracks.</small></span>
+      </label>
+    </fieldset>
+    <label class="choice spaced"><input type="checkbox" name="review" value="yes" {% if review %}checked{% endif %}>
+      <span><strong>Pause for visual review</strong><small>Inspect or export illustrations before production continues.</small></span>
+    </label>
+    <details class="spaced">
+      <summary>Audio and format</summary>
+      <label for="audio">Import existing narration</label>
+      <input id="audio" type="file" name="audio" accept=".wav,.mp3,.m4a,.aac,.ogg,.flac,.webm">
+      <p class="muted">Studio locks original narration on import. Live speech requires a configured budget.</p>
+      <label for="format">Video format</label>
+      <select id="format" name="format"><option value="landscape">Landscape · 1920 × 1080</option>
+        <option value="portrait" {% if portrait %}selected{% endif %}>Portrait · 1080 × 1920</option></select>
+    </details>
+    <div class="actions spaced"><button class="primary" name="action" value="start">Start production</button></div>
+  </section>
+</form>
+{% endblock %}

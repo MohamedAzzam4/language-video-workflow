@@ -1,0 +1,25 @@
+{% extends 'production/base.html' %}
+{% block title %}Settings · EasyLang Studio{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Settings</h1><p>Local configuration and dependency health.</p></div></div>
+<div class="columns">
+<section class="surface panel"><h2>Dependencies</h2>
+  <dl class="spaced">
+    <div><dt>FFmpeg and FFprobe</dt><dd>{{ 'Available' if ffmpeg else 'Add both executables to PATH' }}</dd></div>
+    <div><dt>ComfyUI</dt><dd>{{ 'Listening locally' if comfy_ready else 'Start the ComfyUI worker' }}</dd></div>
+    <div><dt>Image workflow</dt><dd>{{ 'Available' if projects.comfy.workflow.is_file() else 'Set --workflow' }}</dd></div>
+    <div><dt>OpenShot console</dt><dd>{{ 'Available' if projects.openshot and projects.openshot.is_file() else 'Set --openshot' }}</dd></div>
+    <div><dt>Whisper checkpoint</dt><dd>{{ 'Available' if projects.model_file.is_file() else 'Set --alignment-model' }}</dd></div>
+  </dl>
+</section>
+<section class="surface panel side"><h2>Current configuration</h2>
+  <dl><div><dt>Project library</dt><dd>{{ projects.root }}</dd></div>
+    <div><dt>Voice order</dt><dd>{{ projects.voices|join(', ') }}</dd></div>
+    <div><dt>Caption style</dt><dd>{{ projects.caption_style.name }}</dd></div>
+    <div><dt>Delivery</dt><dd>{{ projects.delivery }}</dd></div>
+    <div><dt>Narration model</dt><dd>{{ projects.tts_model }}</dd></div>
+    <div><dt>Live speech budget</dt><dd>{{ 'Configured' if projects.routes else 'Disabled' }}</dd></div></dl>
+  <p class="muted">Change configuration with the Studio startup options.</p>
+</section>
+</div>
+{% endblock %}

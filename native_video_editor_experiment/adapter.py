@@ -146,9 +146,6 @@ def project_commands(ticket, timeline, source_root, timeline_dir, layers, fps, w
             commands.append(command("clip.set", id=ref(name + "clip.id"), values={"scale": 0}))
     if cursor != output_frames or source_cursor != frame_count:
         raise ValueError("Illustrations must cover the entire narration")
-    # shortcut: one media batch limits image count, split imports and references for longer lessons.
-    if len(commands) > 256:
-        raise ValueError("This lesson exceeds OpenShot’s 256-command media batch")
 
     segments = {segment["id"]: segment for segment in ticket["segments"]}
     cues = []
@@ -197,12 +194,12 @@ def add_captions(exe, session, cues, layers, style, font, font_path, width, heig
     list(batch(exe, session, positions))
 
 
-def label_tracks(project, layers):
+def label_tracks(project, layers, labels=TRACKS):
     # shortcut: the 4.1 CLI exposes layer discovery only, use a track command when OpenShot adds one.
     saved = read_json(project)
     saved["layers"] = [layer for layer in saved["layers"] if layer["number"] in layers]
     by_number = {layer["number"]: layer for layer in saved["layers"]}
-    for layer, label in zip(layers, TRACKS, strict=True):
+    for layer, label in zip(layers, labels, strict=True):
         by_number[layer].update(label=label, lock=label == "Narration")
     with NamedTemporaryFile(mode="w", suffix=".osp", dir=project.parent, encoding="utf-8", delete=False) as stream:
         json.dump(saved, stream, ensure_ascii=False, indent=1)
@@ -229,10 +226,17 @@ def create(args):
         commands, cues, caption_layers = project_commands(
             ticket, timeline, args.source_root, args.timeline.parent, layers, fps, width, height,
         )
-        list(batch(args.openshot, session, commands))
+        # Each scene uses batch-local references. Keep its commands together.
+        chunk = []
+        for item in commands:
+            if len(chunk) >= 252 and item["method"] == "file.import":
+                list(batch(args.openshot, session, chunk))
+                chunk = []
+            chunk.append(item)
+        list(batch(args.openshot, session, chunk))
         add_captions(args.openshot, session, cues, caption_layers, style, args.font, args.font_file, width, height)
         cli(args.openshot, "project", "save", args.project.resolve(), session=session)
-    label_tracks(args.project, layers)
+    label_tracks(args.project, layers, getattr(args, "track_labels", TRACKS))
 
 
 def verify_narration(project, timeline):
