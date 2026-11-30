@@ -1,6 +1,6 @@
 # Requirements traceability
 
-Based on the supplied BRD and UI/UX requirements. The reviewed source is `e22ad4d6c7e0218efef9a12a8065978217b8ad0b`. “Verified slice” records positive evidence within a bounded flow. Findings keep the full requirement open. Test IDs T01–T12 are prospective gates from the [testing plan](TESTING_PLAN.md).
+Based on the supplied BRD and UI/UX requirements [fingerprinted in Audit Evidence](AUDIT_EVIDENCE.md#inputs). The reviewed source is `e22ad4d6c7e0218efef9a12a8065978217b8ad0b`. “Verified slice” records positive evidence within a bounded flow. Findings keep the full requirement open. Test IDs T01–T12 are prospective gates from the [testing plan](TESTING_PLAN.md).
 
 ## Business requirements
 
