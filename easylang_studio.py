@@ -223,9 +223,15 @@ def create_app(projects):
                         if not result:
                             raise ValueError("This deliverable is unavailable.")
                         path = folder / result["file"]
-                        if not path.exists() or not hasattr(os, "startfile"):
-                            raise ValueError("The file is missing or the Windows open action is unavailable.")
-                        os.startfile(path)
+                        if not path.is_file():
+                            raise ValueError("The saved OpenShot project is missing.")
+                        editor = projects.openshot.with_name("openshot-qt.exe") if projects.openshot else None
+                        if not editor or not editor.is_file():
+                            raise ValueError("Set --openshot to the console executable in a folder that also contains openshot-qt.exe.")
+                        try:
+                            subprocess.Popen([str(editor), str(path)], cwd=editor.parent)
+                        except OSError as error:
+                            raise ValueError("Windows could not launch openshot-qt.exe. Check the OpenShot installation.") from error
                     elif task == "audio":
                         upload = request.files["upload"]
                         projects.import_audio(folder, state, upload.read(), Path(upload.filename).suffix.lower())

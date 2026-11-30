@@ -17,6 +17,8 @@ The app stores each source ticket byte-for-byte, then records translation edits,
 
 Before native creation, **Assets & review** lets you import, regenerate, restore or swap illustrations, move a scene cut to another caption boundary, and edit translations. An optional review ZIP contains images, their lesson context and a correction schema. Preview returned corrections and select which scenes to regenerate. After creation, the saved OSP is authoritative. **Export saved OpenShot** reads that file. **Create new revision** writes a new directory. Fast MP4 uses Studio's timeline. Keep the project tree and the OpenShot assets directory together. If links break, resolve them in OpenShot and save before export.
 
+The dashboard launches the GUI executable openshot-qt.exe from the same installation folder as the configured console executable. In Windows File Explorer, you can also right-click a .osp file, select **Open with**, and choose OpenShot Video Editor. If it is missing from the list, browse to openshot-qt.exe in that installation folder.
+
 ## Reproduce the evidence
 
 The cached fixtures reference the original experiment's ignored media in the adjacent checkout. They keep the SHA-256 of existing images and the original Overthinking WAV. Nature uses the same 12-second excerpt as the native experiment and can be aligned again. Each command creates a separate project ID.

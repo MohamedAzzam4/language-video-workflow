@@ -3,6 +3,7 @@ from copy import deepcopy
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 from threading import Event
 import unittest
@@ -117,7 +118,6 @@ class ProductionTests(unittest.TestCase):
     def test_invalid_import_never_starts_job(self):
         app = create_app(self.projects)
         with app.test_client() as browser:
-            import re
             response = browser.get("/new")
             token = re.search(rb'name="token" value="([^"]+)', response.data)[1].decode()
             with patch.object(self.projects, "start") as start:
@@ -127,6 +127,29 @@ class ProductionTests(unittest.TestCase):
                 self.assertIn(b"schema_version", rejected.data)
                 start.assert_not_called()
             self.assertEqual(browser.post("/new", data={"ticket": self.text}).status_code, 403)
+
+    def test_open_project_launches_the_gui_with_the_saved_path(self):
+        editor_folder = self.projects.root / "OpenShot Video Editor"
+        editor_folder.mkdir()
+        self.projects.openshot = editor_folder / "openshot-qt-cmd.exe"
+        editor = editor_folder / "openshot-qt.exe"
+        editor.touch()
+        project = self.folder / "Saved lesson.osp"
+        project.touch()
+        self.state["results"]["native"] = {"file": project.name}
+        self.projects.save(self.folder, self.state)
+        with create_app(self.projects).test_client() as browser:
+            token = re.search(rb'name="token" value="([^"]+)', browser.get("/new").data)[1].decode()
+            route = f"/project/{self.ident}/action"
+            form = {"token": token, "action": "open_project"}
+            with patch("easylang_studio.subprocess.Popen") as launch:
+                self.assertEqual(browser.post(route, data=form).status_code, 303)
+                launch.assert_called_once_with([str(editor), str(project)], cwd=editor_folder)
+                self.projects.openshot = editor_folder / "missing" / "openshot-qt-cmd.exe"
+                launch.reset_mock()
+                response = browser.post(route, data=form, follow_redirects=True)
+                self.assertIn(b"Set --openshot", response.data)
+                launch.assert_not_called()
 
     def test_native_only_never_calls_fast_or_export(self):
         ident = self.projects.create(self.text, ["native"])
