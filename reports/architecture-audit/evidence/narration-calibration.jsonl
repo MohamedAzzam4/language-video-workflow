@@ -1,0 +1,7 @@
+{"case": "native_nature", "reference_samples": 96000, "export_samples": 96086, "windows": 46, "corr_min": 0.9996, "corr_below_0_90": 0, "lag_ms_min_max": [0.0, 0.0], "gain_db_median": -0.006, "gain_db_p05_p95": [-0.173, -0.001]}
+{"case": "offset_100ms", "reference_samples": 96000, "export_samples": 96086, "windows": 46, "corr_min": 0.9996, "corr_below_0_90": 0, "lag_ms_min_max": [100.0, 100.0], "gain_db_median": -0.006, "gain_db_p05_p95": [-0.173, -0.001]}
+{"case": "mute_4_to_6s", "reference_samples": 96000, "export_samples": 96086, "windows": 46, "corr_min": -1.0, "corr_below_0_90": 8, "lag_ms_min_max": [-250.0, 24.625], "gain_db_median": -0.015, "gain_db_p05_p95": [-240.0, -0.002]}
+{"case": "speed_99_pct", "reference_samples": 96000, "export_samples": 96086, "windows": 46, "corr_min": 0.3401, "corr_below_0_90": 40, "lag_ms_min_max": [-230.0, 133.125], "gain_db_median": -0.039, "gain_db_p05_p95": [-0.412, 0.328]}
+{"case": "gain_plus_3db", "reference_samples": 96000, "export_samples": 96086, "windows": 46, "corr_min": 0.9996, "corr_below_0_90": 0, "lag_ms_min_max": [0.0, 0.0], "gain_db_median": 2.994, "gain_db_p05_p95": [2.827, 2.999]}
+{"case": "truncate_250ms", "reference_samples": 96000, "export_samples": 94086, "windows": 46, "corr_min": 0.9996, "corr_below_0_90": 0, "lag_ms_min_max": [0.0, 0.0], "gain_db_median": -0.006, "gain_db_p05_p95": [-0.173, -0.001]}
+{"case": "native_channels", "max_difference": 7.825065404176712e-05}
