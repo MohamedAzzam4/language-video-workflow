@@ -1,0 +1,15 @@
+# EasyLang Studio architecture audit package
+
+**Reviewed candidate** `e22ad4d6c7e0218efef9a12a8065978217b8ad0b` on `feature/easylang-studio-integration`. Audit work is isolated on `codex/easylang-architecture-audit`. The branch contains documentation and audit evidence only.
+
+- [Architecture audit and component decisions](ARCHITECTURE_AUDIT.md)
+- [Master JSON and interchange contract audit](MASTER_JSON_CONTRACT_AUDIT.md)
+- [Master remediation plan](MASTER_REMEDIATION_PLAN.md)
+- [Impact analysis](IMPACT_ANALYSIS.md)
+- [Requirements traceability](TRACEABILITY.md)
+- [Test-by-test audit and testing plan](TESTING_PLAN.md)
+- [Clean code guidelines](CLEAN_CODE_GUIDELINES.md)
+- [Audit evidence and reproduction](AUDIT_EVIDENCE.md)
+- [Independent review status](INDEPENDENT_REVIEW_STATUS.md)
+
+Recommended gate: approve the findings and mandatory remediation sequence only after review status is resolved. Existing output examples and legacy tooling remain useful. Treat recovered/native integrity, contract validation, and exact review approval as release gates. Production implementation is awaiting explicit approval.

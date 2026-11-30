@@ -1,0 +1,8 @@
+{"finding": "F01", "newline_scene_id": "accepted", "lone_surrogate_publishing_title": "accepted until write", "schema_valid_multiline_translation": "segments.0.translation: use plain printable text."}
+{"finding": "F03", "native_export_called": false, "reported_stage": "narration"}
+{"finding": "F05", "changed_alignment_accepted": true, "alignment_engine_calls_including_initial": 1}
+{"finding": "F06", "list_and_boot": "fail on malformed single-project JSON"}
+{"finding": "F04", "verify_native_accepted_changed_time_keyframes": true, "original_time": {"Points": [{"co": {"X": 1.0, "Y": 1.0}, "handle_left": {"X": 0.5, "Y": 1.0}, "handle_right": {"X": 0.5, "Y": 0.0}, "handle_type": 0, "interpolation": 0}]}}
+{"finding": "F02", "stub_http_incomplete_status_accepted": true, "earlier_audio_block_ignored": true}
+{"finding":"F07","first_tab_confirmed_second_tab_prompt":true}
+{"finding":"F08","stop_during_last_stage":"completed with no recorded stop outcome"}
