@@ -1,0 +1,202 @@
+[
+  {
+    "reviewer": "/root/egm_architecture_r1",
+    "name": "Feynman",
+    "session": "01a22bd8-d511-7580-bcfe-2f18c87b3ab3",
+    "turn": "01a22bd8-d5f7-7f21-923f-e43a076933ab",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "zoom-out",
+    "reviewed_revision": "690420c",
+    "output": "R1_ARCHITECTURE.md",
+    "usage": {
+      "input_tokens": 966292,
+      "cached_input_tokens": 884224,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8162,
+      "reasoning_output_tokens": 2165,
+      "total_tokens": 974454
+    },
+    "billed_cost": null
+  },
+  {
+    "reviewer": "/root/egm_contract_r1",
+    "name": "Archimedes",
+    "session": "01a22bd9-127b-7da0-99d1-6b09a60ea9f6",
+    "turn": "01a22bd9-132b-7590-9ae8-998c0cac443b",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "structural",
+    "reviewed_revision": "690420c",
+    "output": "R1_CONTRACT_TRACE.md",
+    "usage": {
+      "input_tokens": 1232513,
+      "cached_input_tokens": 1153536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7205,
+      "reasoning_output_tokens": 1624,
+      "total_tokens": 1239718
+    },
+    "billed_cost": null
+  },
+  {
+    "reviewer": "/root/egm_quality_r1",
+    "name": "Maxwell",
+    "session": "01a22bda-cfac-73f3-b89c-41107201b958",
+    "turn": "01a22bda-d06c-79c1-9ab5-18147b4f96ea",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "design critic",
+    "reviewed_revision": "690420c + 197bc384 (draft blob)",
+    "output": "R1_TESTING_CLEAN_CODE.md",
+    "usage": {
+      "input_tokens": 762299,
+      "cached_input_tokens": 686336,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5365,
+      "reasoning_output_tokens": 256,
+      "total_tokens": 767664
+    },
+    "billed_cost": null
+  },
+  {
+    "reviewer": "/root/egm_readiness_r1",
+    "name": "Anscombe",
+    "session": "01a22bdc-a928-7e41-a5a7-477f31c6c1e9",
+    "turn": "01a22bdc-a9c0-7a80-8dcb-1e1180e10051",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "implementation readiness",
+    "reviewed_revision": "690420c + 6fc10d2d (plan blob)",
+    "output": "R1_READINESS.md",
+    "usage": {
+      "input_tokens": 547119,
+      "cached_input_tokens": 496128,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4445,
+      "reasoning_output_tokens": 282,
+      "total_tokens": 551564
+    },
+    "billed_cost": null
+  },
+  {
+    "reviewer": "/root/egm_revision_boundaries",
+    "name": "Popper",
+    "session": "01a22e01-2cff-7691-ac4c-6720b1f0034d",
+    "turn": "01a22e01-2dd6-7342-940a-f1d93b21c40e",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "implementation readiness",
+    "reviewed_revision": "a797933",
+    "output": "R2_BOUNDARIES.md",
+    "usage": {
+      "input_tokens": 370824,
+      "cached_input_tokens": 327424,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2975,
+      "reasoning_output_tokens": 373,
+      "total_tokens": 373799
+    },
+    "billed_cost": null
+  },
+  {
+    "reviewer": "/root/egm_revision_verification",
+    "name": "Curie",
+    "session": "01a22e01-5410-7620-a14f-86a3531d36a3",
+    "turn": "01a22e01-54df-7fb3-bb03-263a6b59b8e9",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "design critic",
+    "reviewed_revision": "a797933",
+    "output": "R2_VERIFICATION.md",
+    "usage": {
+      "input_tokens": 641623,
+      "cached_input_tokens": 583808,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3484,
+      "reasoning_output_tokens": 343,
+      "total_tokens": 645107
+    },
+    "billed_cost": null
+  },
+  {
+    "reviewer": "/root/egm_revision_contract_impact",
+    "name": "Zeno",
+    "session": "01a22e01-7b0c-7702-a74b-8adacd1e81c7",
+    "turn": "01a22e01-7bdd-7ce3-81f6-0b1fa7557c95",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "structural",
+    "reviewed_revision": "a797933",
+    "output": "R2_CONTRACT_IMPACT.md",
+    "usage": {
+      "input_tokens": 973726,
+      "cached_input_tokens": 918272,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4814,
+      "reasoning_output_tokens": 781,
+      "total_tokens": 978540
+    },
+    "billed_cost": null
+  },
+  {
+    "reviewer": "/root/egm_close_integrity",
+    "name": "Tesla",
+    "session": "01a22e04-2c12-7573-b3a8-fa0ec676e879",
+    "turn": "01a22e04-2d42-7612-b076-cd229e57aec6",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "implementation readiness",
+    "reviewed_revision": "a7d859f",
+    "output": "R3_INTEGRITY.md",
+    "usage": {
+      "input_tokens": 497173,
+      "cached_input_tokens": 469120,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2606,
+      "reasoning_output_tokens": 415,
+      "total_tokens": 499779
+    },
+    "billed_cost": null
+  },
+  {
+    "reviewer": "/root/egm_close_interchange",
+    "name": "Lorentz",
+    "session": "01a22e04-4b02-79a0-9160-57ba527a2148",
+    "turn": "01a22e04-4bd4-75f2-a077-fe4b01f13bc8",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "structural",
+    "reviewed_revision": "a7d859f",
+    "output": "R3_INTERCHANGE.md",
+    "usage": {
+      "input_tokens": 433935,
+      "cached_input_tokens": 401920,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2066,
+      "reasoning_output_tokens": 216,
+      "total_tokens": 436001
+    },
+    "billed_cost": null
+  },
+  {
+    "reviewer": "/root/egm_close_narrow",
+    "name": "Mendel",
+    "session": "01a22e05-e9ba-7f60-bdf8-d18fb0767a28",
+    "turn": "01a22e05-eaa8-7c80-8139-fd19f3840d6b",
+    "model": "gpt-6.2-sol",
+    "reasoning": "medium",
+    "persona": "implementation readiness",
+    "reviewed_revision": "bdf1a2a",
+    "output": "R4_TARGETED_CLOSURE.md",
+    "usage": {
+      "input_tokens": 128236,
+      "cached_input_tokens": 119040,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 805,
+      "reasoning_output_tokens": 178,
+      "total_tokens": 129041
+    },
+    "billed_cost": null
+  }
+]

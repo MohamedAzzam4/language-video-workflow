@@ -12,6 +12,9 @@
 - [Test-by-test audit and testing plan](TESTING_PLAN.md)
 - [Clean code guidelines](CLEAN_CODE_GUIDELINES.md)
 - [Audit evidence and reproduction](AUDIT_EVIDENCE.md)
-- [Independent review status](INDEPENDENT_REVIEW_STATUS.md)
+- [Independent reviews and invocation evidence](INDEPENDENT_REVIEW_STATUS.md)
+- [Findings register](REVIEW_FINDINGS.md)
+- [Review revision history](REVIEW_HISTORY.md)
+- [Owner approval checkpoint](OWNER_APPROVAL.md)
 
-Recommended gate: approve the findings and mandatory remediation sequence only after review status is resolved. Existing output examples and legacy tooling remain useful. Treat recovered/native integrity, contract validation, and exact review approval as release gates. Production implementation is awaiting explicit approval.
+The planning review is complete within its bounded scope. The owner decides whether to authorize any package. Provider and native acceptance holds remain. Existing output examples and legacy tooling remain useful. Treat recovered/native integrity, contract validation, and exact review approval as release gates. Production implementation is awaiting explicit approval.

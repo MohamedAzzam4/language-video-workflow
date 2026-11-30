@@ -1,0 +1,11 @@
+--- a/reports/architecture-audit/MASTER_REMEDIATION_PLAN.md
++++ b/reports/architecture-audit/MASTER_REMEDIATION_PLAN.md
+@@ -105,0 +106,8 @@
++## Future implementation review protocol
++
++Each implementation package requires its own explicit owner-approved plan boundary. Before editing, record the baseline SHA, exact file allowlist, invariant, acceptance and rollback. After editing, capture the actual diff against that baseline, the unchanged red/green assertion for reproduced defects, targeted tests for the direct feature and affected existing features, and artifact evidence. Record expected and observed results, versions and fixture hashes in the package report.
++
++Use the installed Elephant Goldfish workflow with fresh contexts, `gpt-6.2-sol` and Medium unless the owner later authorizes a different GPT‑6.2 variant or configuration. Give implementation and test-quality reviewers disjoint scopes. Give the code reviewer the actual diff plus relevant source and invariants. Give the test-quality reviewer the actual test diffs, fake boundary definitions, red and green evidence and observably affected callers. Resolve blockers, then re-review changed hunks and affected dependencies with fresh reviewers. Record reviewer IDs, model, effort, revisions, evidence and measured usage or “unavailable.” A missing required review or blocked acceptance test leaves the gate open.
++
++At each phase boundary run the affected end-to-end fixtures, existing 43-test command groups and approved regressions. The final independent engineering gate checks outstanding findings, phase evidence, native content/sync, backward compatibility and rollback. Obtaining planning approval does not itself pass implementation or engineering acceptance. Keep live TTS and owner desktop/OpenShot GUI outside automation.
++

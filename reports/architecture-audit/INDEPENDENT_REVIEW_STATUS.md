@@ -1,22 +1,24 @@
-# Independent Elephant Goldfish review status
+# Independent Elephant Goldfish review
 
-**State: pending.** The audit package has author-side verification. It has no independent GPT‑4.2 Medium approval.
+Source candidate `e22ad4d6c7e0218efef9a12a8065978217b8ad0b`. This is a review of planning and evidence. Implementation and final engineering acceptance are separate gates.
 
-## Configuration observed
+## Verified configuration
 
-- Installed Elephant Goldfish plugin manifest version 0.1.1, checkout `46933754e63c0424daa9c270d7e0734245d79560`. The `egm-review` and `egm-review-loop` instructions, Codex integration, harness notes and execution instructions were read. The documented Codex route uses fresh-context reviewers with installed persona files and standards.
-- Available native collaboration model overrides enumerate GPT‑6.2, GPT‑6.1, GPT‑6 and GPT‑5.6 variants. The tool can express a medium reasoning setting, but GPT‑4.2 is outside the model enum.
-- Local `opencode models` was inspected. Its configured catalog had GPT‑4.1 and newer listed products, but no exact GPT‑4.2. The OpenCode MCP tool accepted a separate fixed set of fixture models, none matching. Codex CLI observed version `0.171.0-alpha.13.2`.
-- No reviewer model call was made. There are no reviewer IDs, findings, resolutions or re-review receipts. The source and test audit did not act as an ersatz Goldfish review.
+The installed Elephant Goldfish 0.1.1 plugin was read at checkout `46933754e63c0424daa9c270d7e0734245d79560`. Used the installed `egm-review` lens/standard selection and `egm-review-loop` direct dispatch, consolidation and fresh-context re-review. Codex exposes `gpt-6.2-sol` with reasoning `medium`; the native tool did not expose a GPT‑6.2 Luna variant. All reviewers used `fork_turns: "none"`, received the installed persona and standard paths and focused document lists, and completed in separate native sessions. The invocation index stores actual agent identity, completed session/turn and observed model/effort from session metadata. Parent conversation isolation is configured by the fork setting. Host-level instruction-file exclusion is unverified.
 
-## Review handoff when the requested model is available
+The reviewer Markdown was copied from completed native reviewer output, with Markdown hard-break whitespace normalized. The [invocation index](reviews/INVOCATIONS.json) records session token totals as emitted by the host, including cached input and reasoning when shown. These are cumulative counters and may count repeated context reads. The host does not expose billed cost here; no dollar amount was inferred. Across ten completed sessions the host reported 6,553,740 input tokens (including 6,039,808 cached) and 41,927 output tokens (including 6,633 reasoning).
 
-| Target | Installed EGM review lens | Evidence to pass explicitly |
+## Independent results
+
+| Pass | Target revision | Scope and recorded output |
 | --- | --- | --- |
-| Architecture audit and impact | Zoom Out, Design Critic and Codebase Details | Exact candidate SHA, BRD and UI requirements, audited code, observed findings and limits |
-| Master JSON contract | Comprehension, Structural and Design Critic | Schema, semantic validator, examples, migration and probe evidence |
-| Master remediation plan | Implementation Readiness and Codebase Details | Cross-task ordering, impact, fault cases, acceptance and rollback |
-| Testing plan | Codebase Details and Implementation Readiness | 43-test inventory, local media and split browser evidence, missing live credentials |
-| Clean code guidelines | Structural and Style | Boundary ownership, legacy compatibility and anti-overengineering constraints |
+| R1 | `690420c` | [Architecture, impact and scale](reviews/R1_ARCHITECTURE.md) · [Master contract and traceability](reviews/R1_CONTRACT_TRACE.md) |
+| R1 | `690420c` with exact draft blob `197bc384eb3672ae893052b53b03b1689eddb662` | [Test plan, actual tests and clean code](reviews/R1_TESTING_CLEAN_CODE.md) |
+| R1 | `690420c` with exact plan blob `6fc10d2da8ec4e6520dd04a89529ecb15744bbf1` | [Remediation feasibility R01–R08](reviews/R1_READINESS.md) · [Exact input delta from baseline](reviews/R1_READINESS_INPUT.patch) |
+| R2 | `a797933db2afeda5037657ce29f3b9c5d5b3c946` | [Package boundaries](reviews/R2_BOUNDARIES.md) · [Verification and clean code](reviews/R2_VERIFICATION.md) · [Contract, trace and impact](reviews/R2_CONTRACT_IMPACT.md) |
+| R3 | `a7d859f1c9d29297d156f412911ee5590cab30c6` | [Integrity and recovery](reviews/R3_INTEGRITY.md) · [Interchange and compatibility](reviews/R3_INTERCHANGE.md) |
+| R4 | `bdf1a2aa12c58e77455379d81f42cbdfe13c4aa4` | [Targeted closure](reviews/R4_TARGETED_CLOSURE.md) |
 
-Request a fresh context for each Goldfish reviewer, with read-only source access. Resolve findings on documents only. Re-review materially revised sections with fresh reviewers at the requested model and reasoning level. Record model, reasoning, reviewer ID, scope, output path and finding disposition in each round. Approval of an alternative reviewer model belongs to the owner.
+R2–R4 were targeted to the amended sections and affected dependencies. R4 found no direct blocker in the four final corrections. This bounded cycle did not claim two full clean rounds or implementation readiness for external holds. No pass used implementation or test counts alone. The [findings register](REVIEW_FINDINGS.md) distinguishes closed document findings and outstanding product/evidence gates. The [owner approval checkpoint](OWNER_APPROVAL.md) controls any transition to implementation.
+
+Unchanged constraints: no production edits, live TTS, or automation of the owner's desktop or OpenShot GUI. Completed planning reviews do not qualify fresh provider production or decoded native export acceptance.
