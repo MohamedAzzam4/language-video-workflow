@@ -2,6 +2,10 @@
 
 Source candidate `e22ad4d6c7e0218efef9a12a8065978217b8ad0b`. This is a review of planning and evidence. Implementation and final engineering acceptance are separate gates.
 
+## Gate status
+
+The document review has completed a bounded R1–R4 cycle on the revisions in the table below. The E1–E4 corrections in [review revision history](REVIEW_HISTORY.md) were made after R4 and have not been re-reviewed. Until that scoped re-review runs, no package is approved, no two full clean rounds are claimed, and implementation, fresh provider production and decoded native export acceptance stay separate gates. This section is the single statement of gate status; the other documents link here.
+
 ## Verified configuration
 
 The installed Elephant Goldfish 0.1.1 plugin was read at checkout `46933754e63c0424daa9c270d7e0734245d79560`. Used the installed `egm-review` lens/standard selection and `egm-review-loop` direct dispatch, consolidation and fresh-context re-review. Codex exposes `gpt-6.2-sol` with reasoning `medium`; the native tool did not expose a GPT‑6.2 Luna variant. All reviewers used `fork_turns: "none"`, received the installed persona and standard paths and focused document lists, and completed in separate native sessions. The invocation index stores actual agent identity, completed session/turn and observed model/effort from session metadata. Parent conversation isolation is configured by the fork setting. Host-level instruction-file exclusion is unverified.

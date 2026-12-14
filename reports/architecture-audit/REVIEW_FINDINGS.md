@@ -1,6 +1,6 @@
 # Consolidated Goldfish findings
 
-Candidate `e22ad4d6c7e0218efef9a12a8065978217b8ad0b`. Severity is the independent reviewer's assessment of the reviewed revision. **Addressed in plan** means the documents prescribe an outcome and test. Product defects stay open until the owner authorizes work and the fixing diff passes its gates. Actual reviewer reports are linked in [Independent review status](INDEPENDENT_REVIEW_STATUS.md).
+Candidate `e22ad4d6c7e0218efef9a12a8065978217b8ad0b`. Severity is the independent reviewer's assessment of the reviewed revision. Package references keep the identifiers used by the reviewer; R03 and R04 are now the two halves of one R03/R04 package. **Addressed in plan** means the documents prescribe an outcome and test. Product defects stay open until the owner authorizes work and the fixing diff passes its gates. Actual reviewer reports are linked in [Independent review status](INDEPENDENT_REVIEW_STATUS.md).
 
 ## Round 1
 

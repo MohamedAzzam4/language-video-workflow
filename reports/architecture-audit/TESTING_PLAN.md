@@ -2,6 +2,10 @@
 
 **Candidate** `e22ad4d6c7e0218efef9a12a8065978217b8ad0b`. Tests ran in the audit worktree on Windows with Python 3.13. The historical 42 is 31 discovered + 8 adapter/presentation + 3 benchmark. The pinned commit adds one launcher test. The audit reran **32 + 8 + 3 = 43 passing**.
 
+## Terms and IDs used here
+
+F01–F12 are the mandatory and targeted findings defined with evidence in [the architecture audit](ARCHITECTURE_AUDIT.md); this plan tests them but does not restate them. R01–R11 are the packages in [the remediation plan](MASTER_REMEDIATION_PLAN.md), where R03/R04 is one package. T01–T12 are the acceptance surfaces below. *ticket* means the Master JSON lesson document: the author ticket is the project's stored `master_ticket.json`, and the native adapter takes the same document as `--ticket`. *OSP* is the OpenShot project file, *rendition* the audio actually rendered into a deliverable, *fast* the FFmpeg path and *native* the OpenShot headless path. Terms and the full ID index are repeated in the [plan](MASTER_REMEDIATION_PLAN.md) and [package boundaries](WORK_PACKAGE_BOUNDARIES.md).
+
 ```powershell
 py -3.13 -m unittest discover -v
 py -3.13 -m unittest -v native_video_editor_experiment.test_adapter slideshow_presentation_experiment.test_render
@@ -105,7 +109,7 @@ Use ordered 500 ms source windows every 250 ms with source RMS at least −45 dB
 
 Check AV sync by decoding frames around at least one audible identifiable cue at the head, middle and tail, plus the edited caption cue. Compare actual first/last visible caption frames against expected frame intervals from the saved OSP, and check them against matched audio presentation time. Permit one frame of quantization for boundaries; detect a displaced picture/caption control. Save the media tool versions, recipe version, input/output/control hashes, packet and frame PTS, cue clip provenance and corresponding audible intervals. Do not infer native cue placement from the Studio timeline after an intentional native edit.
 
-Use normal native exports and a supported end-frame padding positive. Require bad controls to fail for constant lead and lag, drift/speed, a near-boundary short deletion and insertion/replacement, muted speech, altered gain, channel imbalance, narration plus extra speech and an AV-offset control. Retain counts, lags, scores, gains and timestamps. The small Nature calibration in [the evidence](evidence/narration-calibration.jsonl) proves waveform discrimination for some controls. It does not qualify full AV sync, valid EOF control or the landscape fixture. R04 acceptance remains open until the complete fixture matrix runs.
+Use normal native exports and a supported end-frame padding positive. Require bad controls to fail for constant lead and lag, drift/speed, a near-boundary short deletion and insertion/replacement, muted speech, altered gain, channel imbalance, narration plus extra speech and an AV-offset control. Retain counts, lags, scores, gains and timestamps. The small Nature calibration in [the evidence](evidence/narration-calibration.jsonl) proves waveform discrimination for some controls. It does not qualify full AV sync, valid EOF control or the landscape fixture. R03/R04 acceptance remains open until the complete fixture matrix runs.
 
 ### Red–green cases and failure boundaries
 

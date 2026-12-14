@@ -1,6 +1,6 @@
 # EasyLang Studio post-implementation architecture audit
 
-**Candidate**: `e22ad4d6c7e0218efef9a12a8065978217b8ad0b`. **Baseline**: `53bd0ad` and the inherited experiments. This is an author-side engineering audit with independent test execution. The designated independent document review is pending.
+**Candidate**: `e22ad4d6c7e0218efef9a12a8065978217b8ad0b`. **Baseline**: `53bd0ad` and the inherited experiments. This is an author-side engineering audit with independent test execution. **Gate status:** the bounded R1–R4 document review is complete; the E1–E4 corrections have not been re-reviewed and no package is approved. Stated once in [independent review status](INDEPENDENT_REVIEW_STATUS.md).
 
 EasyLang Studio turns an externally authored lesson into a fast MP4, an editable OpenShot project, or both. This audit assumes one operator, one Studio worker per local Windows library, separate browser tabs, and restart or crash during filesystem and tool operations.
 

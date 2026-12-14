@@ -4,16 +4,56 @@
 
 Execution sequencing, exact file allowlists and storage/transition decisions are in [Mandatory implementation package boundaries](WORK_PACKAGE_BOUNDARIES.md). Read both before approving a package.
 
+## Terms and finding index
+
+Read this before the package steps. The package boundaries document repeats the ID index so each document can be read alone.
+
+| Term | Meaning here |
+| --- | --- |
+| Master, Master JSON | The portable lesson document defined by `MASTER_SCHEMA.json` and read by `studio_contract`. |
+| ticket | The Master JSON for one lesson. The *author ticket* is the project's stored `master_ticket.json`; the native adapter's `--ticket` argument and the legacy slideshow `story_ticket.json` carry the same kind of document on other paths. |
+| Studio | The local Flask application, single worker and project library in this repository, for one operator. |
+| fast output | The FFmpeg render of Studio's compiled timeline (MP4 plus SRT). |
+| native output | The OpenShot project (OSP) and its headless CLI render. |
+| OSP | OpenShot project file; the owner-editable native montage. |
+| rendition | The audio actually rendered into a deliverable: the Studio render WAV, or the authorized native narration bytes with their sample interval. |
+| library | The folder holding project snapshots, artifacts, the lease and the operation journal. |
+| lease | The SQLite single-owner lock on one library. |
+| ledger | The TTS budget and quota ledger in `tts_routes.py`. |
+| snapshot | One project's JSON state file. |
+| journal | The append-only operation record specified in R06. |
+| anchor, head, tail | The independent local checkpoint of the journal's last synced sequence and digest; the journal's last complete line; an intent event written but not yet anchored. |
+| Comfy | The local ComfyUI worker used for scene images. |
+| worker | The single process that runs project stages. |
+| BRD, BR-n, AT-n | The owner-supplied business requirements document; its requirements traced as BR-01–BR-20 in [traceability](TRACEABILITY.md); acceptance tests referenced there. |
+
+| ID | Finding (evidence in the [architecture audit](ARCHITECTURE_AUDIT.md)) | Package |
+| --- | --- | --- |
+| F01 | Portable v1 intake: schema, parser, runtime and the first write accept different values, and a surrogate can fail after partial creation. | R01 |
+| F02 | An incomplete multi-block TTS response is accepted, and recovery trusts a conventionally named WAV without a request match. | R02 |
+| F03 | Saved-native operations resolve the author ticket first, so an intact revision is unreachable without it. | R03/R04 |
+| F04 | The native guard ignores `time` keyframes, and export publishes without terminal success or content checks. | R03/R04 |
+| F05 | Alignment is blessed twice, model provenance is missing, and repair can overwrite the shared render WAV. | R05 |
+| F06 | One malformed snapshot breaks the library; a failed final write can leave a "running" record with no worker. | R06 |
+| F07 | Review apply rereads whichever proposal is current, and enqueue is not bound to the approved intent. | R07 |
+| F08 | Output lineage, readiness and stop status disagree, and polling treats an HTTP response as liveness. | R08 |
+| F09 | Comfy job and worker-model identity cannot be reconciled after an ambiguous submission (source-derived). | R07 |
+| F10 | The Flask action edits project state directly (targeted improvement). | R09 |
+| F11 | Review ZIP and upload reads grow with supported input; the mandatory part is R07 (targeted). | R07/R10 |
+| F12 | Locale, voice and track-label scope is stated inconsistently; its documentation part is R01 (targeted). | R01/R11 |
+
+Full evidence for each finding is in the [architecture audit](ARCHITECTURE_AUDIT.md); the ID index in [package boundaries](WORK_PACKAGE_BOUNDARIES.md) lists every R and T entry on one line.
+
 ## Order and gates
 
 | Phase | Tasks | Exit gate |
 | --- | --- | --- |
-| A · Protect existing production | R01 → R06 → R02 → R03 → R04 | Contract examples and old saved projects work. Recovery never automatically repeats uncertain TTS. Altered native narration fails before rendering, and native export works without the author ticket. |
+| A · Protect existing production | R01 → R06 → R02 → R03/R04 | Contract examples and old saved projects work. Recovery never automatically repeats uncertain TTS. Altered native narration fails before rendering, and native export works without the author ticket. |
 | B · Verify derived media and consent | R05 → R07 | Checkpoint recovery is truthful. A corrupt project leaves others usable. Two browser tabs cannot apply the wrong proposal. Queue/expiry behavior is deterministic against the supported local worker. |
 | C · Make output state and UI reliable | R08 | Both deliverables have truthful availability, lineage and stop status. A real browser test covers interrupted and partially successful runs. Existing renderer and legacy suites pass. |
 | Optional after gates | R09, R10, R11 | Adopt only work with observed benefit or an owner-approved scope change. |
 
-Work through the ordered packages against one pinned baseline. R06 lands its compatible reader and downgrade guard before R02–R08 write new durable fields. R03/R04 ship together as an operational gate. R05 requires native rendition pinning, and R07 uses R06 snapshot and job rules. R08 consumes validated native lineage and recovery projections. Keep earlier tasks independently revertible when their compatibility readers and durable protections remain active. Tests for zero unintended TTS, no extra image jobs and no native overwrite apply across phases.
+Work through the ordered packages against one pinned baseline. R06 lands its compatible reader and downgrade guard before R02–R08 write new durable fields. R03/R04 is a single package with one allowlist and one checkpoint: its revision authorization, narration guard and terminal-status checks pass T05/T06 before the ticket-independent native path is exposed. R05 requires native rendition pinning, and R07 uses R06 snapshot and job rules. R08 consumes validated native lineage and recovery projections. Keep earlier tasks independently revertible when their compatibility readers and durable protections remain active. Tests for zero unintended TTS, no extra image jobs and no native overwrite apply across phases.
 
 ## Implementation steps
 
@@ -33,21 +73,16 @@ Work through the ordered packages against one pinned baseline. R06 lands its com
 - **Regression and acceptance** T03/T04/T12. Transport fixture checks serialized request and statuses, bad WAV, wrong fingerprint, successful crash recovery, lost reply, rejected request, used budget and no duplicate sends. Recorded/mocked tests gate code; live service remains separately labeled.
 - **Rollback and maintenance** Keep original WAVs and request records. Revert the reader only after preventing retry of newly recorded uncertain jobs. Maintain one request builder and one clear recovery decision.
 
-### R03 · Isolate saved native access and revisions — mandatory
+### R03/R04 · Native authority, integrity and export — mandatory, one package
 
-- **Problem and symbols** F03. `Projects.run/start/output/export` and Flask `detail/artifact/action` read/parse the source ticket before saved-native operations. An intact saved native fixture is rejected as narration when the author ticket is missing.
-- **Steps** Dispatch native-export operation before source-ticket resolution. Load only the selected native revision and its independently anchored authorization. Record its immutable manifest hash and exact source/rendition identity in that revision's state on creation. On older revisions, validate congruence with any independently retained authorized source, rendition and interval evidence; if missing, enter recovery and require owner confirmation with corroborating bytes before export. Never regenerate or infer the original audio. Expose a minimal recovery view to open/download/export intact native deliverables if source or compilation is unavailable. Require source material for rebuild. Keep exact saved hash, explicit new revision, and separate fast/native artifact lineage. Verify relative media and missing-link guidance. For existing revisions that use project-wide audio.wav, preserve its bytes and path. Never overwrite it as part of alignment repair. A verified relink operates on a copy with matching source hash and requires owner action.
-- **Impact and conflicts** Open in OpenShot, Windows handoff, native export, historical revisions, copy/relink and rebuild. Do not relax containment or authorization, return stale video labeled as current, or bypass R04 checks. Estimate medium.
-- **Regression and acceptance** T05/T07/T09. Copy a real native project, remove only its author ticket, and verify open/download and headless edited export. Build a separate revision with source restored; prior OSP bytes unchanged. Broken dependencies report a native-stage recovery message.
-- **Rollback and maintenance** Preserve original paths, manifests and revisions. Revert dispatch/view change without deleting files. Treat the saved-native read path as an independent boundary.
-
-### R04 · Enforce native audio integrity and export completion — mandatory
-
-- **Problem and symbols** F04. `adapter.verify_narration/export/wait_for_export` and `studio_media.verify_native/export_native`. Modified `time.Points` passes the guard. MP4 acceptance currently checks only that a video and an audio stream exist.
-- **Steps** Guard narration edit-affecting parameters using real saved OSP shapes. Validate authorized source and effective timing, preserve valid end-frame rounding, and report additions that change the rendered narration's audibility or timing as a narration-integrity failure. Verify the linked file and revision-sidecar identity before reading expected values from them. Propagate terminal export status before publishing. Probe complete readable output, expected streams, relevant timing/duration and native profile according to the current revision. Record OSP and resolved active media digests before rendering; check again before publishing. If supported native files cannot be resolved or change during export, fail validation, preserve the old result and report the dependency. Verify with clips saved by the supported editor CLI.
-- **Impact and conflicts** Existing native editor workflows, edits, project portability, frame padding, output validation. Don't equate source hash with audio identity after rendering or impose original montage timing on all native edits. Estimate medium.
-- **Regression and acceptance** T05/T06. Use a real OSP fixture with neutral keyframes and tampered copies, including retime, media change, volume and boundary padding. Fake failed/cancelled/truncated output must not replace a usable export. A successful headless edit renders the intended visual change and passes T05/T06 decoded content and sync against the authorized source. Verify the exact encoded fixture, plus constant shift, changed speed/content/level, duration, and matched-channel controls.
-- **Rollback and maintenance** Revert launcher changes separately. If integrity validators must roll back, keep the protected export path or disable native publication until the guards return. Keep both previous and new exports, mark suspect outputs for inspection, and centralize checks shared by create, reopen and export.
+- **Problem and symbols** F03/F04. `Projects.run/start/output/export` and Flask `detail/artifact/action` read and parse the source ticket before saved-native operations, so an intact saved native fixture is rejected as narration when the author ticket is missing. `adapter.verify_narration/export/wait_for_export` and `studio_media.verify_native/export_native` ignore `time.Points`, and MP4 acceptance currently checks only that a video and an audio stream exist.
+- **One package, one order** Ticket-independent native access is only safe once the integrity guard exists, so both halves ship together and are tested in this order: **A** revision authorization, **B** narration and export integrity, **C** ticket-independent access. Part C is enabled only after A and B pass T05/T06.
+- **Steps · A · revision authorization** Record each editable revision's ID, project-local OSP and manifest paths, immutable manifest hash, exact source/rendition identity and immutable sample interval when the revision is created. On older revisions, validate congruence with any independently retained authorized source, rendition and interval evidence; if it is missing, enter recovery and require owner confirmation with corroborating bytes before export. Never regenerate or infer the original audio. Keep the exact saved hash, an explicit new revision, and separate fast and native artifact lineage. Verify relative media and missing-link guidance. For existing revisions that use project-wide `audio.wav`, preserve its bytes and path and never overwrite it as part of alignment repair. A verified relink operates on a copy with matching source hash and requires owner action.
+- **Steps · B · narration and export integrity** Guard narration edit-affecting parameters using real saved OSP shapes. Validate authorized source and effective timing, preserve valid end-frame rounding, and report additions that change the rendered narration's audibility or timing as a narration-integrity failure. Verify the linked file and revision-sidecar identity before reading expected values from them. Propagate terminal export status before publishing. Probe complete readable output, expected streams, relevant timing and duration, and the native profile according to the current revision. Record OSP and resolved active media digests before rendering and check them again before publishing. If supported native files cannot be resolved or change during export, fail validation, preserve the old result and report the dependency. Verify with clips saved by the supported editor CLI, and keep the guard's second caller, `native_video_editor_experiment/acceptance_cli.py`, covered by its own test.
+- **Steps · C · ticket-independent access** Dispatch the native-export operation before source-ticket resolution. Load only the selected native revision and its independently anchored authorization. Expose a minimal recovery view that can open, download and export intact native deliverables when the source or compilation is unavailable. Require source material for rebuild.
+- **Impact and conflicts** Open in OpenShot, Windows handoff, native export, historical revisions, copy and relink, rebuild, and the existing native editor workflows, edits, project portability, frame padding and output validation. Do not relax containment or authorization, return stale video labeled as current, equate a source hash with audio identity after rendering, or impose original montage timing on native edits. Estimate medium.
+- **Regression and acceptance** T05/T06/T07, with the recovery-state cases staying with R06/T09. Copy a real native project, remove only its author ticket, and verify open, download and headless edited export through the guarded path. Build a separate revision with source restored and confirm the prior OSP bytes are unchanged. Broken dependencies report a native-stage recovery message. Use a real OSP fixture with neutral keyframes and tampered copies, including retime, media change, volume and boundary padding. Fake failed, cancelled or truncated output must not replace a usable export. A successful headless edit renders the intended visual change and passes the decoded content and sync controls against the authorized source.
+- **Rollback and maintenance** Preserve original paths, manifests and revisions. Revert the dispatch and view change without deleting files, and revert launcher changes separately. If integrity validators must roll back, keep the protected export path or disable native publication until the guards return. Keep both previous and new exports, mark suspect outputs for inspection, and centralize checks shared by create, reopen and export. Treat the saved-native read path as an independent boundary.
 
 ### R05 · Make alignment a single validated cache decision — mandatory
 
@@ -115,4 +150,6 @@ At each phase boundary run the affected end-to-end fixtures, existing 43-test co
 
 ## Approval
 
-The owner decides whether to approve the mandatory sequence, accept any residual risk, or authorize optional tasks. The requested independent document review is a separate open gate. See [review status](INDEPENDENT_REVIEW_STATUS.md).
+**Decision requested:** approve the planning baseline and name the first implementation package or scope to authorize. Accepting residual risk and authorizing optional tasks (R09–R11) are separate choices.
+
+**Gate status:** the bounded R1–R4 document review is complete; the E1–E4 corrections have not been re-reviewed and no package is approved. Stated once in [independent review status](INDEPENDENT_REVIEW_STATUS.md). The first package is the owner's choice; R01 is the recommendation.

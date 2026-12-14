@@ -36,6 +36,6 @@ Run the local probe scripts from the audit worktree with `$env:PYTHONPATH = (Get
 - `output/audit-alignment.log` records fresh local alignment with the installed checkpoint and a real FFmpeg render from the Nature fixture. Narration was an existing recording.
 - [Probe and hash output](evidence/media.txt) records dimensions, frame counts and exact paths for audit-generated clips. Candidate archive MP4s and OSPs remain in the integration worktree.
 
-The test plan describes sequence, scope and remaining failure fixtures. These are candidate verification results. Elephant Goldfish independent document review is tracked separately.
+The test plan describes sequence, scope and remaining failure fixtures. These are candidate verification results. Elephant Goldfish independent document review is tracked in [review status](INDEPENDENT_REVIEW_STATUS.md), which states the gate once.
 
 Package validation checked every relative link, 20 business requirements, 12 UX requirements, all 11 remediation tasks, the 43 named tests, eight probe records, and the audit ComfyUI image hash.
